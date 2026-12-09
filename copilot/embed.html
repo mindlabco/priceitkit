@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copilot break-even calculator</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b1e26);--soft:light-dark(#f6f6f3,#111318);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#5b6170,#a8afbe);--line:light-dark(#dfe1e6,#2d3240);--or:#FF7A1A;--gr:light-dark(#1f9d5b,#3DDC84)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:transparent}
+body{font:15px/1.5 Inter,'Noto Sans Devanagari','Noto Sans SC',system-ui,sans-serif;color:var(--ink)}
+.w{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;border-top:5px solid var(--or);max-width:440px}
+.s{font-weight:900;font-size:12px;letter-spacing:.02em;margin:0 0 6px}.s b:nth-child(2){color:var(--or)}.s b:nth-child(3){color:var(--gr)}
+h1{font-size:20px;font-weight:900;line-height:1.15;margin:0 0 14px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f{display:grid;gap:4px}.f.wide{grid-column:1/-1}
+label{font-weight:600;font-size:13px;color:var(--mute)}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;min-height:42px;padding:6px 10px}
+input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.r{margin:16px 0 4px;padding:14px;border-radius:12px;background:var(--soft);display:flex;gap:14px;align-items:center}
+.big{flex:none;font-weight:900;font-size:44px;line-height:1;color:var(--or);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lab{font-weight:600;font-size:13px}
+.cost{font-size:13px;color:var(--mute);margin:8px 0 14px}
+a.go{display:flex;justify-content:center;align-items:center;min-height:44px;border-radius:10px;background:var(--or);color:#fff;font-weight:800;text-decoration:none}
+.by{font-size:12px;color:var(--mute);margin:10px 0 0;text-align:center}.by a{color:inherit}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="s"><b>BUILD IT. </b><b>BREAK IT. </b><b>PRICE IT.</b></div>
+  <h1 id="t"></h1>
+  <div class="g">
+    <div class="f"><label for="ppl" id="lp"></label><input id="ppl" type="number" min="1" step="1" value="20" inputmode="numeric"></div>
+    <div class="f"><label for="rate" id="lr"></label><input id="rate" type="number" min="1" step="1" value="50" inputmode="decimal"></div>
+    <div class="f wide"><label for="lic" id="ll"></label><select id="lic"></select></div>
+  </div>
+  <div class="r" aria-live="polite"><div class="big" id="be"></div><div class="lab" id="bl"></div></div>
+  <p class="cost" id="cost"></p>
+  <a class="go" id="go" target="_blank" rel="noopener"></a>
+  <p class="by"><a id="by" target="_blank" rel="noopener"></a></p>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search),lg=['fr','es','hi','zh'].includes(q.get('lang'))?q.get('lang'):'en';
+const T={
+ en:{t:'Does premium Copilot pay for itself?',p:'People',r:'Cost per hour',l:'Premium licence',bl:'saved per person each month covers the licence',min:' min',c:(m,y)=>`Licences: ${m} a month, ${y} a year.`,go:'Open the full calculator',by:'Priced with Build It. Break It. Price It.',path:'',loc:'en-US',html:'en'},
+ fr:{t:'Copilot premium est-il rentable?',p:'Personnes',r:'Coût par heure',l:'Licence premium',bl:'gagnées par personne chaque mois paient la licence',min:' min',c:(m,y)=>`Licences : ${m} par mois, ${y} par année.`,go:'Ouvrir le calculateur complet',by:'Calculé avec Build It. Break It. Price It.',path:'fr',loc:'fr-CA',html:'fr-CA'},
+ es:{t:'¿Copilot premium se paga solo?',p:'Personas',r:'Costo por hora',l:'Licencia premium',bl:'ahorrados por persona al mes pagan la licencia',min:' min',c:(m,y)=>`Licencias: ${m} al mes, ${y} al año.`,go:'Abrir la calculadora completa',by:'Calculado con Build It. Break It. Price It.',path:'es',loc:'es-MX',html:'es'},
+ hi:{t:'क्या प्रीमियम Copilot अपनी लागत निकाल लेता है?',p:'लोग',r:'प्रति घंटा लागत',l:'प्रीमियम लाइसेंस',bl:'हर व्यक्ति के हर महीने बचें तो लाइसेंस की लागत निकल आती है',min:' मिनट',c:(m,y)=>`लाइसेंस: ${m} प्रति माह, ${y} प्रति वर्ष।`,go:'पूरा कैलकुलेटर खोलें',by:'Build It. Break It. Price It. से गणना',path:'hi',loc:'hi-IN',html:'hi'},
+ zh:{t:'高级版 Copilot 值得买吗？',p:'人数',r:'每小时成本',l:'高级版许可证',bl:'每人每月节省这么多时间，就能抵消许可证费用',min:' 分钟',c:(m,y)=>`许可证：每月 ${m}，每年 ${y}。`,go:'打开完整计算器',by:'由 Build It. Break It. Price It. 计算',path:'zh',loc:'zh-CN',html:'zh-Hans'}
+}[lg];
+document.documentElement.lang=T.html;
+const LIC=[['USD',30,'Microsoft 365 Copilot · US$30'],['USD',21,'Copilot Business · US$21'],['CAD',40.70,'Microsoft 365 Copilot · CA$40.70'],['CAD',28.50,'Copilot Business · CA$28.50'],['GBP',23.10,'Microsoft 365 Copilot · £23.10'],['GBP',16.10,'Copilot Business · £16.10'],['EUR',26.00,'Microsoft 365 Copilot · €26.00'],['EUR',18.20,'Copilot Business · €18.20'],['INR',2495,'Microsoft 365 Copilot · ₹2,495'],['INR',1745,'Copilot Business · ₹1,745']];
+$('lic').innerHTML=LIC.map((o,i)=>`<option value="${i}">${o[2]}</option>`).join('');
+if(lg==='fr')$('lic').value='2';
+$('t').textContent=T.t;$('lp').textContent=T.p;$('ll').textContent=T.l;$('bl').textContent=T.bl;$('go').textContent=T.go+' ↗';$('by').textContent=T.by;
+const full='https://priceitkit.com/copilot/'+T.path;$('go').href=full;$('by').href=full;
+function calc(){
+  const o=LIC[+$('lic').value],cur=o[0],ppl=Math.max(1,+$('ppl').value||1),rate=Math.max(1,+$('rate').value||1);
+  $('lr').textContent=T.r+' ('+cur+')';
+  const m=v=>T.loc==='en-US'&&(cur==='USD'||cur==='CAD')?(cur==='CAD'?'CA$':'US$')+Math.round(v).toLocaleString('en-US'):new Intl.NumberFormat(T.loc,{style:'currency',currency:cur,maximumFractionDigits:0}).format(Math.round(v));
+  const be=o[1]/rate*60;
+  $('be').textContent=(be<10?(+be.toFixed(1)).toLocaleString(T.loc):Math.round(be).toLocaleString(T.loc))+T.min;
+  $('cost').textContent=T.c(m(ppl*o[1]),m(ppl*o[1]*12));
+}
+['ppl','rate','lic'].forEach(k=>$(k).addEventListener('input',calc));$('lic').addEventListener('change',calc);
+calc();
+})();
+</script>
+</body>
+</html>

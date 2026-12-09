@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Bill</title>
+<meta name="claude:search" content="A free calculator that estimates the monthly Copilot Credits bill for a Microsoft Copilot Studio agent before you build it. A simple mode asks a few plain questions one at a time with big buttons and gives one number; a detailed mode has sliders and an itemized receipt with the cheapest way to pay. Calm pale green page with white cards. Also called a Copilot Studio cost estimator or pricing calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a sharp, friendly money tool — plain words, no jargon without a hint.
+   IDEA: an itemized utility bill that prints itself as you describe your agent.
+   PICTURE: the live receipt — big monthly total, line items, cheapest way to pay.
+   COLOUR and TYPE: emerald field, white paper, pale pink accent block, black ink; Schibsted Grotesk.
+   LAYOUT: controls left, receipt right (sticky); stacks on phones with a total bar pinned to the bottom. */
+:root{color-scheme:light dark;--bg:light-dark(#eef6f1,#07150f);--paper:light-dark(#fff,#0b2219);--ink:light-dark(#0b0f0d,#eaf7f0);--soft:light-dark(#5b6661,#9fb8ad);--line:light-dark(#e3e8e5,#1d3a2e);--pink:light-dark(#ffd6e0,#4a2430);--em:light-dark(#00a86b,#2fd59a);--emd:light-dark(#007a4d,#2fd59a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://priceitkit.com/agent/">
+<meta name="description" content="Free calculator: what will your Copilot Studio agent cost to run each month? Answer a few plain questions and get one number, plus the cheapest way to pay.">
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body>
+<nav class="pk-nav" aria-label="Site"><a class="pk-home" href="/"><span class="pk-dot"></span>Price It Kit</a><span class="pk-links"><a href="/copilot/">Copilot licence</a><a href="/agent/" aria-current="page">Agent cost</a></span></nav>
+
+<style>
+header{padding:20px 0 18px;color:var(--ink)}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo{width:34px;height:34px;flex:none}
+header h1{font-size:clamp(32px,5vw,52px);font-weight:800;margin-top:14px;max-width:16ch}
+header p{margin:10px 0 0;max-width:60ch;font-size:17px;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;font-weight:700;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.mode{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}.mode button{min-height:44px;padding:8px 18px;border:0;background:transparent;font-weight:800;cursor:pointer}.mode button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+body.simple footer .card,body.simple main,body.simple #presets,body.simple .dock{display:none!important}body:not(.simple) #wiz{display:none}
+</style>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div class="brand">
+    <svg class="logo" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="2" width="24" height="30" rx="3" fill="#fff" stroke="#00a86b" stroke-width="2"/><path d="M5 28l4 4 4-4 4 4 4-4 4 4 4-4v4H5z" fill="#00a86b"/><rect x="9" y="8" width="16" height="3" rx="1.5" fill="#0b0f0d"/><rect x="9" y="14" width="11" height="2" rx="1" fill="#9aa"/><rect x="9" y="19" width="13" height="2" rx="1" fill="#9aa"/><circle cx="24" cy="21" r="5" fill="#ffd6e0"/></svg>
+    Agent Bill
+   </div>
+   <div class="mode" role="group" aria-label="View"><button id="mSimple" aria-pressed="true">Simple</button><button id="mDetail" aria-pressed="false">Detailed</button></div>
+  </div>
+  <h1>What will your Copilot Studio agent cost?</h1>
+  <p>Answer a few short questions. You get one number at the end.</p>
+  <div class="chips" id="presets" role="group" aria-label="Start from an example"></div>
+ </div>
+</header>
+
+<style>
+#wiz{padding-bottom:48px}
+.wcard{background:var(--paper);border-radius:20px;padding:clamp(22px,4vw,44px);max-width:760px;margin:0 auto;border:2px solid var(--line)}
+.prog{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:var(--soft);font-weight:700}
+.dots{display:flex;gap:6px}.dots i{width:28px;height:8px;border-radius:4px;background:var(--line)}.dots i.on{background:var(--em)}
+.wq{font-size:clamp(26px,4vw,36px);font-weight:800;margin:22px 0 6px;line-height:1.15}
+.wh{color:var(--soft);margin:0 0 20px;font-size:17px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 18px;border:2px solid var(--line);border-radius:14px;background:transparent;text-align:left;cursor:pointer;font-size:18px;font-weight:700}
+.opt:hover{border-color:var(--em)}
+.opt[aria-pressed=true]{border-color:var(--ink);background:var(--pink)}
+.opt .ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-size:15px;font-weight:800}
+.opt small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.nav .btn{min-width:120px;min-height:52px;font-size:17px}
+.btn:disabled{opacity:.35;cursor:default}
+.big{font-size:clamp(56px,11vw,96px);font-weight:800;line-height:1;margin:16px 0 6px;letter-spacing:-.02em}
+.say{font-size:20px;margin:0}
+.why{margin:22px 0 0;padding:0;list-style:none}
+.why li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:17px}
+.box{margin-top:18px;background:var(--pink);border-radius:14px;padding:16px 18px;font-size:17px}
+.box b{display:block;margin-bottom:2px}
+</style>
+<section id="wiz" aria-live="polite"><div class="wrap"><div class="wcard" id="wbody"></div></div></section>
+<style>
+main{padding-bottom:64px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.card{background:var(--paper);border-radius:18px;padding:clamp(18px,2.4vw,28px)}
+.step{border-top:1px solid var(--line);padding-top:20px;margin-top:20px}
+.step:first-child{border:0;margin:0;padding:0}
+.step h2{font-size:22px;font-weight:800;display:flex;gap:10px;align-items:center}
+.step h2 span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pink);font-size:15px;flex:none}
+.hint{color:var(--soft);font-size:14px;margin:6px 0 0}
+.f{margin-top:16px}
+.f label{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15px}
+.f small{display:block;color:var(--soft);font-weight:400;font-size:13px;margin-top:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:12px;align-items:center;margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--emd);height:44px}
+input[type=number]{width:100%;height:44px;padding:0 10px;border:2px solid var(--line);border-radius:10px;background:transparent;text-align:right;font-size:16px;font-variant-numeric:tabular-nums}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.seg button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:transparent;cursor:pointer;font-weight:700;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.more{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.more summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44px;display:flex;align-items:center}
+</style>
+<main>
+ <div class="wrap grid">
+  <section class="card" aria-label="Describe your agent">
+   <div class="step">
+    <h2><span>1</span>Who uses it?</h2>
+    <div class="seg" id="aud" role="group" aria-label="Audience">
+     <button data-v="emp" aria-pressed="true">Employees</button>
+     <button data-v="cust" aria-pressed="false">Customers / public</button>
+    </div>
+    <div id="fields1"></div>
+   </div>
+   <div class="step">
+    <h2><span>2</span>What happens in a chat?</h2>
+    <p class="hint">Averages per conversation. Not sure? Start from an example above and nudge.</p>
+    <div id="fields2"></div>
+    <div class="f"><label>AI prompt model tier</label>
+     <div class="seg" id="tier" role="group" aria-label="Prompt model tier">
+      <button data-v="basic" aria-pressed="false">Basic</button>
+      <button data-v="standard" aria-pressed="true">Standard</button>
+      <button data-v="premium" aria-pressed="false">Premium / reasoning</button>
+     </div>
+    </div>
+    <div id="fields2b"></div>
+   </div>
+   <details class="more" id="more">
+    <summary>3 · Background work, documents and voice</summary>
+    <div id="fields3"></div>
+    <div class="f"><label>Voice tier</label>
+     <div class="seg" id="vtier" role="group" aria-label="Voice tier">
+      <button data-v="10" aria-pressed="true">Classic</button>
+      <button data-v="35" aria-pressed="false">GenAI</button>
+      <button data-v="75" aria-pressed="false">Premium GenAI</button>
+     </div>
+    </div>
+   </details>
+  </section>
+
+<style>
+.rcpt{position:sticky;top:16px;background:var(--paper);border-radius:18px 18px 0 0;padding:clamp(18px,2.4vw,28px);padding-bottom:36px;-webkit-mask:radial-gradient(10px at 50% 100%,#0000 98%,#000) 50% 0/20px 100% repeat-x;mask:radial-gradient(10px at 50% 100%,#0000 98%,#000) 50% 0/20px 100% repeat-x;margin-bottom:12px}
+.rh{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--soft);border-bottom:2px dashed var(--line);padding-bottom:12px}
+.total{margin:18px 0 4px;font-size:clamp(44px,7vw,68px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.total small{font-size:18px;font-weight:700;color:var(--soft);letter-spacing:0}
+.sub{color:var(--soft);font-size:15px}
+.sub b{color:var(--ink)}
+.items{margin:18px 0 0;padding:0;list-style:none;font-size:15px}
+.items li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0;border-bottom:1px dotted var(--line)}
+.items .bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.items .bar i{display:block;height:100%;background:var(--em);transition:width .35s}
+.items .free{color:var(--soft)}
+.items .meta{font-size:12px;color:var(--soft);display:block}
+.pay{margin-top:18px;background:var(--pink);border-radius:12px;padding:14px 16px}
+.pay h3{font-size:17px;font-weight:800}
+.pay table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+.pay td{padding:5px 0}.pay td:last-child{text-align:right}
+.pay tr.best td{font-weight:800}
+.tips{margin-top:16px}
+.tips h3{font-size:17px;font-weight:800}
+.tips ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+.tips li{margin:6px 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:800;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.note{font-size:12px;color:var(--soft);margin-top:12px}
+.dock{display:none}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}#receipt{order:-1}.rcpt{position:static}
+ .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:12px;padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom));background:var(--ink);color:var(--paper);font-weight:800;transform:translateY(110%);transition:transform .25s}
+ .dock.on{transform:none}.dock a{color:inherit}}
+</style>
+  <aside id="receipt" aria-live="polite">
+   <div class="rcpt">
+    <div class="rh"><span>ESTIMATED MONTHLY BILL</span><span id="rdate"></span></div>
+    <div class="total num" id="tot">$0<small> /mo</small></div>
+    <div class="sub" id="totsub"></div>
+    <ul class="items" id="items"></ul>
+    <div class="pay"><h3 id="payh">Cheapest way to pay</h3><table id="paytbl"></table></div>
+    <div class="tips"><h3>Ways to cut this bill</h3><ul id="tips"></ul></div>
+    <div class="acts"><button class="btn" id="copy">Copy summary</button><button class="btn ghost" id="reset">Start over</button></div>
+    <p class="note" id="copied" hidden>Copied. Paste it into an email, Teams or your business case.</p>
+   </div>
+  </aside>
+ </div>
+</main>
+<div class="dock" id="dock"><span id="dtot" class="num"></span><a href="#receipt">See the bill ↑</a></div>
+
+<style>
+footer{color:var(--soft);padding:8px 0 80px;font-size:14px}
+footer h2{font-size:24px;font-weight:800;margin-bottom:10px}
+footer .card{color:var(--ink)}
+.rates{width:100%;border-collapse:collapse;font-size:14px}
+.rates th,.rates td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.rates td:nth-child(2){text-align:right;white-space:nowrap}
+footer a{color:inherit}
+.fine{margin-top:18px;max-width:80ch;opacity:.9}
+</style>
+<div class="pk-next"><a href="/copilot/"><span>Deciding on Copilot licences?<small>Check if the paid Microsoft 365 Copilot licence pays for itself</small></span><span aria-hidden="true">→</span></a></div>
+<footer>
+ <div class="wrap">
+  <div class="card">
+   <h2>The rates behind the bill</h2>
+   <p class="hint" style="margin:0 0 10px">From Microsoft's Copilot Studio billing rates page (last updated 24 Nov 2026) and licensing guide. 1 Copilot Credit = $0.01 USD pay-as-you-go.</p>
+   <table class="rates stack">
+    <thead><tr><th>What the agent does</th><th>Credits</th><th>Free for Microsoft 365 Copilot users?</th></tr></thead>
+    <tbody>
+     <tr><td>Classic answer (scripted topic reply)</td><td>1</td><td>Yes</td></tr>
+     <tr><td>Generative answer</td><td>2</td><td>Yes</td></tr>
+     <tr><td>Agent action (tool, connector, topic call)</td><td>5</td><td>Yes</td></tr>
+     <tr><td>Tenant graph grounding (Microsoft 365 data)</td><td>10</td><td>Yes</td></tr>
+     <tr><td>Agent flow actions, per 100</td><td>13</td><td>Only when the agent calls the flow during a chat</td></tr>
+     <tr><td>AI prompt, basic, per 10 responses</td><td>1</td><td>Yes</td></tr>
+     <tr><td>AI prompt, standard, per 10 responses</td><td>15</td><td>Yes</td></tr>
+     <tr><td>AI prompt, premium / reasoning, per 1,000 tokens</td><td>10</td><td>Yes</td></tr>
+     <tr><td>Content processing, per page</td><td>8</td><td>Yes</td></tr>
+     <tr><td>Voice, per minute (classic / GenAI / premium)</td><td>10 / 35 / 75</td><td>Not covered here</td></tr>
+     <tr><td>Credit pack: 25,000 credits a month</td><td>$200</td><td>Billed annually, no rollover</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="fine">An independent community estimate, not a quote and not affiliated with Microsoft. Real bills depend on your agreement, region and fair-use limits; autonomous runs and agents on the Microsoft Copilot harness are always billed. Check the <a href="https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management">official rates</a> and <a href="https://www.microsoft.com/licensing/guidance/microsoft-copilot-studio">licensing guide</a> before you buy. Built by Paras Dodhia · <a href="https://blog.dodhia.co">The Signal</a>.</p>
+ </div>
+</footer>
+
+<script>
+{
+const F={
+ users:{l:'People who use it',h:'Monthly active users',min:1,max:20000,step:1,g:1},
+ cpu:{l:'Conversations per person, per month',min:0,max:100,step:1,g:1},
+ lic:{l:'Share with a Microsoft 365 Copilot licence',h:'Their chats with employee agents are not billed',min:0,max:100,step:5,g:1,u:'%',emp:1},
+ cls:{l:'Scripted (classic) answers',h:'Fixed topic replies',min:0,max:20,step:.5,g:2},
+ gen:{l:'Generative answers',h:'AI-written replies from knowledge',min:0,max:20,step:.5,g:2},
+ graph:{l:'…of those grounded in Microsoft 365 data',h:'SharePoint, email, Teams via tenant graph',min:0,max:100,step:5,g:2,u:'%'},
+ act:{l:'Agent actions',h:'Tools, connectors, topic calls',min:0,max:20,step:.5,g:2},
+ flow:{l:'Agent flow steps',h:'Power Automate-style steps the agent runs',min:0,max:200,step:1,g:2},
+ pr:{l:'AI prompts',h:'Custom prompt tool calls',min:0,max:20,step:.5,g:'2b'},
+ tok:{l:'Tokens per prompt',h:'Premium / reasoning only. 1,000 tokens ≈ 750 words',min:200,max:20000,step:100,g:'2b'},
+ runs:{l:'Autonomous runs per month',h:'Event-triggered work with nobody chatting. Always billed',min:0,max:50000,step:10,g:3},
+ rgen:{l:'Generative answers per run',min:0,max:20,step:.5,g:3},
+ ract:{l:'Agent actions per run',min:0,max:20,step:.5,g:3},
+ pages:{l:'Document pages processed per month',h:'Invoices, forms, scans',min:0,max:100000,step:50,g:3},
+ vmin:{l:'Voice minutes per month',h:'Phone or voice channel',min:0,max:100000,step:50,g:3}
+};
+const P={
+ 'HR policy helper':{aud:'emp',tier:'standard',users:800,cpu:3,lic:20,cls:1,gen:2,graph:50,act:0,flow:0,pr:0,tok:1500,runs:0,rgen:0,ract:0,pages:0,vmin:0,vt:10},
+ 'IT helpdesk':{aud:'emp',tier:'standard',users:1500,cpu:2,lic:10,cls:1,gen:2,graph:0,act:2,flow:20,pr:1,tok:1500,runs:0,rgen:0,ract:0,pages:0,vmin:0,vt:10},
+ 'Website support':{aud:'cust',tier:'standard',users:5000,cpu:1,lic:0,cls:2,gen:3,graph:0,act:1,flow:10,pr:0,tok:1500,runs:0,rgen:0,ract:0,pages:0,vmin:0,vt:10},
+ 'Invoice processor':{aud:'emp',tier:'standard',users:20,cpu:2,lic:0,cls:0,gen:1,graph:0,act:1,flow:0,pr:0,tok:1500,runs:2000,rgen:1,ract:3,pages:4000,vmin:0,vt:10},
+ 'Phone line':{aud:'cust',tier:'standard',users:3000,cpu:1,lic:0,cls:0,gen:0,graph:0,act:0,flow:0,pr:0,tok:1500,runs:0,rgen:0,ract:0,pages:0,vmin:9000,vt:35}
+};
+const KEY='agentbill.v1',$=id=>document.getElementById(id);
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||typeof S!=='object')S={...P['HR policy helper'],preset:'HR policy helper'};
+const fmt=n=>Math.round(n).toLocaleString('en-US'),usd=n=>'$'+(n<100?n.toFixed(2):Math.round(n).toLocaleString('en-US'));
+
+function field(k){const f=F[k];return `<div class="f" data-k="${k}" ${f.emp?'data-emp':''}><label for="n_${k}">${f.l}${f.h?`<small>${f.h}</small>`:''}</label><div class="row"><input type="range" id="r_${k}" min="${f.min}" max="${f.max}" step="${f.step}" aria-label="${f.l}"><input type="number" id="n_${k}" min="${f.min}" step="${f.step}" inputmode="decimal"></div></div>`}
+for(const g of ['1','2','2b','3'])$('fields'+g).innerHTML=Object.keys(F).filter(k=>String(F[k].g)===g).map(field).join('');
+$('presets').innerHTML=Object.keys(P).map(n=>`<button class="chip" aria-pressed="false" data-p="${n}">${n}</button>`).join('');
+
+function sync(){
+ for(const k in F){$('r_'+k).value=Math.min(S[k]??0,F[k].max);$('n_'+k).value=S[k]??0}
+ for(const [id,key] of [['aud','aud'],['tier','tier'],['vtier','vt']])for(const b of $(id).children)b.setAttribute('aria-pressed',String(b.dataset.v==String(S[key])));
+ for(const b of $('presets').children)b.setAttribute('aria-pressed',String(b.dataset.p===S.preset));
+ document.querySelector('[data-k=lic]').hidden=S.aud!=='emp';
+ document.querySelector('[data-k=tok]').hidden=S.tier!=='premium';
+ if(S.runs||S.pages||S.vmin)$('more').open=true;
+ calc();
+}
+function calc(){
+ const C=S.users*S.cpu,b=S.aud==='emp'?1-S.lic/100:1;
+ const pr=S.tier==='basic'?C*S.pr/10*1:S.tier==='standard'?C*S.pr/10*15:C*S.pr*S.tok/1000*10;
+ const L=[
+  ['Scripted answers',C*S.cls*1,`${fmt(C*S.cls)} × 1 credit`,1],
+  ['Generative answers',C*S.gen*2,`${fmt(C*S.gen)} × 2 credits`,1],
+  ['Microsoft 365 grounding',C*S.gen*S.graph/100*10,`${fmt(C*S.gen*S.graph/100)} × 10 credits`,1],
+  ['Agent actions',C*S.act*5,`${fmt(C*S.act)} × 5 credits`,1],
+  ['Agent flow steps',C*S.flow/100*13,`${fmt(C*S.flow)} steps × 13 per 100`,1],
+  ['AI prompts ('+S.tier+')',pr,S.tier==='premium'?`${fmt(C*S.pr*S.tok/1000)}k tokens × 10`:`${fmt(C*S.pr)} prompts`,1],
+  ['Autonomous runs',S.runs*(S.rgen*2+S.ract*5),`${fmt(S.runs)} runs`,0],
+  ['Document pages',S.pages*8,`${fmt(S.pages)} × 8 credits`,0],
+  ['Voice minutes',S.vmin*S.vt,`${fmt(S.vmin)} × ${S.vt} credits`,0]
+ ].map(([n,raw,m,cov])=>({n,m,raw,c:cov?raw*b:raw,saved:cov?raw*(1-b):0}));
+ const cr=L.reduce((a,x)=>a+x.c,0),saved=L.reduce((a,x)=>a+x.saved,0),payg=cr*.01;
+ const k=Math.floor(cr/25000),mix=k*200+(cr-k*25000)*.01,all=Math.ceil(cr/25000)*200;
+ const opts=[['Pay as you go',payg,'$0.01 per credit, billed monthly'],[`${k} pack${k===1?'':'s'} + pay as you go for the rest`,mix,'packs billed annually'],[`${Math.ceil(cr/25000)} credit pack${Math.ceil(cr/25000)===1?'':'s'}`,all,`${fmt(Math.ceil(cr/25000)*25000)} credits a month`]].filter((o,i)=>!(i===1&&k===0)&&!(i===2&&cr===0));
+ const best=opts.reduce((a,o)=>o[1]<a[1]?o:a,opts[0]);
+ const mx=Math.max(1,...L.map(x=>x.c));
+ $('tot').innerHTML=`${usd(best[1])}<small> /mo</small>`;
+ $('dtot').textContent=`${usd(best[1])}/mo · ${fmt(cr)} credits`;
+ $('totsub').innerHTML=`<b class="num">${fmt(cr)}</b> credits a month · <b class="num">${usd(best[1]*12)}</b> a year · <b class="num">${C+S.runs?usd(best[1]/(C+S.runs)):'$0'}</b> per conversation or run`;
+ $('items').innerHTML=L.filter(x=>x.raw>0).map(x=>`<li><span>${x.n}<span class="meta">${x.m}${x.saved>0?` · ${fmt(x.saved)} free for licensed users`:''}</span></span><span class="num">${fmt(x.c)}</span><span class="bar"><i style="width:${(x.c/mx*100).toFixed(1)}%"></i></span></li>`).join('')||'<li class="free"><span>Nothing billable yet. Add some activity on the left.</span><span></span></li>';
+ $('paytbl').innerHTML=opts.map(o=>`<tr class="${o===best?'best':''}"><td>${o===best?'✓ ':''}${o[0]}<br><small style="font-weight:400">${o[2]}</small></td><td class="num">${usd(o[1])}</td></tr>`).join('');
+ const top=[...L].sort((a,b)=>b.c-a.c)[0],t=[];
+ if(saved>0)t.push(`Licensed Microsoft 365 Copilot users already save you ${fmt(saved)} credits (${usd(saved*.01)}) a month on this agent.`);
+ if(S.aud==='emp'&&S.lic<100&&cr>0)t.push(`Each 10% more of your users with a Microsoft 365 Copilot licence removes about ${usd(L.slice(0,6).reduce((a,x)=>a+x.raw,0)*.001)} a month from this bill.`);
+ if(top&&top.n.startsWith('Microsoft 365'))t.push('Grounding in Microsoft 365 data costs 10 credits a time. Point common questions at a SharePoint knowledge source or a scripted topic instead.');
+ if(top&&top.n.startsWith('Generative'))t.push('Turn your ten most-asked questions into scripted topics: 1 credit instead of 2.');
+ if(top&&top.n.startsWith('AI prompts'))t.push(S.tier==='premium'?'Premium and reasoning models bill per token. Try a standard model for routine prompts and keep reasoning for the hard ones.':'Check whether a basic model handles your prompts: 1 credit per 10 replies instead of 15.');
+ if(top&&top.n.startsWith('Agent actions'))t.push('Combine several connector calls into one agent flow: 100 flow steps cost 13 credits, one action costs 5.');
+ if(top&&top.n.startsWith('Voice'))t.push('Voice is the priciest channel. Send simple requests to chat or a text callback where you can.');
+ if(top&&top.n.startsWith('Document'))t.push('Only send the pages that matter: split cover sheets and terms pages out before processing.');
+ if(best===opts[0]&&cr>15000)t.push(`You're near a pack. Packs cost $0.008 a credit; one pays off once you use more than 20,000 credits a month.`);
+ if(best!==opts[0])t.push('Packs reset every month with no rollover. Size them to a normal month and let pay-as-you-go absorb spikes.');
+ t.push('Set a spending limit on the pay-as-you-go billing plan in the Power Platform admin center so a busy month never surprises you.');
+ $('tips').innerHTML=t.slice(0,4).map(x=>`<li>${x}</li>`).join('');
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ calc.last={cr,best,L,C};
+}
+function set(k,v){const f=F[k];v=parseFloat(v);if(isNaN(v))v=0;S[k]=Math.max(f.min,v);S.preset=null;
+ for(const b of $('presets').children)b.setAttribute('aria-pressed','false');
+ if($('r_'+k)!==document.activeElement)$('r_'+k).value=Math.min(S[k],f.max);if($('n_'+k)!==document.activeElement)$('n_'+k).value=S[k];calc()}
+document.addEventListener('input',e=>{const m=e.target.id.match(/^[rn]_(\w+)$/);if(m)set(m[1],e.target.value)});
+for(const [id,key] of [['aud','aud'],['tier','tier'],['vtier','vt']])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[key]=key==='vt'?+b.dataset.v:b.dataset.v;S.preset=null;sync()});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S={...P[b.dataset.p],preset:b.dataset.p};sync()});
+$('reset').addEventListener('click',()=>{S={...P['HR policy helper'],preset:'HR policy helper'};sync();scrollTo({top:0,behavior:'smooth'})});
+$('copy').addEventListener('click',async()=>{const {cr,best,L,C}=calc.last;
+ const txt=`Copilot Studio agent estimate (Agent Bill)\n${fmt(S.users)} users · ${fmt(C)} conversations/month · ${S.aud==='emp'?'employees':'customers'}\n\n`+L.filter(x=>x.raw>0).map(x=>`${x.n}: ${fmt(x.c)} credits`).join('\n')+`\n\nTotal: ${fmt(cr)} credits/month\nCheapest: ${best[0]} — ${usd(best[1])}/month (${usd(best[1]*12)}/year)\n\nRates: Microsoft Copilot Studio billing rates, updated 24 Nov 2026. Estimate only.`;
+ try{await navigator.clipboard.writeText(txt);$('copied').hidden=false;setTimeout(()=>$('copied').hidden=true,4000)}catch(err){$('copied').textContent='Copy was blocked by your browser.';$('copied').hidden=false}});
+const d=new Date();$('rdate').textContent=d.toLocaleDateString('en-CA',{year:'numeric',month:'short',day:'numeric'});
+const io=new IntersectionObserver(es=>{for(const x of es)$('dock').classList.toggle('on',!x.isIntersecting)},{threshold:0});io.observe($('tot'));
+sync();
+const Q=[
+ {k:'who',q:'Who will use your agent?',h:'Pick one.',o:[['staff','Staff at my organization'],['cust','Customers or the public'],['auto','Nobody. It works on its own','Like sorting emails or reading invoices']]},
+ {k:'n',q:'About how many people will use it?',h:'A rough guess is fine.',if:w=>w.who!=='auto',o:[[25,'About 25'],[100,'About 100'],[1000,'About 1,000'],[10000,'About 10,000']]},
+ {k:'often',q:'How often will each person use it?',if:w=>w.who!=='auto',o:[[1,'About once a month'],[4,'About once a week'],[20,'Most work days']]},
+ {k:'does',q:'What will it mostly do?',h:'Pick the closest one.',if:w=>w.who!=='auto',o:[['set','Give set answers','Replies you write in advance'],['docs','Answer from documents or websites','The AI writes the reply'],['m365','Answer from Microsoft 365','Email, Teams, SharePoint files'],['tasks','Do tasks for people','Like book, update or create things'],['mix','A mix of these']]},
+ {k:'lic',q:'How many of them have Microsoft 365 Copilot?',h:'Their chats are free. If you don’t know, pick “Not sure” and we’ll assume none.',if:w=>w.who==='staff',o:[[0,'None or not sure'],[25,'Some (about a quarter)'],[70,'Most'],[100,'All of them']]},
+ {k:'runs',q:'How many times a month will it run?',h:'One run is one job, like one email or one invoice.',if:w=>w.who==='auto',o:[[100,'About 100'],[1000,'About 1,000'],[10000,'About 10,000'],[50000,'About 50,000']]},
+ {k:'docs',q:'Does it read documents?',if:w=>w.who==='auto',o:[[0,'No'],[1,'Yes, about 1 page each time'],[5,'Yes, about 5 pages each time']]}
+];
+const DOES={set:{cls:3,gen:.5,graph:0,act:0,flow:0},docs:{cls:1,gen:3,graph:0,act:0,flow:0},m365:{cls:1,gen:3,graph:100,act:0,flow:0},tasks:{cls:1,gen:1,graph:0,act:2,flow:20},mix:{cls:1,gen:2,graph:30,act:1,flow:10}};
+let W={},wi=0;try{W=JSON.parse(localStorage.getItem(KEY+'.w'))||{}}catch(e){}
+const steps=()=>Q.filter(s=>!s.if||s.if(W));
+function apply(){const z={users:0,cpu:0,lic:0,cls:0,gen:0,graph:0,act:0,flow:0,pr:0,tok:1500,runs:0,rgen:0,ract:0,pages:0,vmin:0,vt:10,tier:'standard'};
+ if(W.who==='auto'){Object.assign(z,{aud:'emp',runs:W.runs||0,rgen:1,ract:2,pages:(W.runs||0)*(W.docs||0)})}
+ else Object.assign(z,{aud:W.who==='cust'?'cust':'emp',users:W.n||0,cpu:W.often||0,lic:W.who==='staff'?(W.lic||0):0},DOES[W.does]||{});
+ S={...z,preset:null};sync()}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function wdraw(){const st=steps();try{localStorage.setItem(KEY+'.w',JSON.stringify(W))}catch(e){}
+ if(wi>=st.length)return wresult(st.length);
+ const s=st[wi];
+ $('wbody').innerHTML=`<div class="prog"><span>Question ${wi+1} of ${st.length}</span><span class="dots">${st.map((x,i)=>`<i class="${i<=wi?'on':''}"></i>`).join('')}</span></div>
+ <h2 class="wq" id="wq" tabindex="-1">${esc(s.q)}</h2>${s.h?`<p class="wh">${esc(s.h)}</p>`:'<p class="wh"></p>'}
+ <div class="opts" role="group" aria-labelledby="wq">${s.o.map((o,i)=>`<button class="opt" data-i="${i}" aria-pressed="${W[s.k]===o[0]}"><span class="ic">${i+1}</span><span>${esc(o[1])}${o[2]?`<small>${esc(o[2])}</small>`:''}</span></button>`).join('')}</div>
+ <div class="nav"><button class="btn ghost" id="wb" ${wi?'':'disabled'}>← Back</button><button class="btn" id="wn" ${W[s.k]===undefined?'disabled':''}>Next →</button></div>`;
+ $('wq').focus({preventScroll:true})}
+function wresult(n){apply();const {cr,best,L,C}=calc.last;const top=[...L].filter(x=>x.c>0).sort((a,b)=>b.c-a.c).slice(0,3);
+ $('wbody').innerHTML=`<div class="prog"><span>Your estimate</span><span class="dots">${Array.from({length:n},()=>'<i class="on"></i>').join('')}</span></div>
+ <h2 class="wq" id="wq" tabindex="-1">Your agent will cost about</h2>
+ <div class="big num">${usd(best[1])}</div><p class="say">a month. That is about <b class="num">${usd(best[1]*12)}</b> a year.</p>
+ ${top.length?`<p class="wh" style="margin-top:22px;margin-bottom:0">Where the money goes:</p><ul class="why">${top.map(x=>`<li><span>${esc(x.n)}</span><b class="num">${usd(x.c*.01)}</b></li>`).join('')}</ul>`:'<p class="wh" style="margin-top:18px">Nothing to pay. Licensed users cover all of it.</p>'}
+ <div class="box"><b>Cheapest way to pay</b>${esc(best[0])}.</div>
+ ${$('tips').firstElementChild?`<div class="box" style="background:var(--bg)"><b>One way to pay less</b>${$('tips').firstElementChild.textContent}</div>`:''}
+ <div class="nav"><button class="btn ghost" id="wb">← Change answers</button><button class="btn" id="wcopy">Copy result</button></div>
+ <p class="note" style="text-align:center">An estimate, not a quote. Want to tune every number? Switch to <button class="chip" id="wd" style="min-height:36px;padding:2px 12px;border-width:1px">Detailed</button></p>`;
+ $('wq').focus({preventScroll:true})}
+$('wbody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const st=steps();
+ if(b.dataset.i!==undefined){const s=st[wi];W[s.k]=s.o[+b.dataset.i][0];wi++;wdraw();return}
+ if(b.id==='wn'){wi++;wdraw()}else if(b.id==='wb'){wi=Math.max(0,Math.min(wi,st.length)-1);wdraw()}
+ else if(b.id==='wd')mode(false);else if(b.id==='wcopy')$('copy').click()});
+document.addEventListener('keydown',e=>{if(!document.body.classList.contains('simple')||e.target.tagName==='INPUT')return;const n=+e.key;const o=$('wbody').querySelectorAll('.opt');if(n>=1&&n<=o.length)o[n-1].click()});
+function mode(simple){document.body.classList.toggle('simple',simple);$('mSimple').setAttribute('aria-pressed',simple);$('mDetail').setAttribute('aria-pressed',!simple);try{localStorage.setItem(KEY+'.m',simple?'s':'d')}catch(e){}if(simple){wi=0;wdraw()}}
+$('mSimple').onclick=()=>mode(true);$('mDetail').onclick=()=>mode(false);
+let m0='s';try{m0=localStorage.getItem(KEY+'.m')||'s'}catch(e){}
+mode(m0==='s');
+}
+</script>
+</body>
+</html>

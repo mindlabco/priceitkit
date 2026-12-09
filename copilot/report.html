@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>State of Copilot spend</title>
+<meta name="description" content="Live, anonymous medians from teams who used the Free vs Premium Copilot Calculator: break-even minutes, time saved, seat use and how often premium Copilot pays off.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f3,#111318);--panel:light-dark(#ffffff,#1b1e26);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#5b6170,#a8afbe);--line:light-dark(#dfe1e6,#2d3240);--or:#FF7A1A;--gr:light-dark(#1f9d5b,#3DDC84)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,'Noto Sans Devanagari','Noto Sans SC',system-ui,sans-serif;border-top:6px solid var(--or);border-bottom:6px solid #3DDC84;
+ background:radial-gradient(900px 420px at 0% -120px,color-mix(in srgb,var(--or) 13%,transparent),transparent 70%),radial-gradient(800px 380px at 100% -160px,color-mix(in srgb,#3DDC84 10%,transparent),transparent 70%),var(--bg);background-repeat:no-repeat}
+main{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+a{color:var(--or);font-weight:700}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:16px}.top a{color:var(--mute);text-decoration:none}
+.langs a{font-weight:600;text-decoration:underline}.langs b{color:var(--ink)}
+.series{font-weight:900;font-size:14px;margin-bottom:12px}.series b:nth-child(2){color:var(--or)}.series b:nth-child(3){color:var(--gr)}
+h1{font-weight:900;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 10px;letter-spacing:-.02em}
+.lede{color:var(--mute);max-width:64ch;margin:0 0 8px;font-size:17px}
+.upd{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:22px;box-shadow:0 1px 2px rgb(0 0 0/.04),0 10px 30px -12px rgb(0 0 0/.12)}
+h2{font-size:19px;margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:22px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.tile .l{font-size:13px;font-weight:600;color:var(--mute)}
+.tile .v{font-weight:900;font-size:clamp(28px,4vw,40px);line-height:1.15;font-variant-numeric:tabular-nums}
+.tile.hi{border-top:5px solid var(--or)}.tile.hi .v{color:var(--or)}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:13px;color:var(--mute);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.na{color:var(--mute);font-weight:500}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:6em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:18px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}.bar .t div{height:100%;background:linear-gradient(90deg,var(--or),#3DDC84);border-radius:999px}
+.bar .n{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.empty{font-size:18px;font-weight:700;margin:0 0 16px}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:12px;background:var(--or);color:#fff;text-decoration:none;font-weight:800}
+.note{font-size:14px;color:var(--mute);max-width:75ch}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="./" id="back"></a><span class="langs" id="langs"></span></div>
+  <div class="series"><b>BUILD IT. </b><b>BREAK IT. </b><b>PRICE IT.</b></div>
+  <h1 id="t"></h1>
+  <p class="lede" id="lede"></p>
+  <p class="upd" id="upd"></p>
+  <div id="out" aria-live="polite"></div>
+  <p class="note" id="method"></p>
+  <p class="note" id="cite"></p>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), q=new URLSearchParams(location.search);
+const lg=['fr','es','hi','zh'].includes(q.get('lang'))?q.get('lang'):'en';
+const T={
+en:{html:'en',loc:'en-US',t:'State of Copilot spend',lede:'Live medians from teams who added their numbers to the Free vs Premium Copilot Calculator. Anonymous, and updated as new teams join.',
+ few:(n,m)=>`The report opens once ${m} teams have added their numbers. So far: ${n}.`,go:'Add your team\'s numbers',back:'← Back to the calculator',
+ teams:'Teams so far',be:'Median break-even',mins:'Median premium-only time saved',pays:'Premium pays off',used:'Median seats really used',roi:'Median return',
+ sizeT:'By team size',roleT:'By role',monthT:'Teams added each month',cols:['','Teams','Break-even','Time saved','Premium pays off','Seats used'],
+ bands:['1 to 9 people','10 to 49 people','50 to 249 people','250+ people'],roles:{finance:'Finance',hr:'HR',sales:'Sales',it:'IT',exec:'Executive assistants',ops:'Operations'},
+ na:'Not enough teams yet',min:' min',week:' min/wk',upd:d=>`Updated ${d}`,
+ method:'How this works: each team\'s own estimate in the calculator, not measured usage. Medians, so a few extreme entries don\'t move the numbers. Groups with fewer than 5 teams are hidden. No names, emails, companies or IP addresses are stored.',
+ cite:'Free to quote with a link to this page.',err:'The report couldn\'t load. Try again in a minute.'},
+fr:{html:'fr-CA',loc:'fr-CA',t:'Où en sont les dépenses Copilot',lede:'Médianes en direct des équipes qui ont ajouté leurs chiffres au calculateur Copilot gratuit ou premium. Anonyme, et mis à jour à mesure que des équipes s\'ajoutent.',
+ few:(n,m)=>`Le rapport s'ouvre dès que ${m} équipes ont ajouté leurs chiffres. Jusqu'ici : ${n}.`,go:'Ajouter les chiffres de votre équipe',back:'← Retour au calculateur',
+ teams:'Équipes jusqu\'ici',be:'Seuil de rentabilité médian',mins:'Temps gagné médian (premium seulement)',pays:'Premium est rentable',used:'Licences vraiment utilisées (médiane)',roi:'Rendement médian',
+ sizeT:'Selon la taille de l\'équipe',roleT:'Selon le rôle',monthT:'Équipes ajoutées chaque mois',cols:['','Équipes','Seuil','Temps gagné','Premium rentable','Licences utilisées'],
+ bands:['1 à 9 personnes','10 à 49 personnes','50 à 249 personnes','250 personnes et plus'],roles:{finance:'Finances',hr:'RH',sales:'Ventes',it:'TI',exec:'Adjointes de direction',ops:'Opérations'},
+ na:'Pas encore assez d\'équipes',min:' min',week:' min/sem.',upd:d=>`Mis à jour le ${d}`,
+ method:'Fonctionnement : l\'estimation de chaque équipe dans le calculateur, pas une utilisation mesurée. Des médianes, pour que quelques valeurs extrêmes ne faussent pas les chiffres. Les groupes de moins de 5 équipes sont masqués. Aucun nom, courriel, entreprise ni adresse IP n\'est conservé.',
+ cite:'Libre de citer avec un lien vers cette page.',err:'Le rapport n\'a pas pu se charger. Réessayez dans une minute.'},
+es:{html:'es',loc:'es-MX',t:'Cómo va el gasto en Copilot',lede:'Medianas en vivo de los equipos que agregaron sus cifras a la calculadora de Copilot gratis o premium. Anónimo y actualizado a medida que se suman equipos.',
+ few:(n,m)=>`El informe se abre cuando ${m} equipos hayan agregado sus cifras. Hasta ahora: ${n}.`,go:'Agregar las cifras de tu equipo',back:'← Volver a la calculadora',
+ teams:'Equipos hasta ahora',be:'Punto de equilibrio medio',mins:'Tiempo ahorrado medio (solo premium)',pays:'Premium se paga solo',used:'Licencias realmente usadas (mediana)',roi:'Retorno medio',
+ sizeT:'Por tamaño de equipo',roleT:'Por rol',monthT:'Equipos agregados por mes',cols:['','Equipos','Equilibrio','Tiempo ahorrado','Premium se paga','Licencias usadas'],
+ bands:['1 a 9 personas','10 a 49 personas','50 a 249 personas','250 personas o más'],roles:{finance:'Finanzas',hr:'RR. HH.',sales:'Ventas',it:'TI',exec:'Asistentes ejecutivos',ops:'Operaciones'},
+ na:'Aún no hay suficientes equipos',min:' min',week:' min/sem.',upd:d=>`Actualizado el ${d}`,
+ method:'Cómo funciona: la estimación de cada equipo en la calculadora, no un uso medido. Medianas, para que unos pocos valores extremos no muevan las cifras. Se ocultan los grupos con menos de 5 equipos. No se guardan nombres, correos, empresas ni direcciones IP.',
+ cite:'Puedes citarlo con un enlace a esta página.',err:'No se pudo cargar el informe. Inténtalo en un minuto.'},
+hi:{html:'hi',loc:'hi-IN',t:'Copilot खर्च की स्थिति',lede:'मुफ़्त बनाम प्रीमियम Copilot कैलकुलेटर में अपने आंकड़े जोड़ने वाली टीमों के लाइव मध्य मान। गुमनाम, और नई टीमों के जुड़ने पर अपडेट।',
+ few:(n,m)=>`${m} टीमों के आंकड़े जुड़ने पर रिपोर्ट खुलेगी। अब तक: ${n}।`,go:'अपनी टीम के आंकड़े जोड़ें',back:'← कैलकुलेटर पर वापस',
+ teams:'अब तक की टीमें',be:'मध्य ब्रेक-ईवन',mins:'मध्य बचा समय (सिर्फ़ प्रीमियम)',pays:'प्रीमियम फ़ायदेमंद',used:'वास्तव में उपयोग हुई सीटें (मध्य)',roi:'मध्य रिटर्न',
+ sizeT:'टीम के आकार के अनुसार',roleT:'भूमिका के अनुसार',monthT:'हर महीने जुड़ी टीमें',cols:['','टीमें','ब्रेक-ईवन','बचा समय','प्रीमियम फ़ायदेमंद','उपयोग हुई सीटें'],
+ bands:['1 से 9 लोग','10 से 49 लोग','50 से 249 लोग','250+ लोग'],roles:{finance:'वित्त',hr:'मानव संसाधन',sales:'बिक्री',it:'आईटी',exec:'कार्यकारी सहायक',ops:'संचालन'},
+ na:'अभी पर्याप्त टीमें नहीं',min:' मिनट',week:' मिनट/सप्ताह',upd:d=>`${d} को अपडेट`,
+ method:'यह कैसे काम करता है: कैलकुलेटर में हर टीम का अपना अनुमान, मापा गया उपयोग नहीं। मध्य मान, ताकि कुछ असामान्य आंकड़े नतीजे न बदलें। 5 से कम टीमों वाले समूह छिपे हैं। कोई नाम, ईमेल, कंपनी या आईपी पता सहेजा नहीं जाता।',
+ cite:'इस पेज के लिंक के साथ उद्धृत करने के लिए मुफ़्त।',err:'रिपोर्ट लोड नहीं हो सकी। एक मिनट बाद फिर कोशिश करें।'},
+zh:{html:'zh-Hans',loc:'zh-CN',t:'Copilot 支出现状',lede:'来自在“免费版与高级版 Copilot 计算器”中添加了数字的团队的实时中位数。匿名，并随新团队加入而更新。',
+ few:(n,m)=>`达到 ${m} 个团队添加数字后，报告才会开放。目前：${n} 个。`,go:'添加你团队的数字',back:'← 返回计算器',
+ teams:'目前团队数',be:'盈亏平衡中位数',mins:'节省时间中位数（仅高级版）',pays:'高级版划算的比例',used:'实际使用的席位（中位数）',roi:'回报中位数',
+ sizeT:'按团队规模',roleT:'按岗位',monthT:'每月新增团队',cols:['','团队','盈亏平衡','节省时间','高级版划算','席位使用'],
+ bands:['1 到 9 人','10 到 49 人','50 到 249 人','250 人以上'],roles:{finance:'财务',hr:'人力资源',sales:'销售',it:'IT',exec:'行政助理',ops:'运营'},
+ na:'团队数量还不够',min:' 分钟',week:' 分钟/周',upd:d=>`更新于 ${d}`,
+ method:'说明：数据是各团队在计算器中的自行估算，不是实测使用量。采用中位数，少数极端值不会影响结果。少于 5 个团队的分组不显示。不保存任何姓名、邮箱、公司或 IP 地址。',
+ cite:'可免费引用，请附上本页链接。',err:'报告无法加载，请稍后再试。'}}[lg];
+document.documentElement.lang=T.html; document.title=T.t;
+const nf=(n,d=0)=>Number(n).toLocaleString(T.loc,{maximumFractionDigits:d});
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const calc='./'+(lg==='en'?'':lg);
+$('t').textContent=T.t;$('lede').textContent=T.lede;$('back').textContent=T.back;$('back').href=calc;$('method').textContent=T.method;$('cite').textContent=T.cite;
+const L={en:'English',fr:'Français',es:'Español',hi:'हिन्दी',zh:'中文'};
+$('langs').innerHTML=Object.keys(L).map(k=>k===lg?`<b>${L[k]}</b>`:`<a href="report.html${k==='en'?'':'?lang='+k}">${L[k]}</a>`).join(' · ');
+const tile=(l,v,hi)=>`<div class="tile${hi?' hi':''}"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div></div>`;
+fetch('https://blog.dodhia.co/copilot-calculator/bench.php?report=1',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  const o=$('out');
+  if(!d.enough){o.innerHTML=`<div class="card"><p class="empty">${esc(T.few(nf(d.total||0),d.min||20))}</p><a class="go" href="${calc}">${esc(T.go)} →</a></div>`;return}
+  const p=d.updated.split('-').map(Number);$('upd').textContent=T.upd(new Date(p[0],p[1]-1,p[2]).toLocaleDateString(T.loc,{year:'numeric',month:'long',day:'numeric'}));
+  const a=d.all;
+  let h=`<div class="tiles">${tile(T.teams,nf(d.total))}${tile(T.be,nf(a.be,1)+T.min,1)}${tile(T.mins,nf(a.mins)+T.week)}${tile(T.pays,nf(a.pays)+'%')}${tile(T.used,nf(a.used)+'%')}${tile(T.roi,nf(a.roi,1)+'×')}</div>`;
+  const row=(name,s)=>s&&s.be!=null?`<tr><td>${esc(name)}</td><td class="n">${nf(s.n)}</td><td class="n">${nf(s.be,1)}${T.min}</td><td class="n">${nf(s.mins)}${T.week}</td><td class="n">${nf(s.pays)}%</td><td class="n">${nf(s.used)}%</td></tr>`
+    :`<tr><td>${esc(name)}</td><td class="n">${nf(s?s.n:0)}</td><td class="na" colspan="4">${esc(T.na)}</td></tr>`;
+  const head=`<thead><tr>${T.cols.map((c,i)=>`<th${i?' class="n"':''}>${esc(c)}</th>`).join('')}</tr></thead>`;
+  h+=`<section class="card"><h2>${esc(T.sizeT)}</h2><div class="wrap"><table>${head}<tbody>${d.bands.map((s,i)=>row(T.bands[i],s)).join('')}</tbody></table></div></section>`;
+  const roles=Object.keys(d.roles||{});
+  if(roles.length)h+=`<section class="card"><h2>${esc(T.roleT)}</h2><div class="wrap"><table>${head}<tbody>${roles.map(k=>row(T.roles[k]||k,d.roles[k])).join('')}</tbody></table></div></section>`;
+  const mx=Math.max(1,...d.months.map(m=>m.n));
+  h+=`<section class="card"><h2>${esc(T.monthT)}</h2><div class="bars">${d.months.map(m=>{const q=m.m.split('-').map(Number);return `<div class="bar"><span>${esc(new Date(q[0],q[1]-1,1).toLocaleDateString(T.loc,{year:'numeric',month:'short'}))}</span><div class="t"><div style="width:${m.n/mx*100}%"></div></div><span class="n">${nf(m.n)}</span></div>`}).join('')}</div></section>`;
+  o.innerHTML=h;
+}).catch(()=>{$('out').innerHTML=`<div class="card"><p class="empty">${esc(T.err)}</p></div>`});
+})();
+</script>
+</body>
+</html>

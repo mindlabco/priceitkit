@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price It Kit</title>
+<meta name="description" content="Free, simple calculators for Microsoft Copilot costs. Find out if the paid Copilot licence pays for itself, or what a Copilot Studio agent will cost to run. No sign-up.">
+<meta property="og:title" content="Price It Kit: free Copilot cost calculators">
+<meta property="og:description" content="Should my staff pay for Copilot? What will my agent cost to run? Plain answers in a few clicks.">
+<link rel="canonical" href="https://priceitkit.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Cpath d='M9 22l5-5 4 4 6-8' stroke='%233DDC84' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='13' r='3' fill='%23FF7A1A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm and plain; two clear doors, nothing else competing.
+   IDEA: a toolbox lid opened to two labelled tools.
+   PICTURE: two big cards, each a question in everyday words.
+   COLOUR and TYPE: series brand — charcoal, orange #FF7A1A, green #3DDC84; Inter.
+   LAYOUT: shared top bar, short title, two doors side by side, stacked on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f3,#111318);--panel:light-dark(#fff,#1b1e26);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#5b6170,#a8afbe);--line:light-dark(#dfe1e6,#2d3240);--or:#FF7A1A;--gr:light-dark(#1f9d5b,#3DDC84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body>
+<nav class="pk-nav" aria-label="Site"><a class="pk-home" href="/" aria-current="page"><span class="pk-dot"></span>Price It Kit</a><span class="pk-links"><a href="/copilot/">Copilot licence</a><a href="/agent/">Agent cost</a></span></nav>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px) 40px}
+h1{font-size:clamp(34px,5.5vw,56px);font-weight:900;line-height:1.05;margin:0;text-wrap:balance;max-width:18ch}
+.lede{color:var(--mute);font-size:19px;margin:14px 0 36px;max-width:52ch}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.door{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,3vw,34px);border-radius:20px;background:var(--panel);border:2px solid var(--line);text-decoration:none;transition:border-color .2s,transform .2s}
+.door:hover{border-color:var(--ink);transform:translateY(-2px)}
+.ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center}
+.door h2{font-size:clamp(24px,3vw,30px);font-weight:800;line-height:1.15;margin:0}
+.door p{margin:0;color:var(--mute)}
+.door ul{margin:0;padding-left:20px;color:var(--mute);font-size:16px}
+.go{margin-top:auto;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.go span:last-child{font-size:22px}
+.time{font-size:14px;font-weight:600;color:var(--mute)}
+@media(max-width:720px){.doors{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+ <h1>Know what Copilot will cost before you pay.</h1>
+ <p class="lede">Two free calculators. Pick the question you have. No sign-up, and your numbers stay in your browser.</p>
+ <div class="doors">
+  <a class="door" href="/copilot/">
+   <span class="ico" style="background:color-mix(in srgb,var(--or) 18%,transparent)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FF7A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 11l2 2 4-4"/></svg></span>
+   <h2>Should my staff pay for Copilot?</h2>
+   <p>Free Copilot Chat or the paid Microsoft 365 Copilot licence: see which one your team needs, and how much time each person must save to break even.</p>
+   <span class="time">About 3 minutes · 5 languages · USD, CAD, GBP, EUR, INR</span>
+   <span class="go"><span>Check the licence</span><span aria-hidden="true">→</span></span>
+  </a>
+  <a class="door" href="/agent/">
+   <span class="ico" style="background:color-mix(in srgb,var(--gr) 18%,transparent)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1f9d5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.3-1.5L14.3 21 12 19.5 9.7 21l-2.4-1.5L5 21z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+   <h2>What will my agent cost to run?</h2>
+   <p>Answer a few plain questions about your Copilot Studio agent and get one monthly number, plus the cheapest way to pay for it.</p>
+   <span class="time">About 1 minute · simple or detailed</span>
+   <span class="go"><span>Price an agent</span><span aria-hidden="true">→</span></span>
+  </a>
+ </div>
+</main>
+
+<style>
+footer{max-width:1100px;margin:0 auto;padding:8px max(5vw,16px) 48px;color:var(--mute);font-size:14px}
+footer p{margin:6px 0;max-width:75ch}
+.series{font-weight:900;color:var(--ink)}.series b:nth-child(2){color:var(--or)}.series b:nth-child(3){color:var(--gr)}
+</style>
+<footer>
+ <p class="series"><b>BUILD IT. </b><b>BREAK IT. </b><b>PRICE IT.</b></p>
+ <p>Made by Paras Dodhia. Read more on <a href="https://blog.dodhia.co">The Signal</a>.</p>
+ <p>Independent community tools, not affiliated with Microsoft. Prices come from Microsoft's published pages and can change; always check before you buy.</p>
+</footer>
+</body>
+</html>

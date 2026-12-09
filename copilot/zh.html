@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>免费版与高级版 Copilot 计算器</title>
+<meta name="description" content="Microsoft 365 Copilot 付费许可证值得买吗？还是免费的 Copilot Chat 就够用？勾选你的任务，按分钟算出回本点，支持美元和加元。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a money tool — direct, numbers first, like a newspaper graphics desk.
+   IDEA: first ask "do you even need premium?", then the channel's whiteboard break-even, live.
+   COLOUR and TYPE: channel brand — charcoal #111318, orange #FF7A1A, green #3DDC84; Inter 900/600. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f3,#111318);--panel:light-dark(#ffffff,#1b1e26);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#5b6170,#a8afbe);--line:light-dark(#dfe1e6,#2d3240);--or:#FF7A1A;--gr:light-dark(#1f9d5b,#3DDC84)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,'Noto Sans Devanagari','Noto Sans SC',system-ui,sans-serif;overflow-x:clip;border-top:6px solid var(--or);border-bottom:6px solid #3DDC84}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-weight:900;font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.lede{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.series{font-weight:900;font-size:14px;margin-bottom:14px}.series b:nth-child(2){color:var(--or)}.series b:nth-child(3){color:var(--gr)}
+.langs{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:16px;color:var(--mute)}.langs a{color:var(--mute);font-weight:600}.langs .back{text-decoration:none;font-weight:700}.langs b{color:var(--ink)}
+.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;border-radius:0;min-width:72px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.steplbl{font-weight:900;font-size:13px;letter-spacing:.06em;color:var(--or);margin:0 0 6px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.res{position:sticky;top:16px}
+.f{display:grid;gap:6px;margin-bottom:18px}
+.f label{font-weight:600}
+.row{display:flex;gap:12px;align-items:center}
+input[type=number],select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px}
+input[type=range]{flex:1;accent-color:var(--or);height:44px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--or);flex:none}
+.val{font-weight:800;min-width:5.5em;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+h2{font-size:18px;margin:0 0 14px}
+.sub{font-size:14px;color:var(--mute);margin:-4px 0 14px}
+.big{font-weight:900;font-size:clamp(56px,9vw,104px);line-height:1;color:var(--or);font-variant-numeric:tabular-nums}
+.bigl{font-weight:600;margin:6px 0 20px}
+.bars{display:grid;gap:10px;margin:8px 0 20px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 7em;gap:10px;align-items:center;font-size:15px}
+.track{height:28px;background:var(--bg);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;border-radius:7px;transition:width .4s ease}
+.bar .n{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;border-top:1px solid var(--line);padding-top:14px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:800;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.verdict{margin-top:16px;padding:12px 14px;border-radius:10px;font-weight:700;background:color-mix(in srgb,var(--gr) 14%,transparent)}
+.verdict.bad{background:color-mix(in srgb,var(--or) 16%,transparent)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+a.btn{display:inline-flex;align-items:center;font-weight:700;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none}
+#pcase{display:none}
+@media print{@page{size:letter;margin:14mm}
+:root{color-scheme:light}
+body{background:#fff;color:#16181d;border:0;font-size:12px}
+.band{padding:0;max-width:none}
+.langs,.top,form.card,.s1card,.btns,#sharenote,.notes,.steplbl,.lede,h1,.series,footer,.watch,#watchEp{display:none!important}
+#pcase{display:block;margin-bottom:14px}
+#pcase h1{display:block!important;font-size:24px;margin:0 0 2px}
+#pcase .pd{color:#5b6170;margin:0 0 10px}
+#pcase table{border-collapse:collapse;width:100%;font-size:11px}
+#pcase td{border-bottom:1px solid #dfe1e6;padding:3px 6px}#pcase td+td{text-align:right;font-weight:700}
+#pcase h2{font-size:14px;margin:10px 0 4px}
+.grid,.ag,.vs{display:block!important}.vbox{display:inline-block;width:48%;margin-right:2%;vertical-align:top}.card{border:1px solid #dfe1e6;padding:12px;margin:0 0 10px;break-inside:avoid;box-shadow:none}
+.res{position:static}.big{font-size:44px}.fig{min-height:200px!important}
+.verdict{border:1px solid #dfe1e6}
+#pfoot{display:block!important;font-size:9px;color:#5b6170;margin-top:8px;overflow-wrap:anywhere}}
+#pfoot{display:none}
+button.p{background:var(--or);border-color:var(--or);color:#fff}
+/* Step 1: tasks */
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px;margin:0}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}
+.task input{width:22px;height:22px;margin-top:2px;accent-color:var(--or);flex:none}
+.task .t{font-weight:600;line-height:1.35}
+.tag{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:6px}
+.tag.free{background:color-mix(in srgb,var(--gr) 18%,transparent);color:var(--gr)}
+.watch{font-size:13px;font-weight:700;color:var(--ink);margin-left:6px;white-space:nowrap}
+.tag.prem{background:color-mix(in srgb,var(--or) 18%,transparent);color:var(--or)}
+.tsum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.tbig{font-weight:900;font-size:clamp(40px,6vw,64px);line-height:1;font-variant-numeric:tabular-nums}
+.tmsg{font-weight:700}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}.tsum{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body>
+<nav class="pk-nav" aria-label="Site"><a class="pk-home" href="/"><span class="pk-dot"></span>Price It Kit</a><span class="pk-links"><a href="/copilot/" aria-current="page">Copilot 许可证</a><a href="/agent/">智能体成本</a></span></nav>
+<main class="band">
+<div id="pcase"><h1 id="pT"></h1><p class="pd" id="pD"></p><h2 id="pA"></h2><table id="pTab"></table></div>
+<nav class="langs" aria-label="Language"><span></span><span><a href="index.html" hreflang="en" lang="en">English</a> · <a href="fr.html" hreflang="fr-CA" lang="fr-CA">Français</a> · <a href="es.html" hreflang="es" lang="es">Español</a> · <a href="hi.html" hreflang="hi" lang="hi">हिन्दी</a> · <b>中文</b></span></nav>
+<div class="series"><b>BUILD IT. </b><b>BREAK IT. </b><b>PRICE IT.</b></div>
+<h1>免费版还是高级版 Copilot：你需要付费许可证吗？</h1>
+<p class="lede">免费的 Copilot Chat 随 Microsoft 365 提供。高级版，即付费的 Microsoft 365 Copilot 许可证，可以在你的邮件、会议和文件中工作。先看看你的哪些任务免费的 Copilot Chat 已经能完成，再看每个人每月需要节省多少分钟才能抵消高级版的费用。</p>
+<style>
+.top{justify-content:space-between}
+.topl{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.top .btns{margin:0}
+.top #sharenote{flex-basis:100%;margin:0!important}
+.start{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+.start b{font-size:15px}
+.start button{background:var(--panel)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;border-bottom:2px solid var(--line);margin:0 0 20px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;scroll-snap-align:start;border:0;border-radius:10px 10px 0 0;background:transparent;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 16px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--or)}
+.sumbar{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;padding:10px 0;margin:0 0 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.sumbar button{min-height:36px;padding:4px 12px;font-size:14px;font-weight:600;background:var(--panel)}
+.sumbar button b{font-weight:900;margin-left:4px}
+.tab{display:none}.tab.on{display:block}
+.steplbl{display:none}
+details.more{border-top:1px solid var(--line);margin:8px 0 14px;padding-top:6px}
+details.more summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:'+';font-weight:900;color:var(--or);font-size:20px;width:16px}
+details.more[open] summary::before{content:'−'}
+details.more summary h2{margin:0}
+@media(max-width:800px){.rf>section:last-child,.ag>section{order:-1}.rf{display:grid}}
+@media(max-width:600px){.top .btns,.start,.sumbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.top .btns>*,.start>*,.sumbar>*{flex:none}.top #sharenote{display:none}.lede{font-size:15px}}
+@media print{.tab{display:block!important}.noprint,#tab-real:not(.has),.rm,#madd,#buse,#c3use,.up{display:none!important}.tabs,.sumbar,.start{display:none!important}}
+</style>
+<div class="top">
+  <div class="topl"><span style="font-weight:600">货币</span>
+  <div class="seg" role="group" aria-label="货币"><button type="button" id="cur-USD" aria-pressed="true">USD</button><button type="button" id="cur-CAD" aria-pressed="false">CAD</button><button type="button" id="cur-GBP" aria-pressed="false">GBP</button><button type="button" id="cur-EUR" aria-pressed="false">EUR</button><button type="button" id="cur-INR" aria-pressed="false">INR</button></div></div>
+  <div class="btns"><button class="p" type="button" id="share">复制分享链接</button><button type="button" id="copy">复制我的数据</button><button type="button" id="pdf"></button><a class="btn" id="mail" href="#"></a><a class="btn" id="li" href="#" target="_blank" rel="noopener"></a></div>
+  <p class="sub" id="sharenote" style="margin:10px 0 0">分享链接会打开本页面，并自动填入你的数据和勾选项，方便你发给经理或财务团队。</p>
+</div>
+<div class="start" id="start"><b id="startL"></b><button type="button" data-go="buy" id="go1"></button><button type="button" data-go="agents" id="go2"></button><button type="button" data-go="real" id="go3"></button></div>
+<div class="tabs" role="tablist" id="tabs"><button type="button" role="tab" data-tab="buy" id="tb-buy"></button><button type="button" role="tab" data-tab="agents" id="tb-agents"></button><button type="button" role="tab" data-tab="company" id="tb-company"></button><button type="button" role="tab" data-tab="real" id="tb-real"></button></div>
+<div class="sumbar" id="sumbar" aria-live="polite"></div>
+<div class="tab on" id="tab-buy" role="tabpanel">
+
+<section class="card s1card" style="margin-bottom:24px" aria-labelledby="s1">
+  <p class="steplbl">第 1 步</p>
+  <h2 id="s1">你的团队用 Copilot 做什么？</h2>
+  <p class="sub">勾选团队每周都会做的所有事情。</p>
+  <div class="tasks" id="tasks"></div>
+  <div class="tsum" aria-live="polite"><div class="tbig" id="tbig">0/0</div><div class="tmsg" id="tmsg"></div></div>
+</section>
+
+<p class="steplbl">第 2 步</p>
+<div class="grid">
+<form class="card" id="in" autocomplete="off">
+  <h2>你的团队</h2>
+  <div class="f"><label for="ppl">使用许可证的人数</label><input id="ppl" type="number" min="1" step="1" value="20" inputmode="numeric"></div>
+  <div class="f"><label for="rate">每小时综合人工成本（<span class="cc">USD</span>)</label><input id="rate" type="number" min="1" step="1" value="50" inputmode="decimal"></div>
+  <div class="f"><label for="lic">高级版许可证</label><select id="lic"></select></div>
+  <div class="f"><label class="chk"><input id="monthly" type="checkbox"> 按月付费而不是按年付费（+5%）</label></div>
+  <div class="f" id="customF" hidden><label for="custom">每位用户每月价格（<span class="cc">USD</span>)</label><input id="custom" type="number" min="0" step="0.5" value="30" inputmode="decimal"></div>
+
+  <h2 style="margin-top:8px">每人每周节省的时间</h2>
+  <p class="sub">请保守估计。只计算第 1 步中需要高级版的任务。</p>
+  <div class="f"><label for="m">会议</label><div class="row"><input id="m" type="range" min="0" max="120" step="5" value="20"><span class="val" id="mv"></span></div></div>
+  <div class="f"><label for="e">邮件</label><div class="row"><input id="e" type="range" min="0" max="120" step="5" value="25"><span class="val" id="ev"></span></div></div>
+  <div class="f"><label for="r">报告和重复性工作</label><div class="row"><input id="r" type="range" min="0" max="120" step="5" value="15"><span class="val" id="rv"></span></div></div>
+  <div class="f"><label for="adopt">现实折算：你实际能拿到的比例</label><div class="row"><input id="adopt" type="range" min="10" max="100" step="5" value="50"><span class="val" id="av"></span></div></div>
+  <details class="more"><summary><h2>容易被忽略的成本</h2></summary>
+  <div class="f"><label for="used">实际使用的许可证比例</label><div class="row"><input id="used" type="range" min="10" max="100" step="5" value="100"><span class="val" id="uv"></span></div></div>
+  <div class="f"><label for="setup">一次性部署成本：培训、清理 SharePoint 权限（<span class="cc">USD</span>)</label><input id="setup" type="number" min="0" step="100" value="0" inputmode="decimal"></div>
+  <div class="f"><label for="agents">Copilot Studio 智能体，每月 Copilot 积分费用（<span class="cc">USD</span>)</label><input id="agents" type="number" min="0" step="10" value="0" inputmode="decimal"></div>
+  <div class="f"><label for="weeks">每年工作周数</label><input id="weeks" type="number" min="30" max="52" step="1" value="52" inputmode="numeric"></div>
+  </details>
+  <button type="button" id="reset">恢复为视频中的示例</button>
+</form>
+
+<section class="card res" aria-live="polite">
+  <h2>回本点</h2>
+  <div class="big" id="be">36 min</div>
+  <div class="bigl">每位活跃用户每月节省这么多时间，即可抵消高级版许可证费用</div>
+  <div class="bars">
+    <div class="bar"><span>每月成本</span><div class="track"><div class="fill" id="bc" style="background:var(--or)"></div></div><span class="n" id="nc"></span></div>
+    <div class="bar"><span>时间价值</span><div class="track"><div class="fill" id="bv" style="background:var(--gr)"></div></div><span class="n" id="nv"></span></div>
+  </div>
+  <dl class="kv">
+    <dt>每月成本（许可证 + 智能体）</dt><dd id="k1"></dd>
+    <dt>每月节省小时数（全部）</dt><dd id="k2"></dd>
+    <dt>每月时间价值（现实折算后）</dt><dd id="k3"></dd>
+    <dt>许可证回报</dt><dd id="k4"></dd>
+    <dt>第一年净价值（扣除部署成本后）</dt><dd id="k5"></dd>
+    <dt>回本时间</dt><dd id="k6"></dd>
+  </dl>
+  <div class="verdict" id="vd"></div>
+</section>
+</div>
+
+<style>
+.ad{margin-top:24px}
+.adrows{display:grid;gap:10px;margin:14px 0 8px}
+.adr{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.adr .lb{font-weight:600}.adr .lb small{display:block;font-weight:600;color:var(--or);font-size:12px}
+.adr .tr{position:relative;height:30px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.adr .fl{height:100%;border-radius:7px;transition:width .4s ease}
+.adr .ln{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
+.adr .n{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.adr.now .tr{box-shadow:0 0 0 2px var(--or)}
+.adr.now .tr{box-shadow:0 0 0 2px var(--or)}
+@media(max-width:520px){.adr{grid-template-columns:minmax(0,1fr) 4em}.adr .lb{grid-column:1/-1}}
+.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:8px}
+.lg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+</style>
+<section class="card ad" aria-live="polite">
+  <h2 id="c2t"></h2>
+  <p class="sub" id="c2s"></p>
+  <div class="adrows" id="c2rows"></div>
+  <div class="lg"><span><i style="background:var(--ink);width:3px;height:14px"></i><span id="c2lc"></span></span></div>
+  <div class="verdict" id="c2v"></div>
+</section>
+
+</div>
+<div class="tab" id="tab-agents" role="tabpanel">
+<style>
+.ag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:4px 0 16px}
+.vbox{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.vbox .l{font-weight:600;font-size:14px;color:var(--mute)}
+.vbox .v{font-weight:900;font-size:clamp(28px,4vw,40px);line-height:1.1;font-variant-numeric:tabular-nums}
+.vbox .s{font-size:14px;color:var(--mute)}
+.vbox.win{border-color:var(--gr);box-shadow:inset 0 0 0 1px var(--gr)}
+@media(max-width:800px){.ag{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.vs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<p class="steplbl" style="margin-top:32px">第 3 步</p>
+<div class="ag">
+<form class="card" id="ain" autocomplete="off">
+  <h2>智能体还是许可证？</h2>
+  <p class="sub">有些工作并不需要给每个人买许可证。一个 Copilot Studio 智能体每次只需几美分就能完成。示例来自本频道真实项目中测得的成本。</p>
+  <div class="f"><label for="job">工作内容</label><select id="job"></select></div>
+  <div class="f"><label for="vol">每月数量</label><input id="vol" type="number" min="0" step="50" value="500" inputmode="numeric"></div>
+  <div class="f"><label for="cpi">每项所需 Copilot 积分</label><input id="cpi" type="number" min="0" step="0.1" value="4.7" inputmode="decimal"></div>
+  <div class="f"><label for="cpc">每个 Copilot 积分的价格（<span class="cc">USD</span>)</label><input id="cpc" type="number" min="0" step="0.0001" value="0.01" inputmode="decimal"><span class="sub" id="cpcnote" style="margin:0"></span></div>
+  <div class="f"><label for="seats">如果手动完成这项工作，需要高级版的人数</label><input id="seats" type="number" min="0" step="1" value="3" inputmode="numeric"></div>
+</form>
+<section class="card" aria-live="polite">
+  <h2>这项工作的每月成本</h2>
+  <div class="vs">
+    <div class="vbox" id="boxA"><div class="l">智能体</div><div class="v" id="aCost"></div><div class="s" id="aPer"></div></div>
+    <div class="vbox" id="boxL"><div class="l">高级版许可证</div><div class="v" id="lCost"></div><div class="s" id="lPer"></div></div>
+  </div>
+  <div class="verdict" id="avd"></div>
+  <dl class="kv" style="margin-top:16px">
+    <dt>智能体每项成本</dt><dd id="a1"></dd>
+    <dt>智能体与许可证成本相同时的数量</dt><dd id="a2"></dd>
+    <dt>智能体每年成本</dt><dd id="a3"></dd>
+  </dl>
+  <h2 id="c1t" style="margin-top:22px"></h2>
+  <div class="fig" id="c1" style="position:relative;min-height:260px"><svg id="c1s" style="position:absolute;inset:0;width:100%;height:100%" role="img"></svg></div>
+  <div class="lg"><span><i style="background:var(--or)"></i><span id="lgA"></span></span><span><i style="background:var(--gr)"></i><span id="lgS"></span></span><span><i style="background:var(--ink);width:8px;height:8px;border-radius:50%"></i><span id="lgY"></span></span></div>
+  <p class="sub" id="c1c" style="margin:8px 0 0;font-weight:700;color:var(--ink)"></p>
+  <p class="sub" style="margin:14px 0 0">许可证能帮助完成很多任务；智能体只做一项工作。如果这些人已经因为其他工作拥有高级版，智能体就是额外成本，而不是节省。 <span id="watchEp"></span></p>
+</section>
+</div>
+
+<style>
+.bt{width:100%;border-collapse:collapse;font-size:15px}
+.bt th{font-size:13px;color:var(--mute);font-weight:600;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.bt td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.bt td.num{width:6.5em}.bt td.pc{width:7.5em}
+.bt input[type=number],.bt input[type=text]{min-height:40px;padding:6px 10px}
+.bt .nm{display:flex;gap:10px;align-items:center;font-weight:600}
+.bt .nm input[type=checkbox]{width:22px;height:22px;accent-color:var(--or);flex:none}
+.bt .ep{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.bt tr.off td{opacity:.45}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.bbars{display:grid;gap:8px;margin:10px 0}
+.bb{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:14px}
+.bb .tr{height:18px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden}.bb .tr div{height:100%;background:var(--or)}
+.bb .n{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.pill.p{background:color-mix(in srgb,var(--or) 18%,transparent);color:var(--or)}.pill.f{background:color-mix(in srgb,var(--gr) 18%,transparent);color:var(--gr)}
+.rm{min-height:36px;min-width:36px;padding:4px 8px;font-size:14px;margin-left:4px}
+.bt td.opt{white-space:nowrap;width:1%}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:600px){.bt thead{display:none}.bt tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}.bt td{border:0;padding:0;width:auto!important}.bt td:first-child{grid-column:1/-1}.bt td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}}
+</style>
+<p class="steplbl" style="margin-top:32px" id="st4"></p>
+<div class="two rf">
+<section class="card noprint">
+  <h2 id="b_t"></h2>
+  <p class="sub" id="b_s"></p>
+  <table class="bt"><thead><tr><th id="bh0"></th><th id="bh1"></th><th id="bh2"></th></tr></thead><tbody id="bsteps"></tbody></table>
+  <p class="sub" id="b_note" style="margin:12px 0 0"></p>
+</section>
+<section class="card" aria-live="polite">
+  <div class="f"><label for="bvol" id="b_vol"></label><input id="bvol" type="number" min="0" step="50" value="500" inputmode="numeric"></div>
+  <dl class="kv"><dt id="b_perL"></dt><dd id="bper"></dd><dt id="b_costL"></dt><dd id="bcost"></dd><dt id="b_monthL"></dt><dd id="bmonth"></dd></dl>
+  <div class="bbars" id="bbars"></div>
+  <div class="verdict" id="btop"></div>
+  <div class="btns"><button type="button" class="p" id="buse"></button></div>
+</section>
+</div>
+
+</div>
+<div class="tab" id="tab-company" role="tabpanel">
+<p class="steplbl" style="margin-top:32px" id="st5"></p>
+<div class="two rf" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+<section class="card">
+  <h2 id="m_t"></h2>
+  <p class="sub" id="m_s"></p>
+  <table class="bt"><thead><tr><th id="mh0"></th><th id="mh1"></th><th id="mh2"></th><th id="mh3"></th></tr></thead><tbody id="mgroups"></tbody></table>
+  <div class="btns"><button type="button" id="madd"></button></div>
+  <div class="f" style="margin:14px 0 0"><label class="chk"><input id="magent" type="checkbox"> <span id="m_agent"></span></label></div>
+</section>
+<section class="card" aria-live="polite">
+  <h2 id="m_mix"></h2>
+  <div class="big" id="mres" style="font-size:clamp(28px,4vw,40px)"></div>
+  <div class="bars" style="margin-top:16px">
+    <div class="bar"><span id="m_mixL"></span><div class="track"><div class="fill" id="mbm" style="background:var(--gr)"></div></div><span class="n" id="mnm"></span></div>
+    <div class="bar"><span id="m_vsL"></span><div class="track"><div class="fill" id="mba" style="background:var(--or)"></div></div><span class="n" id="mna"></span></div>
+  </div>
+  <dl class="kv"><dt id="m_valL"></dt><dd id="mval"></dd><dt id="m_netL"></dt><dd id="mnet"></dd></dl>
+  <div class="verdict" id="msave"></div>
+</section>
+</div>
+
+</div>
+<div class="tab" id="tab-real" role="tabpanel">
+<style>
+.up{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.up input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.up label.btn{cursor:pointer;display:inline-flex;align-items:center;font-weight:700;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--or);color:#fff;border:1px solid var(--or)}
+.up input[type=file]:focus-visible+label,.up label.btn:focus-within{outline:3px solid var(--or);outline-offset:2px}
+.how{font-size:14px;color:var(--mute);margin:0 0 6px}
+.priv{font-size:14px;font-weight:700;color:var(--gr);margin:0 0 18px}
+.names{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:14px;background:var(--bg)}
+.names div{padding:2px 0;border-bottom:1px solid var(--line)}.names div:last-child{border:0}
+.hist{width:100%;border-collapse:collapse;font-size:15px}.hist td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.hist td:first-child{white-space:nowrap;font-weight:700;width:1%}
+.cmp{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 12px}.cmp th,.cmp td{padding:8px;border-bottom:1px solid var(--line);text-align:right}.cmp th:first-child,.cmp td:first-child{text-align:left}.cmp th{font-size:13px;color:var(--mute);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+</style>
+<p class="steplbl" style="margin-top:32px" id="st6"></p>
+<h2 id="r_t" style="font-size:clamp(24px,3vw,32px);margin:0 0 6px"></h2>
+<p class="priv" id="r_s"></p>
+<div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+<section class="card" aria-live="polite">
+  <h2 id="a_t"></h2>
+  <p class="how" id="a_how"></p>
+  <div class="up"><label class="btn" for="afile" id="a_btn"></label><input type="file" id="afile" accept=".csv,text/csv"><button type="button" id="asample"></button></div>
+  <p class="sub" id="anote" hidden></p>
+  <div id="aout" hidden>
+    <div class="cols">
+      <div class="f"><label for="acol" id="a_col"></label><select id="acol"></select></div>
+      <div class="f"><label for="athr" id="a_thr"></label><select id="athr"><option value="30"></option><option value="60"></option><option value="90"></option></select></div>
+    </div>
+    <dl class="kv"><dt id="a_totL"></dt><dd id="atot"></dd><dt id="a_actL"></dt><dd id="aact"></dd><dt id="a_unL"></dt><dd id="aun"></dd><dt id="a_neverL"></dt><dd id="anever"></dd><dt id="a_costL"></dt><dd id="acost"></dd><dt id="a_yearL"></dt><dd id="ayear"></dd></dl>
+    <div class="verdict" id="ares"></div>
+    <h2 id="a_list" style="margin-top:18px;font-size:16px"></h2>
+    <div class="names" id="anames"></div>
+    <div class="btns"><button type="button" id="ashow"></button><button type="button" id="acopy"></button></div>
+  </div>
+</section>
+<section class="card" aria-live="polite">
+  <h2 id="b2_t"></h2>
+  <p class="how" id="b2_how"></p>
+  <div class="up"><label class="btn" for="bfile" id="b2_btn"></label><input type="file" id="bfile" accept=".csv,text/csv"><button type="button" id="bsample"></button></div>
+  <p class="sub" id="bnote" hidden></p>
+  <div class="cols">
+    <div class="f"><label for="payg" id="b2_paygL"></label><input id="payg" type="number" min="0" step="0.0001" value="0.01" inputmode="decimal"></div>
+    <div class="f"><label for="packp" id="b2_packL"></label><input id="packp" type="number" min="0" step="1" value="200" inputmode="decimal"></div>
+  </div>
+  <div id="bout" hidden>
+    <div class="cols"><div class="f"><label for="bcA" id="bc0"></label><select id="bcA"></select></div><div class="f"><label for="bcC" id="bc1"></label><select id="bcC"></select></div><div class="f"><label for="bcD" id="bc2"></label><select id="bcD"></select></div></div>
+    <dl class="kv"><dt id="b2_totL"></dt><dd id="b2tot"></dd><dt id="b2_daysL"></dt><dd id="b2days"></dd><dt id="b2_fcL"></dt><dd id="b2fc"></dd></dl>
+    <h2 id="b2_top" style="margin-top:16px;font-size:16px"></h2>
+    <div class="bbars" id="b2bars"></div>
+    <div class="verdict" id="b2best"></div>
+    <p class="sub" style="margin:8px 0 0"><span id="b2vs"></span> <span id="b2_note"></span></p>
+  </div>
+</section>
+</div>
+<div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:24px">
+<section class="card" aria-live="polite">
+  <h2 id="c3_t"></h2><p class="sub" id="c3_s"></p>
+  <table class="cmp"><thead><tr><th id="c3h0"></th><th id="c3h1"></th><th id="c3h2"></th></tr></thead><tbody>
+  <tr><td id="c3_seat"></td><td id="c3p1"></td><td id="c3a1"></td></tr>
+  <tr><td id="c3_cred"></td><td id="c3p2"></td><td id="c3a2"></td></tr></tbody></table>
+  <div class="verdict" id="c3v"></div>
+  <div class="btns"><button type="button" id="c3use" hidden></button></div>
+</section>
+<section class="card noprint">
+  <h2 id="h_t"></h2><p class="sub" id="h_s"></p>
+  <table class="hist" id="hist"></table>
+  <p class="sub" id="hchk" style="margin:10px 0 0;font-weight:700"></p>
+</section>
+</div>
+</div>
+</main>
+
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;padding-top:0}
+.notes h3{font-size:17px;margin:0 0 6px}.notes p{margin:0;color:var(--mute);font-size:15px}
+footer{font-size:13px;color:var(--mute)}
+</style>
+<p id="pfoot" class="band"></p>
+<section class="band notes">
+  <div><h3>节省时间不等于节省金钱</h3><p>只有用好节省下来的时间，才能真正降低运营成本：更少加班、更少外包，或不必补招某个岗位。</p></div>
+  <div><h3>哪些人不该买</h3><p>偶尔使用的人（免费的 Copilot Chat 就够了）、SharePoint 过度共享的租户（先修好权限），以及没有推广计划的团队。先试点 30 天，衡量效果，再逐步扩大。</p></div>
+  <div><h3>关于价格</h3><p id="pnote"></p></div>
+</section>
+<div class="pk-next"><a href="/agent/"><span>已经有 Copilot 许可证了？<small>看看你的 Copilot Studio 智能体运行成本（英文）</small></span><span aria-hidden="true">→</span></a></div>
+<footer class="band" style="padding-top:0">来自 Paras Dodhia 的 Build It. Break It. Price It. 频道。免费和高级版标签基于 Microsoft 在 2026 年 12 月公布的功能，可能因租户和发布进度而不同。本结果仅为估算，不构成财务建议。</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const LOC='zh-CN', DEFCUR='USD';
+const TX={
+ lic:{USD:['Microsoft 365 Copilot（企业版）：US$30','Copilot Business（300 名用户以下）：US$21'],CAD:['Microsoft 365 Copilot（企业版）：CA$40.70','Copilot Business（300 名用户以下）：CA$28.50']},
+ note:{USD:'美元标价，每位用户每月，按年付费，截至 2026 年 12 月；按月付费约贵 5%。',CAD:'加拿大标价，每位用户每月，按年付费，截至 2026 年 12 月，不含税；按月付费约贵 5%。'},
+ noteEnd:'你还需要一个符合条件的 Microsoft 365 订阅。这里的“高级版”指付费的 Microsoft 365 Copilot 许可证，不是面向个人消费者的 Microsoft 365 Premium。购买前请查看 Microsoft 的价格页面。其他货币请选择“自定义价格”。Microsoft 365 Copilot 的销售地区以 Microsoft 公布为准。',
+ custom:'自定义价格',
+ tasks:['从零开始写新邮件、帖子或外出自动回复','用更通俗的语言或不同语气改写文字','翻译粘贴的邮件并起草回复','把粘贴的笔记整理成项目进展汇报','总结上传的文件或在网上做调研','在 Outlook 中总结邮件往来','在 Outlook 中直接起草回复','发送前获取邮件写作建议','快速了解热闹的 Teams 群聊','总结 Teams 会议的决定和负责人','会议结束前列出尚未解决的问题','把会议整理成带负责人的待办清单','根据你的邮件、聊天和文件准备会议','通过描述找到某封邮件或某个文件','按文件名询问你自己的文件（输入 /）'],
+ prem:'需要高级版', free:'免费 COPILOT CHAT', watchShort:'15 秒看懂（英文）↗',
+ t0:'勾选你的任务，看看免费的 Copilot Chat 已经能完成多少。',
+ tAll:n=>`你的 ${n} 项任务全部可以用免费的 Copilot Chat 完成。你可能根本不需要高级版。`,
+ tNone:n=>`你的 ${n} 项任务都无法用免费的 Copilot Chat 完成，全部需要高级版，请查看下方的回本点。`,
+ tSome:(f,n,p)=>`你的 ${n} 项任务中有 ${f} 项可以用免费的 Copilot Chat 完成。下方节省的时间只应计算 ${p} 项需要高级版的任务。`,
+ min:' 分钟', hrs:' 小时', now:'立即回本', never:'无法回本', months:n=>n+' 个月',
+ vFree:'你勾选的任务全部可以用免费的 Copilot Chat 完成。付费前请先试试免费版。',
+ vOk:x=>`值得购买：即使经过现实折算，价值也约为许可证成本的 ${x} 倍。`,
+ vBad:m=>`暂时不划算：每人每月需要真正用上约 ${m} 分钟的节省时间。建议先试点。`,
+ copied:'已复制', noCopy:'此处不允许复制', copyNums:'复制我的数据', copyShare:'复制分享链接',
+ framed:'当计算器放在独立网页上时，分享链接才能使用。',
+ jobs:['分拣客户邮件（第 3 集：每封约 4.7 积分）','核对报销收据（第 1 集：每张约 6.6 积分）','审查合同中的风险条款（第 4 集：每份约 9 积分）','将发票与采购订单匹配，10 张中 8 张无误（第 2 集：每张约 14 积分）','你自己的工作'],
+ cpc:{USD:'即用即付标价。',CAD:'积分包价格：每月 CA$271.40 可得 25,000 积分。请核对你自己的价格。'},
+ items:(v,p)=>`${v} 项 × ${p}`, seatsX:(n,p)=>`${n} × 每月 ${p}`, aMonth:n=>'每月 '+n,
+ aOnly:a=>`这项工作的智能体成本约为每月 ${a}。`,
+ aWin:(d,n)=>`智能体更便宜：比 ${n} 个高级版许可证每月少花约 ${d}。`,
+ aLose:v=>`在这个数量下，许可证更便宜。只有每月少于约 ${v} 项时，智能体才更划算。`,
+ watchEp:'观看这个项目（英文）↗',
+ sum:(ppl,act,rate,lic)=>`${ppl} 人的高级版 Copilot 回本分析（活跃 ${act}%），每小时 ${rate}，许可证 ${lic}/用户/月：`,
+ sTasks:(f,n)=>`- 任务：${n} 项中有 ${f} 项可用免费 Copilot Chat 完成`,
+ sLines:(be,c,h,ad,v,ret,net,pay)=>`- 回本点：每位活跃用户每月 ${be} 分钟\n- 成本：${c}/月\n- 节省小时：${h}/月（全部）\n- 现实折算（${ad}%）后的时间价值：${v}/月\n- 回报：${ret}\n- 第一年净价值：${net}\n- 回本时间：${pay}`,
+ sSee:u=>`亲自查看：${u}`,
+ sAgent:(j,a,n,l)=>`智能体还是许可证（${j}）：智能体 ${a}/月，对比 ${n} 个高级版许可证 ${l}/月`,
+ c1t:'随数量变化：智能体与许可证对比', c1x:'每月数量', lgA:'智能体', lgS:'高级版许可证', lgY:'你的数量',
+ c1Cross:v=>`每月约 ${v} 项时两者成本相同。低于这个数量，智能体更便宜。`,
+ c1No:'请填写需要高级版的人数后再比较。',
+ c2t:'如果用的人变少了会怎样？',
+ c2s:'大多数部署亏钱，不是因为价格，而是因为大家不再使用 Copilot。不同使用比例下的许可证回报：',
+ c2Row:p=>`${p}% 在用`, c2Now:'你的设置', c2Cost:'许可证成本（1×）',
+ c2Need:p=>`只要至少 ${p}% 的许可证真正被使用，就能回本。`,
+ c2Never:'即使所有人都在用也无法回本。请计入更多高级版任务节省的时间，或减少许可证数量。',
+ pdf:'保存为 PDF', email:'通过邮件发送', li:'分享到 LinkedIn',
+ mailSubj:'Copilot 免费版还是高级版：我们的数据',
+ pTitle:'Copilot 商业论证：免费版还是高级版', pDate:d=>`${d} 使用免费版与高级版 Copilot 计算器生成`, pAssume:'假设条件', pTasks:'我们用 Copilot 做的任务',
+ pLink:'打开并修改这些数据：',
+ st4:'第 4 步', st5:'第 5 步',
+ b_t:'估算你自己的智能体成本', b_s:'一步步搭建。每一步的成本都来自本频道的真实项目。你可以按自己的情况修改任何数字。',
+ b_hd:['步骤','每次运行积分','在多少 % 的项目上运行'],
+ b_steps:[['读取短邮件（Extract）','第 3 集'],['读取收据照片（Extract）','第 1 集'],['读取长合同（Extract）','第 4 集'],['读取 PDF 发票（Extract）','第 2 集'],['按类别分拣（Classify）','第 3 集'],['智能体给出判断和理由','第 3 集'],['智能体核对提取的字段','第 1 集'],['智能体只处理异常','第 2 集'],['简单检查和计算（表达式）','第 1 集'],['触发器、Excel 记录和 Teams 提醒','第 3 集']],
+ b_vol:'每月数量', b_per:'每项积分', b_cost:'每项成本', b_month:'每月成本',
+ b_top:(n,p)=>`成本最高的步骤：${n}，约占成本的 ${p}%。在认定某一步便宜之前，先看看它。`,
+ b_none:'请勾选你的智能体会用到的步骤。',
+ b_use:'用到第 3 步', b_used:'已添加到第 3 步',
+ b_note:'基于小规模测试测得。你的数字取决于文档长度、模型和设置。请在 Copilot Studio 的 Activity 中查看你自己的数据。',
+ m_t:'适合你公司的最省钱组合', m_s:'只在划算的地方买高级版许可证，其他人都用免费的 Copilot Chat。填写每个小组每周在高级版任务上节省的分钟数。',
+ m_hd:['小组','人数','每周节省分钟数（高级版任务）','最佳选择'],
+ m_groups:['管理人员','销售和客户团队','运营和行政'],
+ m_add:'添加小组', m_rm:'删除', m_new:'新小组', m_prem:'高级版', m_free:'免费 Copilot Chat',
+ m_agent:'为重复性工作加入第 3 步的智能体',
+ m_mix:'推荐组合', m_res:(p,f)=>`${p} 高级版 · ${f} 免费`,
+ m_mixL:'推荐组合', m_vsL:'全员高级版', m_valL:'每月节省时间的价值（推荐组合）', m_netL:'每月净值（推荐组合）',
+ m_save:s=>`与全员高级版相比，每月约节省 ${s}。`,
+ m_same:'对这些小组来说，全员高级版已经是最省钱的选择。',
+ m_noneP:'没有哪个小组节省的时间足以抵消高级版许可证费用。建议所有人先用免费的 Copilot Chat。',
+ st6:'第 6 步', r_t:'核对你的真实数据', r_s:'直接使用 Microsoft 自己导出的文件。文件只在你的浏览器中读取，不会离开你的电脑，也不会放进分享链接。',
+ a_t:'许可证清理检查', a_how:'Microsoft 365 管理中心 › 报告 › 使用情况 › Microsoft 365 Copilot › 导出。在这里上传该 .csv 文件。',
+ a_btn:'选择使用情况报告（.csv）', sample:'用示例数据试试', sampleNote:'示例数据，并非真实公司。',
+ a_col:'最近活动日期列', a_thr:'多久未用算作闲置', days:n=>n+' 天',
+ a_tot:'报告中的许可证', a_act:'活跃', a_un:'闲置（含从未使用）', a_never:'从未使用', a_cost:'闲置许可证每月成本', a_year:'闲置许可证每年成本',
+ a_list:'建议改用免费 Copilot Chat 的许可证', a_show:'显示姓名', a_hide:'隐藏姓名', a_copy:'复制名单', a_user:n=>'许可证 '+n,
+ a_res:(u,t,c)=>`${t} 个许可证中有 ${u} 个处于闲置。每月约 ${c}，可以省下来，或转给真正会用的人。`,
+ a_ok:'所有许可证最近都有人使用，无需清理。',
+ a_err:'无法读取该列中的日期。请从列表中选择最近活动日期列。',
+ b2_t:'Copilot 积分账单检查', b2_how:'Power Platform 管理中心 › 许可 › Copilot Studio › 生成并下载消耗报告（.csv）。',
+ b2_btn:'选择积分报告（.csv）', b2_cols:['智能体或资源列','积分列','日期列'],
+ b2_paygL:'即用即付每积分价格', b2_packL:'积分包价格（每月 25,000 积分）',
+ b2_tot:'文件中的积分', b2_days:'覆盖天数', b2_fc:'预计每月积分', b2_top:'积分花在哪里',
+ b2_best:(n,c)=>n?`最省钱：每月 ${n} 个积分包，超出部分按即用即付，约每月 ${c}。`:`最省钱：只用即用即付，约每月 ${c}。在这个用量下买积分包不划算。`,
+ b2_vs:c=>`只用即用即付：约每月 ${c}。`,
+ b2_note:'积分包每月重置，未用完的积分不会结转。',
+ b2_err:'未找到数值型积分列。请从列表中选择对应的列。',
+ cadNote:'加元即用即付价格根据加元积分包价格估算，请核对你的 Azure 价格。',
+ c3_t:'预估与实际', c3_s:'把上面各步的计划与你的真实文件进行对比。',
+ c3_hd:['','计划','实际'], c3_seat:'真正在用的许可证', c3_cred:'每月智能体积分（第 3 步）',
+ c3_none:'请先在上方上传文件再对比。', c3_use:'在第 2 步使用我的真实使用率', c3_used:'第 2 步已更新',
+ c3_v:(p,a)=>`你计划的许可证使用率为 ${p}%，报告显示为 ${a}%。`,
+ h_t:'Copilot 价格历史', h_s:'Microsoft 的页面只显示当前价格。这里列出每一次重要变化及日期。',
+ h_checked:d=>`价格最近核对于 ${d}。`,
+ h_rows:[['2023-11-01','Microsoft 365 Copilot 面向企业客户推出，每用户每月 US$30，最少 300 个许可证。'],['2023-12-01','Copilot Studio 预付消息包开始销售。'],['2024-01','取消 300 个许可证的最低要求，小企业也能以 US$30 购买 Copilot。'],['2024-12-01','Copilot Studio 即用即付开始销售。'],['2025-09-01','Copilot Studio 的“消息”改为 Copilot 积分。积分包（每月 25,000 积分 US$200）和即用即付（US$0.01）价格不变。'],['2025-12-01','Copilot Business 推出，面向 300 名用户以下的组织，每用户每月 US$21。'],['2026-07-01','部分 Microsoft 365 价格上涨，Copilot Business 仍为 US$21。'],['2026-12-07','已核对加拿大价格：Microsoft 365 Copilot 为 CA$40.70，Copilot Business 为 CA$28.50。']],
+ tabs:['该买高级版吗？','智能体还是许可证','为公司做规划','核对真实数据'],
+ startL:'从这里开始：', go:['我在考虑要不要买','我想估算智能体成本','我们已经在用 Copilot'],
+ sumBe:'回本点', sumAg:'智能体更便宜（低于）', sumMix:'组合每月节省', sumSeat:'闲置许可证', perMo:'/月'
+};
+const ALLC=['USD','CAD','GBP','EUR','INR'];
+const XC={GBP:{p:[23.10,16.10],pack:153.8,payg:0.0077,one:23.10},EUR:{p:[26.00,18.20],pack:173.3,payg:0.0087,one:26.00},INR:{p:[2495,1745],pack:16640,payg:0.832,one:2495}};
+const PRICE1={USD:30,CAD:40.70,GBP:23.10,EUR:26.00,INR:2495};
+const XP={USD:[200,0.01],CAD:[271.4,0.0136],GBP:[153.8,0.0077],EUR:[173.3,0.0087],INR:[16640,0.832]};
+const XS={
+ en:{cpc:p=>`Credit pack rate: 25,000 credits for ${p} a month. Check your own rate.`,note:c=>`${c} list prices per user per month, paid yearly, as of December 2026, before tax. Paying monthly costs about 5% more, and promotional prices can be lower.`,fx:'Pay-as-you-go estimated from the credit pack price. Check your Azure rate.'},
+ fr:{cpc:p=>`Tarif des forfaits de crédits : 25 000 crédits pour ${p} par mois. Vérifiez votre propre tarif.`,note:c=>`Prix courants en ${c} par utilisateur et par mois, payés annuellement, en décembre 2026, avant taxes. Le paiement mensuel coûte environ 5 % de plus, et les prix promotionnels peuvent être plus bas.`,fx:'Paiement à l\'utilisation estimé à partir du prix des forfaits de crédits. Vérifiez votre tarif Azure.'},
+ es:{cpc:p=>`Tarifa de paquetes de créditos: 25 000 créditos por ${p} al mes. Revisa tu propia tarifa.`,note:c=>`Precios de lista en ${c} por usuario al mes, con pago anual, a diciembre de 2026, sin impuestos. Pagar mes a mes cuesta alrededor de 5 % más, y puede haber precios promocionales más bajos.`,fx:'Pago por uso estimado a partir del precio del paquete de créditos. Revisa tu tarifa de Azure.'},
+ hi:{cpc:p=>`क्रेडिट पैक दर: ${p} प्रति माह में 25,000 क्रेडिट। अपनी दर ज़रूर जाँचें।`,note:c=>`${c} में सूची क़ीमतें, प्रति उपयोगकर्ता प्रति माह, वार्षिक भुगतान, दिसंबर 2026 तक, कर अलग। मासिक भुगतान लगभग 5% महंगा है, और प्रचार वाली क़ीमतें कम हो सकती हैं।`,fx:'पे-ऐज़-यू-गो दर क्रेडिट पैक की क़ीमत से अनुमानित है। अपनी Azure दर जाँचें।'},
+ zh:{cpc:p=>`点数包价格：每月 ${p} 购买 25,000 点。请核对你自己的价格。`,note:c=>`${c} 标价，每用户每月，按年付款，截至 2026 年 12 月，不含税。按月付款约贵 5%，促销价可能更低。`,fx:'按需付费价格根据点数包价格估算。请核对你的 Azure 价格。'}
+}[LOC.slice(0,2)]||null;
+{const fP=(c,v)=>new Intl.NumberFormat(LOC,{style:'currency',currency:c,minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
+ for(const c in XC){TX.lic[c]=TX.lic.USD.map((l,i)=>l.replace(/([:：]\s*)[^:：]*$/,(m,a)=>a+fP(c,XC[c].p[i])));TX.note[c]=XS.note(c);TX.cpc[c]=XS.cpc(fP(c,XC[c].pack))}}
+const CUR={
+  USD:{lic:[['30',TX.lic.USD[0]],['21',TX.lic.USD[1]]],note:TX.note.USD},
+  CAD:{lic:[['40.70',TX.lic.CAD[0]],['28.50',TX.lic.CAD[1]]],note:TX.note.CAD}
+};
+for(const c in XC)CUR[c]={lic:XC[c].p.map((v,k)=>[v.toFixed(2),TX.lic[c][k]]),note:TX.note[c]};
+const TASKS=[
+  ['Write a new email, post or out-of-office from scratch',0,'uhgFPtF0xnw','2026-12-12'],
+  ['Rewrite text in plain English or a different tone',0,'NRh5MfGjqEw','2026-12-13'],
+  ['Translate a pasted email and draft a reply',0,'PX1UiK5A1mc','2026-12-14'],
+  ['Turn pasted notes into a project update',0,'7FkAoeDhQvw','2026-12-08'],
+  ['Summarise a file you upload or research on the web',0],
+  ['Summarise an email thread in Outlook',1,'T15jboqkaMs','2026-12-01'],
+  ['Draft replies inside Outlook',1,'odt5b73hGGE','2026-12-02'],
+  ['Get coaching on an email before you send it',1,'V1ck-NmTscs','2026-12-03'],
+  ['Catch up on a busy Teams chat',1,'nD25vfXHDyQ','2026-12-04'],
+  ['Recap a Teams meeting with decisions and owners',1,'CClnCc5RpaU','2026-12-05'],
+  ['Ask what is still unresolved before a meeting ends',1,'YqUVyLA_lKo','2026-12-06'],
+  ['Turn a meeting into a to-do list with owners',1,'e8q7G0c0fFI','2026-12-07'],
+  ['Prepare for a meeting from your emails, chats and files',1,'TbYOd0k5E2o','2026-12-11'],
+  ['Find an email or file by describing it',1,'T0y04A1KFCc','2026-12-10'],
+  ['Ask about your own files by name (type /)',1,'sCZ7KnoeCNE','2026-12-09']
+];
+const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+const live=(id,date)=>id&&date<=today;
+let cur='USD';
+const money=n=>LOC==='en-US'&&(cur==='USD'||cur==='CAD')?(cur==='CAD'?'CA$':'US$')+Math.round(n).toLocaleString(LOC):new Intl.NumberFormat(LOC,{style:'currency',currency:cur,maximumFractionDigits:0}).format(Math.round(n));
+const D={ppl:20,rate:50,lic:'30',custom:30,m:20,e:25,r:15,adopt:50,used:100,setup:0,agents:0,weeks:52,monthly:false,job:'email',vol:500,cpi:4.7,cpc:0.01,seats:3};
+const KEY='copilot-be-v4-zh';
+const gv=k=>$(k).type==='checkbox'?$(k).checked:$(k).value;
+const sv=(k,v)=>{if($(k).type==='checkbox')$(k).checked=!!v;else $(k).value=v};
+
+$('tasks').innerHTML=TASKS.map((t,i)=>`<label class="task"><input type="checkbox" id="t${i}"><span><span class="t">${TX.tasks[i]}</span><br><span class="tag ${t[1]?'prem':'free'}">${t[1]?TX.prem:TX.free}</span>${live(t[2],t[3])?` <a class="watch" href="https://youtube.com/shorts/${t[2]}" target="_blank" rel="noopener">${TX.watchShort}</a>`:''}</span></label>`).join('');
+
+function setCur(c,keepLic){
+  cur=c; for(const k of ALLC)$('cur-'+k).setAttribute('aria-pressed',String(k===c));
+  const prev=$('lic').value;
+  $('lic').innerHTML=CUR[c].lic.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')+`<option value="custom">${TX.custom}</option>`;
+  $('lic').value=keepLic&&[...$('lic').options].some(o=>o.value===keepLic)?keepLic:(prev==='custom'?'custom':CUR[c].lic[0][0]);
+  document.querySelectorAll('.cc').forEach(s=>s.textContent=c);
+  if(typeof CPC!=='undefined'&&$('packp')){$('packp').value=XP[c][0];$('payg').value=XP[c][1];$('b2_note').textContent=TX.b2_note+(c==='USD'?'':' '+(c==='CAD'?TX.cadNote:XS.fx))}
+  if(typeof CPC!=='undefined'){if(!keepLic||keepLic==='switch'||Object.values(CPC).some(x=>$('cpc').value==String(x[0])))$('cpc').value=CPC[c][0];$('cpcnote').textContent=CPC[c][1]}
+  $('pnote').textContent=CUR[c].note+TX.noteEnd;
+}
+function state(){const s={c:cur};for(const k in D)s[k]=gv(k);s.t=TASKS.map((_,i)=>$('t'+i).checked?1:0).join('');if(typeof BSTEPS!=='undefined'){s.b=BSTEPS.map((_,i)=>[$('bon'+i).checked?1:0,+$('bcr'+i).value,+$('bpc'+i).value]);s.bv=$('bvol').value;readGroups();s.g=GROUPS;s.ma=$('magent').checked?1:0}if(typeof CURTAB!=='undefined')s.tab=CURTAB;return s}
+function apply(s){
+  if(!s)return; setCur(ALLC.includes(s.c)?s.c:'USD',s.lic);
+  for(const k in D)if(s[k]!=null&&k!=='lic')sv(k,s[k]);
+  if(typeof s.t==='string')TASKS.forEach((_,i)=>$('t'+i).checked=s.t[i]==='1');
+  if(Array.isArray(s.b))s.b.forEach((b,i)=>{if($('bon'+i)){$('bon'+i).checked=!!b[0];$('bcr'+i).value=b[1];$('bpc'+i).value=b[2]}});
+  if(s.bv!=null)$('bvol').value=s.bv;
+  if(Array.isArray(s.g)&&s.g.length){GROUPS=s.g.slice(0,12).map(g=>[String(g[0]).slice(0,60),+g[1]||0,+g[2]||0]);renderGroups()}
+  if(s.ma!=null)$('magent').checked=!!s.ma;
+}
+function fromHash(){try{const h=location.hash.match(/[#&]s=([^&]+)/);if(!h)return null;return JSON.parse(decodeURIComponent(escape(atob(h[1].replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){return null}}
+function shareURL(){const b=btoa(unescape(encodeURIComponent(JSON.stringify(state())))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return location.href.split('#')[0]+'#s='+b}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state()))}catch(e){}}
+
+let last='';
+function tasksCalc(){
+  const on=TASKS.map((t,i)=>[t,$('t'+i).checked]).filter(x=>x[1]);
+  const prem=on.filter(x=>x[0][1]).length, free=on.length-prem;
+  $('tbig').textContent=on.length?`${free}/${on.length}`:'0';
+  $('tbig').style.color=on.length&&prem===0?'var(--gr)':'var(--or)';
+  $('tmsg').textContent=!on.length?TX.t0:prem===0?TX.tAll(on.length):free===0?TX.tNone(on.length):TX.tSome(free,on.length,prem);
+  return {on:on.length,free,prem};
+}
+function calc(){
+  const tk=tasksCalc();
+  const ppl=Math.max(1,+$('ppl').value||1), rate=Math.max(1,+$('rate').value||1);
+  const custom=$('lic').value==='custom'; $('customF').hidden=!custom;
+  const price=(custom?Math.max(0,+$('custom').value||0):+$('lic').value)*($('monthly').checked?1.05:1);
+  const used=+$('used').value/100, setup=Math.max(0,+$('setup').value||0), agents=Math.max(0,+$('agents').value||0), weeks=Math.min(52,Math.max(30,+$('weeks').value||52));
+  const m=+$('m').value,e=+$('e').value,r=+$('r').value,ad=+$('adopt').value/100;
+  $('mv').textContent=m+TX.min;$('ev').textContent=e+TX.min;$('rv').textContent=r+TX.min;$('av').textContent=Math.round(ad*100)+'%';$('uv').textContent=Math.round(used*100)+'%';
+  const cost=ppl*price+agents, users=ppl*used;
+  const beMin=users>0?cost/users/rate*60:Infinity;
+  const hrs=(m+e+r)/60*(weeks/12)*users;
+  const val=hrs*rate*ad;
+  const mult=cost>0?val/cost:Infinity;
+  const net=(val-cost)*12-setup, gain=val-cost;
+  const pay=setup<=0?(gain>0?TX.now:TX.never):(gain>0?TX.months(Math.ceil(setup/gain)):TX.never);
+  $('be').textContent=isFinite(beMin)?(beMin<10?(+beMin.toFixed(1)).toLocaleString(LOC):Math.round(beMin))+TX.min:'—';
+  $('k1').textContent=money(cost);
+  $('k2').textContent=Math.round(hrs).toLocaleString(LOC)+TX.hrs;
+  $('k3').textContent=money(val);
+  $('k4').textContent=isFinite(mult)?(+mult.toFixed(1)).toLocaleString(LOC)+'×':'—';
+  $('k5').textContent=(net<0?'−':'')+money(Math.abs(net));$('k6').textContent=pay;
+  const mx=Math.max(cost,val,1);
+  $('bc').style.width=(cost/mx*100)+'%';$('bv').style.width=(val/mx*100)+'%';
+  $('nc').textContent=money(cost);$('nv').textContent=money(val);
+  const vd=$('vd'), ok=val>=cost;
+  vd.className='verdict'+(ok?'':' bad');
+  vd.textContent=tk.on&&tk.prem===0?TX.vFree:ok?TX.vOk(isFinite(mult)?(+mult.toFixed(1)).toLocaleString(LOC):'∞'):TX.vBad(Math.round(beMin));
+  last=TX.sum(ppl,Math.round(used*100),money(rate),cur+' '+price.toFixed(2))+'\n'+(tk.on?TX.sTasks(tk.free,tk.on)+'\n':'')+
+    TX.sLines(isFinite(beMin)?Math.round(beMin):'—',money(cost),Math.round(hrs),Math.round(ad*100),money(val),isFinite(mult)?(+mult.toFixed(1)).toLocaleString(LOC)+'×':'—',(net<0?'-':'')+money(Math.abs(net)),pay)+(framed?'':'\n\n'+TX.sSee(shareURL()));
+  chartsCalc(); builderCalc(); mixCalc(); realCalc(); sumCalc(); const ag=agentCalc();
+  last+='\n\n'+TX.sAgent(TX.jobs[JOBS.indexOf(ag.job)].split(' (')[0],money(ag.a),ag.seats,money(ag.l));
+  save();
+}
+async function copyText(btn,text,label){try{await navigator.clipboard.writeText(text);btn.textContent=TX.copied}catch(e){btn.textContent=TX.noCopy}setTimeout(()=>btn.textContent=label,1800)}
+$('in').addEventListener('input',calc);
+$('in').addEventListener('submit',ev=>ev.preventDefault());
+$('tasks').addEventListener('change',calc);
+['rate','custom','setup','agents'].forEach(id=>{const e=$(id);if(e)e.addEventListener('input',()=>{e.dataset.v0=e.value;e.dataset.c0=cur})});
+for(const c of ALLC)$('cur-'+c).addEventListener('click',()=>{if(c===cur)return;const from=cur,oi=CUR[from].lic.findIndex(o=>o[0]===$('lic').value),fx=PRICE1[c]/PRICE1[from],cv=(id,d)=>{const e=$(id);if(!e||e.value===''||!(+e.value>0))return;const v0=e.dataset.c0?+e.dataset.v0:+e.value,c0=e.dataset.c0||from;if(!e.dataset.c0){e.dataset.v0=e.value;e.dataset.c0=from}const v=v0*PRICE1[c]/PRICE1[c0];e.value=c===c0?v0:+v.toFixed(v<100?d:0)};cv('rate',1);cv('custom',2);cv('setup',0);cv('agents',0);setCur(c,oi>=0?CUR[c].lic[oi][0]:'custom');calc()});
+$('reset').addEventListener('click',()=>{for(const k in D)if(k!=='lic')sv(k,D[k]);setCur(cur);$('cpc').value=CPC[cur][0];TASKS.forEach((_,i)=>$('t'+i).checked=false);calc()});
+$('copy').addEventListener('click',()=>copyText($('copy'),last,TX.copyNums));
+$('share').addEventListener('click',()=>copyText($('share'),shareURL(),TX.copyShare));
+const JOBS=[
+  ['email','',4.7,'H9T0nsi9Dak','2026-12-08'],
+  ['receipt','',6.6,'jZvSzJFJQwU','2026-11-17'],
+  ['contract','',9,'LmJZHd_nc-Q','2026-12-22'],
+  ['invoice','',14.4,'I_pWBrVSlyg','2026-12-01'],
+  ['custom','',null]
+];
+const CPC={USD:[0.01,TX.cpc.USD],CAD:[0.0109,TX.cpc.CAD]};for(const c in XC)CPC[c]=[+(XC[c].pack/25000).toFixed(5),TX.cpc[c]];
+$('job').innerHTML=JOBS.map((j,i)=>`<option value="${j[0]}">${TX.jobs[i]}</option>`).join('');
+const money2=n=>{const d=n<1?3:n<100?2:0;return LOC==='en-US'&&(cur==='USD'||cur==='CAD')?(cur==='CAD'?'CA$':'US$')+(d?n.toFixed(d):Math.round(n).toLocaleString(LOC)):new Intl.NumberFormat(LOC,{style:'currency',currency:cur,minimumFractionDigits:d,maximumFractionDigits:d}).format(n)};
+function agentCalc(){
+  const j=JOBS.find(x=>x[0]===$('job').value)||JOBS[0];
+  const vol=Math.max(0,+$('vol').value||0), cpi=Math.max(0,+$('cpi').value||0), cpc=Math.max(0,+$('cpc').value||0), seats=Math.max(0,+$('seats').value||0);
+  const price=($('lic').value==='custom'?Math.max(0,+$('custom').value||0):+$('lic').value)*($('monthly').checked?1.05:1);
+  const per=cpi*cpc, a=vol*per, l=seats*price;
+  $('aCost').textContent=money(a);$('aPer').textContent=TX.items(vol.toLocaleString(LOC),money2(per));
+  $('lCost').textContent=money(l);$('lPer').textContent=TX.seatsX(seats,money2(price));
+  $('a1').textContent=money2(per);
+  $('a2').textContent=per>0?TX.aMonth(Math.floor(l/per).toLocaleString(LOC)):'—';
+  $('a3').textContent=money(a*12);
+  const win=a<l; $('boxA').classList.toggle('win',win&&seats>0);$('boxL').classList.toggle('win',!win&&seats>0);
+  $('avd').className='verdict'+(win||seats===0?'':' bad');
+  $('avd').textContent=seats===0?TX.aOnly(money(a)):win?TX.aWin(money(l-a),seats):TX.aLose(Math.floor(l/per).toLocaleString(LOC));
+  $('watchEp').innerHTML=live(j[3],j[4])?`<a class="watch" style="margin:0" href="https://youtu.be/${j[3]}" target="_blank" rel="noopener">${TX.watchEp}</a>`:'';
+  return {a,l,per,vol,seats,job:j};
+}
+$('job').addEventListener('change',()=>{const j=JOBS.find(x=>x[0]===$('job').value);if(j&&j[2]!=null)$('cpi').value=j[2];calc()});
+$('ain').addEventListener('input',calc);
+$('ain').addEventListener('submit',ev=>ev.preventDefault());
+function niceMax(v){if(v<=0)return 1;const p=10**Math.floor(Math.log10(v));const f=v/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p}
+let C1={per:0,l:0,vol:0};
+function drawC1(){
+  const svg=$('c1s'),W=svg.clientWidth,H=svg.clientHeight; if(!W||!H)return;
+  const {per,l,vol}=C1, cross=per>0&&l>0?l/per:0;
+  const xMax=niceMax(Math.max(vol*1.25,cross*1.6,100)), yMax=niceMax(Math.max(xMax*per,l*1.3,1));
+  const lblW=Math.max(money(yMax).length,4)*7+12, pl=lblW,pr=22,pt=12,pb=40, x=v=>pl+v/xMax*(W-pl-pr), y=v=>pt+(1-v/yMax)*(H-pt-pb);
+  const ink='var(--mute)'; let g='';
+  const nt=W<520?2:5;
+  for(let i=0;i<=nt;i++){const yv=yMax*i/nt,yy=y(yv);g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${pl-6}" y="${yy+4}" text-anchor="end" font-size="12" fill="${ink}">${money(yv)}</text>`}
+  for(let i=0;i<=nt;i++){const xv=xMax*i/nt;g+=`<text x="${x(xv)}" y="${H-pb+18}" text-anchor="${i===nt?'end':i===0?'start':'middle'}" font-size="12" fill="${ink}">${Math.round(xv).toLocaleString(LOC)}</text>`}
+  g+=`<text x="${(pl+W-pr)/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="${ink}">${TX.c1x}</text>`;
+  if(l>0)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(l)}" y2="${y(l)}" stroke="var(--gr)" stroke-width="3"/>`;
+  const ax=Math.min(xMax,per>0?yMax/per:xMax);
+  g+=`<line x1="${x(0)}" y1="${y(0)}" x2="${x(ax)}" y2="${y(ax*per)}" stroke="var(--or)" stroke-width="3"/>`;
+  if(cross>0&&cross<=xMax){g+=`<line x1="${x(cross)}" x2="${x(cross)}" y1="${y(l)}" y2="${y(0)}" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".5"/><circle cx="${x(cross)}" cy="${y(l)}" r="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>`}
+  if(vol<=xMax)g+=`<circle cx="${x(vol)}" cy="${y(Math.min(vol*per,yMax))}" r="6" fill="var(--ink)"/>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+  svg.innerHTML=g;
+}
+const c1ro=new ResizeObserver(drawC1); c1ro.observe($('c1s'));
+function chartsCalc(){
+  const ag=agentCalc(); C1={per:ag.per,l:ag.l,vol:ag.vol}; drawC1();
+  $('c1c').textContent=ag.per>0&&ag.l>0?TX.c1Cross(Math.floor(ag.l/ag.per).toLocaleString(LOC)):TX.c1No;
+  // usage levels
+  const ppl=Math.max(1,+$('ppl').value||1), rate=Math.max(1,+$('rate').value||1);
+  const price=($('lic').value==='custom'?Math.max(0,+$('custom').value||0):+$('lic').value)*($('monthly').checked?1.05:1);
+  const agents=Math.max(0,+$('agents').value||0), weeks=Math.min(52,Math.max(30,+$('weeks').value||52));
+  const mins=(+$('m').value)+(+$('e').value)+(+$('r').value), ad=+$('adopt').value/100, cur_u=+$('used').value;
+  const cost=ppl*price+agents, v100=mins/60*(weeks/12)*ppl*rate*ad;
+  const lv=[25,50,75,100], mults=lv.map(p=>cost>0?v100*p/100/cost:0), mx=Math.max(...mults,1.2);
+  $('c2rows').innerHTML=lv.map((p,i)=>{const m=mults[i],ok=m>=1;return `<div class="adr${p===cur_u?' now':''}"><span class="lb">${TX.c2Row(p)}${p===cur_u?`<small>${TX.c2Now}</small>`:''}</span><div class="tr"><div class="fl" style="width:${Math.min(100,m/mx*100)}%;background:${ok?'var(--gr)':'var(--or)'}"></div><div class="ln" style="left:calc(${1/mx*100}% - 1px)"></div></div><span class="n">${(+m.toFixed(1)).toLocaleString(LOC)}×</span></div>`}).join('');
+  const need=v100>0?Math.ceil(cost/v100*100):Infinity;
+  $('c2v').className='verdict'+(need<=100?'':' bad');
+  $('c2v').textContent=need<=100?TX.c2Need(Math.max(1,need)):TX.c2Never;
+}
+['c1t','c2t','c2s'].forEach(k=>$(k).textContent=TX[k]);$('lgA').textContent=TX.lgA;$('lgS').textContent=TX.lgS;$('lgY').textContent=TX.lgY;$('c2lc').textContent=TX.c2Cost;
+function fieldRows(formId){
+  return [...document.querySelectorAll('#'+formId+' .f')].filter(f=>!f.hidden&&f.offsetParent!==null||f.closest('form')).map(f=>{
+    const inp=f.querySelector('input,select'); if(!inp||f.hidden)return null;
+    const lab=(f.querySelector('label')||{}).textContent||''; let v;
+    if(inp.type==='checkbox'){if(!inp.checked)return null;return [lab.trim(),'✓']}
+    if(inp.tagName==='SELECT')v=inp.options[inp.selectedIndex].text;
+    else if(inp.type==='range'){const sp=f.querySelector('.val');v=sp?sp.textContent:inp.value}
+    else v=Number(inp.value).toLocaleString(LOC);
+    return [lab.trim(),v];
+  }).filter(Boolean);
+}
+function buildCase(){
+  $('pT').textContent=TX.pTitle;
+  $('pD').textContent=TX.pDate(new Date().toLocaleDateString(LOC,{year:'numeric',month:'long',day:'numeric'}));
+  $('pA').textContent=TX.pAssume;
+  const tk=TASKS.map((t,i)=>$('t'+i).checked?TX.tasks[i]+' ('+(t[1]?TX.prem:TX.free)+')':null).filter(Boolean);
+  const rows=[...fieldRows('in'),...fieldRows('ain')];
+  const e=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  $('pTab').innerHTML=rows.map(r=>`<tr><td>${e(r[0])}</td><td>${e(r[1])}</td></tr>`).join('')+(tk.length?`<tr><td>${e(TX.pTasks)}</td><td>${e(tk.join('; '))}</td></tr>`:'');
+  $('pfoot').textContent=framed?'':TX.pLink+' '+shareURL();
+}
+$('pdf').textContent=TX.pdf;$('mail').textContent=TX.email;$('li').textContent=TX.li;
+$('pdf').addEventListener('click',()=>{buildCase();try{window.print()}catch(e){}});
+window.addEventListener('beforeprint',buildCase);
+$('mail').addEventListener('click',ev=>{ev.preventDefault();location.href='mailto:?subject='+encodeURIComponent(TX.mailSubj)+'&body='+encodeURIComponent(last)});
+$('li').addEventListener('click',()=>{$('li').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(location.href.split('#')[0])});
+// STEP 4: agent builder
+const BSTEPS=[[1,2.8,100],[0,3.5,100],[0,7,100],[0,13,100],[0,1.6,100],[1,1.5,100],[0,1.6,100],[0,7,20],[1,0,100],[1,0.4,100]];
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('bsteps').innerHTML=BSTEPS.map((b,i)=>`<tr id="br${i}"><td><label class="nm"><input type="checkbox" id="bon${i}"${b[0]?' checked':''}><span>${esc(TX.b_steps[i][0])}<span class="ep">${esc(TX.b_steps[i][1])}</span></span></label></td><td class="num" data-l="${esc(TX.b_hd[1])}"><input type="number" id="bcr${i}" min="0" step="0.1" value="${b[1]}" inputmode="decimal" aria-label="${esc(TX.b_hd[1])}"></td><td class="pc" data-l="${esc(TX.b_hd[2])}"><input type="number" id="bpc${i}" min="0" max="100" step="5" value="${b[2]}" inputmode="numeric" aria-label="${esc(TX.b_hd[2])}"></td></tr>`).join('');
+function builderCalc(){
+  const cpc=Math.max(0,+$('cpc').value||0), vol=Math.max(0,+$('bvol').value||0);
+  const parts=BSTEPS.map((_,i)=>{const on=$('bon'+i).checked;$('br'+i).classList.toggle('off',!on);return on?Math.max(0,+$('bcr'+i).value||0)*Math.min(100,Math.max(0,+$('bpc'+i).value||0))/100:0});
+  const tot=parts.reduce((a,b)=>a+b,0);
+  $('bper').textContent=(+tot.toFixed(2)).toLocaleString(LOC);
+  $('bcost').textContent=money2(tot*cpc);$('bmonth').textContent=money(tot*cpc*vol);
+  const idx=parts.map((p,i)=>[p,i]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]);
+  const mx=idx.length?idx[0][0]:1;
+  $('bbars').innerHTML=idx.map(([p,i])=>`<div class="bb"><span>${esc(TX.b_steps[i][0])}</span><div class="tr"><div style="width:${p/mx*100}%"></div></div><span class="n">${(+p.toFixed(1)).toLocaleString(LOC)}</span></div>`).join('');
+  $('btop').textContent=idx.length?TX.b_top(TX.b_steps[idx[0][1]][0],Math.round(idx[0][0]/tot*100)):TX.b_none;
+  return tot;
+}
+$('buse').addEventListener('click',()=>{const t=builderCalc();$('job').value='custom';$('cpi').value=(+t.toFixed(2));$('vol').value=$('bvol').value;$('buse').textContent=TX.b_used;setTimeout(()=>$('buse').textContent=TX.b_use,1800);calc()});
+$('bsteps').addEventListener('input',calc);$('bvol').addEventListener('input',calc);
+// STEP 5: cheapest mix
+let GROUPS=[[TX.m_groups[0],8,90],[TX.m_groups[1],15,40],[TX.m_groups[2],27,15]];
+function renderGroups(){
+  $('mgroups').innerHTML=GROUPS.map((g,i)=>`<tr><td><input type="text" id="gn${i}" value="${esc(g[0])}" aria-label="${esc(TX.m_hd[0])}" style="width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px"></td><td class="num" data-l="${esc(TX.m_hd[1])}"><input type="number" id="gp${i}" min="0" step="1" value="${g[1]}" inputmode="numeric" aria-label="${esc(TX.m_hd[1])}"></td><td class="num" data-l="${esc(TX.m_hd[2])}"><input type="number" id="gm${i}" min="0" step="5" value="${g[2]}" inputmode="numeric" aria-label="${esc(TX.m_hd[2])}"></td><td class="opt" data-l="${esc(TX.m_hd[3])}"><span class="pill" id="gv${i}"></span>${GROUPS.length>1?`<button type="button" class="rm" data-rm="${i}" aria-label="${esc(TX.m_rm)}" title="${esc(TX.m_rm)}">✕</button>`:''}</td></tr>`).join('');
+}
+function readGroups(){GROUPS=GROUPS.map((g,i)=>[$('gn'+i).value,Math.max(0,+$('gp'+i).value||0),Math.max(0,+$('gm'+i).value||0)])}
+function mixCalc(){
+  readGroups();
+  const rate=Math.max(1,+$('rate').value||1), ad=+$('adopt').value/100, weeks=Math.min(52,Math.max(30,+$('weeks').value||52));
+  const price=($('lic').value==='custom'?Math.max(0,+$('custom').value||0):+$('lic').value)*($('monthly').checked?1.05:1);
+  let p=0,f=0,val=0,all=0,allVal=0;
+  GROUPS.forEach((g,i)=>{const v=g[2]/60*(weeks/12)*rate*ad, prem=v>=price&&g[1]>0;
+    $('gv'+i).className='pill '+(prem?'p':'f');$('gv'+i).textContent=prem?TX.m_prem:TX.m_free;
+    if(prem){p+=g[1];val+=v*g[1]}else f+=g[1]; all+=g[1]; allVal+=v*g[1]});
+  const ag=$('magent').checked?agentCalc().a:0;
+  const mixCost=p*price+ag, allCost=all*price+ag;
+  $('mres').textContent=TX.m_res(p.toLocaleString(LOC),f.toLocaleString(LOC));
+  const mx=Math.max(mixCost,allCost,1);
+  $('mbm').style.width=(mixCost/mx*100)+'%';$('mba').style.width=(allCost/mx*100)+'%';
+  $('mnm').textContent=money(mixCost);$('mna').textContent=money(allCost);
+  $('mval').textContent=money(val);$('mnet').textContent=(val-mixCost<0?'−':'')+money(Math.abs(val-mixCost));
+  MIXSAVE=allCost-mixCost;
+  $('msave').className='verdict';
+  $('msave').textContent=p===0?TX.m_noneP:allCost-mixCost>0.5?TX.m_save(money(allCost-mixCost)):TX.m_same;
+}
+$('mgroups').addEventListener('input',calc);
+$('mgroups').addEventListener('click',ev=>{const b=ev.target.closest('[data-rm]');if(!b)return;readGroups();GROUPS.splice(+b.dataset.rm,1);renderGroups();calc()});
+$('madd').addEventListener('click',()=>{readGroups();GROUPS.push([TX.m_new,5,30]);renderGroups();calc()});
+$('magent').addEventListener('change',calc);
+['st4','st5','b_t','b_s','b_note','b_vol','m_t','m_s','m_agent','m_mix','m_mixL','m_vsL','m_valL','m_netL'].forEach(k=>$(k).textContent=TX[k]);
+$('b_perL').textContent=TX.b_per;$('b_costL').textContent=TX.b_cost;$('b_monthL').textContent=TX.b_month;$('buse').textContent=TX.b_use;$('madd').textContent=TX.m_add;
+TX.b_hd.forEach((h,i)=>$('bh'+i).textContent=h);TX.m_hd.forEach((h,i)=>$('mh'+i).textContent=h);
+renderGroups();
+// STEP 6: real numbers
+function parseCSV(t){t=t.replace(/^﻿/,'');const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','||c===';'&&!t.slice(0,200).includes(',')){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);f='';if(row.length>1||row[0]!=='')rows.push(row);row=[]}else f+=c}if(f!==''||row.length){row.push(f);rows.push(row)}return rows}
+function pDate(v){v=String(v||'').trim();if(!v)return null;let m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return new Date(+m[1],m[2]-1,+m[3]);m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return new Date(+m[3],m[1]-1,+m[2]);const d=new Date(v);return isNaN(d)?null:d}
+function fmtD(s){const p=s.split('-').map(Number);const d=new Date(p[0],(p[1]||1)-1,p[2]||1);return d.toLocaleDateString(LOC,p[2]?{year:'numeric',month:'long',day:'numeric'}:{year:'numeric',month:'long'})}
+function opts(sel,hdr,pick){sel.innerHTML=hdr.map((h,i)=>`<option value="${i}">${esc(h||('#'+(i+1)))}</option>`).join('');if(pick>=0)sel.value=String(pick)}
+function readFile(inp,cb){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>cb(String(r.result));r.readAsText(f)}
+let A=null,AN=false,B=null;
+function seatLoad(text,sample){const rows=parseCSV(text);if(rows.length<2)return;const hdr=rows[0];
+  let lc=hdr.findIndex(h=>/^last activity date/i.test(h.trim()));if(lc<0)lc=hdr.findIndex(h=>/last activity/i.test(h));
+  let nc=hdr.findIndex(h=>/display name/i.test(h));if(nc<0)nc=hdr.findIndex(h=>/user principal|user|name|email/i.test(h));
+  const rc=hdr.findIndex(h=>/report refresh date/i.test(h));
+  A={hdr,rows:rows.slice(1),nc,rc};opts($('acol'),hdr,lc);$('aout').hidden=false;$('anote').hidden=!sample;$('anote').textContent=TX.sampleNote;calc()}
+function seatCalc(){
+  if(!A)return null;const lc=+$('acol').value,thr=+$('athr').value;
+  const ref=(A.rc>=0&&pDate(A.rows[0][A.rc]))||new Date();
+  let act=0,never=0,un=[],bad=0;
+  A.rows.forEach((r,i)=>{const v=(r[lc]||'').trim();const d=pDate(v);const nm=A.nc>=0?r[A.nc]:'';
+    if(!v){never++;un.push(nm||TX.a_user(i+1));return}
+    if(!d){bad++;return}
+    if((ref-d)/864e5>thr)un.push(nm||TX.a_user(i+1));else act++});
+  const tot=A.rows.length, price=($('lic').value==='custom'?Math.max(0,+$('custom').value||0):+$('lic').value)*($('monthly').checked?1.05:1);
+  $('atot').textContent=tot.toLocaleString(LOC);$('aact').textContent=act.toLocaleString(LOC);$('aun').textContent=un.length.toLocaleString(LOC);$('anever').textContent=never.toLocaleString(LOC);
+  $('acost').textContent=money(un.length*price);$('ayear').textContent=money(un.length*price*12);
+  $('ares').className='verdict'+(un.length?' bad':'');
+  $('ares').textContent=bad>tot/2?TX.a_err:un.length?TX.a_res(un.length.toLocaleString(LOC),tot.toLocaleString(LOC),money(un.length*price)):TX.a_ok;
+  $('anames').innerHTML=un.map((n,i)=>`<div>${esc(AN?n:TX.a_user(i+1))}</div>`).join('');
+  $('ashow').textContent=AN?TX.a_hide:TX.a_show; A.un=un;
+  return {tot,act,pct:tot?Math.round(act/tot*100):0};
+}
+$('afile').addEventListener('change',()=>readFile($('afile'),t=>seatLoad(t,false)));
+$('asample').addEventListener('click',()=>{const L=['Report Refresh Date,User Principal Name,Display Name,Last Activity Date'];const ref='2026-12-05';const nm=['Avery','Jordan','Sam','Riley','Casey','Morgan','Taylor','Jamie','Drew','Quinn','Rowan','Skyler','Reese','Parker','Emerson','Hayden','Logan','Kendall','Cameron','Blake'];
+  nm.forEach((n,i)=>{const ago=[2,5,1,40,3,0,95,7,61,12,0,33,4,120,8,2,75,6,0,15][i];const d=ago===0?'':new Date(2026,11,5-ago).toISOString().slice(0,10);L.push(`${ref},${n.toLowerCase()}@contoso.com,${n} Sample,${d}`)});seatLoad(L.join('\n'),true)});
+$('ashow').addEventListener('click',()=>{AN=!AN;calc()});
+$('acopy').addEventListener('click',()=>copyText($('acopy'),(A&&A.un?A.un.map((n,i)=>AN?n:TX.a_user(i+1)).join('\n'):''),TX.a_copy));
+$('acol').addEventListener('change',calc);$('athr').addEventListener('change',calc);
+function billLoad(text,sample){const rows=parseCSV(text);if(rows.length<2)return;const hdr=rows[0],body=rows.slice(1);
+  const num=i=>body.slice(0,20).filter(r=>r[i]!==undefined&&r[i]!==''&&!isNaN(+String(r[i]).replace(/,/g,''))).length>=Math.min(5,body.length);
+  let cc=hdr.findIndex((h,i)=>/credit/i.test(h)&&num(i));if(cc<0)cc=hdr.findIndex((h,i)=>/quantity|consum|usage|billed/i.test(h)&&num(i));if(cc<0)cc=hdr.findIndex((h,i)=>num(i));
+  let ac=-1;for(const re of [/agent|bot/i,/resource/i,/name/i,/environment/i]){ac=hdr.findIndex(h=>re.test(h));if(ac>=0)break}
+  const dc=hdr.findIndex(h=>/date|day/i.test(h));
+  B={hdr,rows:body};opts($('bcA'),hdr,ac);opts($('bcC'),hdr,cc);opts($('bcD'),hdr,dc);$('bout').hidden=false;$('bnote').hidden=!sample;$('bnote').textContent=TX.sampleNote;calc()}
+function billCalc(){
+  if(!B)return null;const ac=+$('bcA').value,cc=+$('bcC').value,dc=+$('bcD').value;
+  const per={};let tot=0,dmin=null,dmax=null,ok=0;
+  B.rows.forEach(r=>{const c=+String(r[cc]||'').replace(/,/g,'');if(isNaN(c))return;ok++;tot+=c;const a=(r[ac]||'—').trim()||'—';per[a]=(per[a]||0)+c;const d=pDate(r[dc]);if(d){if(!dmin||d<dmin)dmin=d;if(!dmax||d>dmax)dmax=d}});
+  const days=dmin?Math.round((dmax-dmin)/864e5)+1:30, fc=tot/days*30.4;
+  const p=Math.max(0,+$('payg').value||0),P=Math.max(0,+$('packp').value||0);
+  let best=[0,fc*p];for(let n=1;n<=Math.ceil(fc/25000);n++){const c=n*P+Math.max(0,fc-25000*n)*p;if(c<best[1])best=[n,c]}
+  $('b2tot').textContent=Math.round(tot).toLocaleString(LOC);$('b2days').textContent=days.toLocaleString(LOC);$('b2fc').textContent=Math.round(fc).toLocaleString(LOC);
+  const top=Object.entries(per).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=top.length?top[0][1]:1;
+  $('b2bars').innerHTML=top.map(([n,c])=>`<div class="bb"><span>${esc(n)}</span><div class="tr"><div style="width:${c/mx*100}%"></div></div><span class="n">${Math.round(c).toLocaleString(LOC)}</span></div>`).join('');
+  $('b2best').className='verdict';$('b2best').textContent=ok?TX.b2_best(best[0],money(best[1])):TX.b2_err;$('b2vs').textContent=TX.b2_vs(money(fc*p));
+  return {fc};
+}
+$('bfile').addEventListener('change',()=>readFile($('bfile'),t=>billLoad(t,false)));
+$('bsample').addEventListener('click',()=>{const L=['Date,Environment,Resource name,Billed Copilot Credits'];const ag=[['Invoice matcher',620],['Inbox triage',240],['HR policy agent',180],['Contract checker',95]];for(let d=1;d<=30;d++)ag.forEach(([n,c])=>L.push(`2026-11-${String(d).padStart(2,'0')},Production,${n},${Math.round(c*(0.7+((d*7+n.length)%10)/16))}`));billLoad(L.join('\n'),true)});
+['bcA','bcC','bcD'].forEach(k=>$(k).addEventListener('change',calc));$('payg').addEventListener('input',calc);$('packp').addEventListener('input',calc);
+function realCalc(){
+  const sa=seatCalc(), bi=billCalc(); $('tab-real').classList.toggle('has',!!(sa||bi));
+  $('c3p1').textContent=$('used').value+'%';$('c3a1').textContent=sa?sa.pct+'%':'—';
+  const plan=Math.max(0,+$('vol').value||0)*Math.max(0,+$('cpi').value||0);
+  $('c3p2').textContent=Math.round(plan).toLocaleString(LOC);$('c3a2').textContent=bi?Math.round(bi.fc).toLocaleString(LOC):'—';
+  $('c3v').textContent=sa?TX.c3_v($('used').value,sa.pct):TX.c3_none;$('c3use').hidden=!sa;
+  $('c3use').dataset.pct=sa?Math.max(10,Math.min(100,Math.round(sa.pct/5)*5)):'';
+}
+$('c3use').addEventListener('click',()=>{if(!$('c3use').dataset.pct)return;$('used').value=$('c3use').dataset.pct;$('c3use').textContent=TX.c3_used;setTimeout(()=>$('c3use').textContent=TX.c3_use,1800);calc()});
+['st6','r_t','r_s','a_t','a_how','a_btn','a_col','a_thr','a_list','b2_t','b2_how','b2_btn','b2_paygL','b2_packL','b2_top','b2_note','c3_t','c3_s','c3_seat','c3_cred','h_t','h_s'].forEach(k=>$(k).textContent=TX[k]);
+$('asample').textContent=TX.sample;$('bsample').textContent=TX.sample;$('c3use').textContent=TX.c3_use;$('acopy').textContent=TX.a_copy;
+[['a_totL','a_tot'],['a_actL','a_act'],['a_unL','a_un'],['a_neverL','a_never'],['a_costL','a_cost'],['a_yearL','a_year'],['b2_totL','b2_tot'],['b2_daysL','b2_days'],['b2_fcL','b2_fc']].forEach(([id,k])=>$(id).textContent=TX[k]);
+TX.b2_cols.forEach((t,i)=>$('bc'+i).textContent=t);TX.c3_hd.forEach((t,i)=>$('c3h'+i).textContent=t);
+[...$('athr').options].forEach(o=>o.textContent=TX.days(o.value));
+$('hist').innerHTML=TX.h_rows.map(r=>`<tr><td>${esc(fmtD(r[0]))}</td><td>${esc(r[1])}</td></tr>`).join('');
+$('hchk').textContent=TX.h_checked(fmtD('2026-12-07'));
+// tabs and summary
+const TABS=['buy','agents','company','real'];
+TABS.forEach((t,i)=>$('tb-'+t).textContent=TX.tabs[i]);$('startL').textContent=TX.startL;['go1','go2','go3'].forEach((k,i)=>$(k).textContent=TX.go[i]);
+function showTab(t,write){if(!TABS.includes(t))t='buy';TABS.forEach(x=>{$('tab-'+x).classList.toggle('on',x===t);$('tb-'+x).setAttribute('aria-selected',String(x===t))});CURTAB=t;
+  if(t==='agents')requestAnimationFrame(drawC1);
+  if(write){try{history.replaceState(null,'','#'+t)}catch(e){}}}
+let CURTAB='buy';
+$('tabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-tab]');if(b){showTab(b.dataset.tab,true);b.scrollIntoView({block:'nearest',inline:'nearest'})}});
+$('tabs').addEventListener('keydown',ev=>{if(ev.key!=='ArrowRight'&&ev.key!=='ArrowLeft')return;const i=TABS.indexOf(CURTAB)+(ev.key==='ArrowRight'?1:-1);const t=TABS[(i+TABS.length)%TABS.length];showTab(t,true);$('tb-'+t).focus()});
+$('start').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b){showTab(b.dataset.go,true);$('tabs').scrollIntoView({behavior:'smooth',block:'start'})}});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h))showTab(h,false)});
+let MIXSAVE=0;
+function sumCalc(){
+  const it=[];
+  it.push(['buy',TX.sumBe,$('be').textContent]);
+  if(C1.per>0&&C1.l>0)it.push(['agents',TX.sumAg,Math.floor(C1.l/C1.per).toLocaleString(LOC)]);
+  if(MIXSAVE>0.5)it.push(['company',TX.sumMix,money(MIXSAVE)+TX.perMo]);
+  if(A&&A.un)it.push(['real',TX.sumSeat,A.un.length.toLocaleString(LOC)]);
+  $('sumbar').innerHTML=it.map(x=>`<button type="button" data-tab="${x[0]}">${esc(x[1])}<b>${esc(x[2])}</b></button>`).join('');
+}
+$('sumbar').addEventListener('click',ev=>{const b=ev.target.closest('[data-tab]');if(b)showTab(b.dataset.tab,true)});
+let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}
+if(framed){$('share').hidden=true;$('pdf').hidden=true;$('mail').hidden=true;$('li').hidden=true;$('sharenote').textContent=TX.framed}
+setCur(DEFCUR);
+const fromLink=fromHash();
+if(fromLink)apply(fromLink);else{try{apply(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}}
+calc();
+{const h=location.hash.slice(1);showTab(TABS.includes(h)?h:(fromLink&&fromLink.tab)||'buy',false)}
+}
+</script>
+
+<!-- motion + icons -->
+<style id="fx">
+#tb-buy,#go1{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M12%203v18M7%2021h10M3%207h18M6%207l-3%207a3%203%200%200%200%206%200zM18%207l-3%207a3%203%200%200%200%206%200z%22/%3E%3C/svg%3E")}
+#tb-agents,#go2{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Crect%20x=%223%22%20y=%228%22%20width=%2218%22%20height=%2212%22%20rx=%223%22/%3E%3Cpath%20d=%22M12%208V4M9%2013v2M15%2013v2%22/%3E%3Ccircle%20cx=%2212%22%20cy=%223%22%20r=%221%22/%3E%3C/svg%3E")}
+#tb-company{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Crect%20x=%224%22%20y=%222%22%20width=%2216%22%20height=%2220%22%20rx=%222%22/%3E%3Cpath%20d=%22M9%2022v-4h6v4M8%206h.01M12%206h.01M16%206h.01M8%2010h.01M12%2010h.01M16%2010h.01M8%2014h.01M12%2014h.01M16%2014h.01%22/%3E%3C/svg%3E")}
+#tb-real,#go3{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M14%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V8z%22/%3E%3Cpath%20d=%22M14%202v6h6M9%2015l2%202%204-4%22/%3E%3C/svg%3E")}
+#share{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M10%2013a5%205%200%200%200%207.5.5l3-3a5%205%200%200%200-7-7l-1.7%201.7%22/%3E%3Cpath%20d=%22M14%2011a5%205%200%200%200-7.5-.5l-3%203a5%205%200%200%200%207%207l1.7-1.7%22/%3E%3C/svg%3E")}
+#copy,#acopy{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Crect%20x=%229%22%20y=%229%22%20width=%2213%22%20height=%2213%22%20rx=%222%22/%3E%3Cpath%20d=%22M5%2015H4a2%202%200%200%201-2-2V4a2%202%200%200%201%202-2h9a2%202%200%200%201%202%202v1%22/%3E%3C/svg%3E")}
+#pdf{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M14%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V8z%22/%3E%3Cpath%20d=%22M14%202v6h6M12%2012v6M9%2015l3%203%203-3%22/%3E%3C/svg%3E")}
+#mail{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Crect%20x=%222%22%20y=%224%22%20width=%2220%22%20height=%2216%22%20rx=%222%22/%3E%3Cpath%20d=%22m22%207-10%206L2%207%22/%3E%3C/svg%3E")}
+#li{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%2218%22%20cy=%225%22%20r=%223%22/%3E%3Ccircle%20cx=%226%22%20cy=%2212%22%20r=%223%22/%3E%3Ccircle%20cx=%2218%22%20cy=%2219%22%20r=%223%22/%3E%3Cpath%20d=%22m8.6%2013.5%206.8%204M15.4%206.5l-6.8%204%22/%3E%3C/svg%3E")}
+#reset{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M3%2012a9%209%200%201%200%203-6.7L3%208%22/%3E%3Cpath%20d=%22M3%203v5h5%22/%3E%3C/svg%3E")}
+#a_btn,#b2_btn{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4M17%208l-5-5-5%205M12%203v12%22/%3E%3C/svg%3E")}
+#asample,#bsample{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M9%203h6M10%203v6L4.5%2019a1.5%201.5%200%200%200%201.3%202h12.4a1.5%201.5%200%200%200%201.3-2L14%209V3M7%2015h10%22/%3E%3C/svg%3E")}
+#madd{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M12%205v14M5%2012h14%22/%3E%3C/svg%3E")}
+#buse,#c3use{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M7%2017%2017%207M7%207h10v10%22/%3E%3C/svg%3E")}
+#ashow{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M2%2012s3-7%2010-7%2010%207%2010%207-3%207-10%207S2%2012%202%2012z%22/%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%223%22/%3E%3C/svg%3E")}
+#s1{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M11%206h10M11%2012h10M11%2018h10M3%206l1.5%201.5L7%205M3%2012l1.5%201.5L7%2011M3%2018l1.5%201.5L7%2017%22/%3E%3C/svg%3E")}
+#in>h2:first-of-type{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%229%22%20cy=%227%22%20r=%224%22/%3E%3Cpath%20d=%22M3%2021v-2a4%204%200%200%201%204-4h4a4%204%200%200%201%204%204v2M16%203.1a4%204%200%200%201%200%207.8M21%2021v-2a4%204%200%200%200-3-3.9%22/%3E%3C/svg%3E")}
+#in>h2[style]{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%2210%22/%3E%3Cpath%20d=%22M12%206v6l4%202%22/%3E%3C/svg%3E")}
+#in summary h2{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%228%22%20cy=%228%22%20r=%226%22/%3E%3Cpath%20d=%22M18.1%2010.4A6%206%200%201%201%2010.3%2018.1M7%206h1v4%22/%3E%3C/svg%3E")}
+.res>h2{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%2210%22/%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%226%22/%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%222%22/%3E%3C/svg%3E")}
+#c2t{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%229%22%20cy=%227%22%20r=%224%22/%3E%3Cpath%20d=%22M3%2021v-2a4%204%200%200%201%204-4h4a4%204%200%200%201%204%204v2M16%203.1a4%204%200%200%201%200%207.8M21%2021v-2a4%204%200%200%200-3-3.9%22/%3E%3C/svg%3E")}
+#ain>h2{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Crect%20x=%223%22%20y=%228%22%20width=%2218%22%20height=%2212%22%20rx=%223%22/%3E%3Cpath%20d=%22M12%208V4M9%2013v2M15%2013v2%22/%3E%3Ccircle%20cx=%2212%22%20cy=%223%22%20r=%221%22/%3E%3C/svg%3E")}
+#tab-agents .ag>section>h2:first-child{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%228%22%20cy=%228%22%20r=%226%22/%3E%3Cpath%20d=%22M18.1%2010.4A6%206%200%201%201%2010.3%2018.1M7%206h1v4%22/%3E%3C/svg%3E")}
+#c1t{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M3%203v18h18%22/%3E%3Cpath%20d=%22m7%2015%204-4%203%203%206-6%22/%3E%3C/svg%3E")}
+#b_t{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M12%202%202%207l10%205%2010-5z%22/%3E%3Cpath%20d=%22m2%2017%2010%205%2010-5M2%2012l10%205%2010-5%22/%3E%3C/svg%3E")}
+#m_t{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Crect%20x=%224%22%20y=%222%22%20width=%2216%22%20height=%2220%22%20rx=%222%22/%3E%3Cpath%20d=%22M9%2022v-4h6v4M8%206h.01M12%206h.01M16%206h.01M8%2010h.01M12%2010h.01M16%2010h.01M8%2014h.01M12%2014h.01M16%2014h.01%22/%3E%3C/svg%3E")}
+#m_mix{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M21.2%2015.9A10%2010%200%201%201%208%202.8%22/%3E%3Cpath%20d=%22M22%2012A10%2010%200%200%200%2012%202v10z%22/%3E%3C/svg%3E")}
+#r_t{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M14%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V8z%22/%3E%3Cpath%20d=%22M14%202v6h6M9%2015l2%202%204-4%22/%3E%3C/svg%3E")}
+#a_t{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%229%22%20cy=%227%22%20r=%224%22/%3E%3Cpath%20d=%22M3%2021v-2a4%204%200%200%201%204-4h4a4%204%200%200%201%204%204v2M17%208l5%205M22%208l-5%205%22/%3E%3C/svg%3E")}
+#b2_t{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M4%202v20l3-2%203%202%203-2%203%202%203-2%202%202V2l-2%202-3-2-3%202-3-2-3%202z%22/%3E%3Cpath%20d=%22M8%208h8M8%2012h8M8%2016h5%22/%3E%3C/svg%3E")}
+#c3_t{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M8%203H5a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h3M16%203h3a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202h-3M12%202v20%22/%3E%3C/svg%3E")}
+#h_t{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M3%2012a9%209%200%201%200%203-6.7L3%208%22/%3E%3Cpath%20d=%22M3%203v5h5M12%207v5l4%202%22/%3E%3C/svg%3E")}
+.notes>div:nth-child(1) h3{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%2210%22/%3E%3Cpath%20d=%22M12%206v6l4%202%22/%3E%3C/svg%3E")}
+.notes>div:nth-child(2) h3{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%2210%22/%3E%3Cpath%20d=%22m4.9%204.9%2014.2%2014.2%22/%3E%3C/svg%3E")}
+.notes>div:nth-child(3) h3{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M12%202H2v10l9.3%209.3a2.4%202.4%200%200%200%203.4%200l6.6-6.6a2.4%202.4%200%200%200%200-3.4z%22/%3E%3Cpath%20d=%22M7%207h.01%22/%3E%3C/svg%3E")}
+.tag.free{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Crect%20x=%223%22%20y=%2211%22%20width=%2218%22%20height=%2211%22%20rx=%222%22/%3E%3Cpath%20d=%22M7%2011V7a5%205%200%200%201%209.9-1%22/%3E%3C/svg%3E")}
+.tag.prem{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22m12%203%201.9%205.1L19%2010l-5.1%201.9L12%2017l-1.9-5.1L5%2010l5.1-1.9z%22/%3E%3Cpath%20d=%22M19%2016v5M16.5%2018.5h5%22/%3E%3C/svg%3E")}
+.watch{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M6%203l14%209-14%209z%22/%3E%3C/svg%3E")}
+.verdict{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M20%206%209%2017l-5-5%22/%3E%3C/svg%3E")}
+.verdict.bad{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M10.3%203.9%201.8%2018a2%202%200%200%200%201.7%203h17a2%202%200%200%200%201.7-3L13.7%203.9a2%202%200%200%200-3.4%200z%22/%3E%3Cpath%20d=%22M12%209v4M12%2017h.01%22/%3E%3C/svg%3E")}
+#btop,#b2best,#c3v{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%2210%22/%3E%3Cpath%20d=%22M12%2016v-4M12%208h.01%22/%3E%3C/svg%3E")}
+.vbox.win .l{--i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M20%206%209%2017l-5-5%22/%3E%3C/svg%3E")}
+#tb-buy::before,#go1::before,#tb-agents::before,#go2::before,#tb-company::before,#tb-real::before,#go3::before,#share::before,#copy::before,#acopy::before,#pdf::before,#mail::before,#li::before,#reset::before,#a_btn::before,#b2_btn::before,#asample::before,#bsample::before,#madd::before,#buse::before,#c3use::before,#ashow::before,#s1::before,#in>h2:first-of-type::before,#in>h2[style]::before,#in summary h2::before,.res>h2::before,#c2t::before,#ain>h2::before,#tab-agents .ag>section>h2:first-child::before,#c1t::before,#b_t::before,#m_t::before,#m_mix::before,#r_t::before,#a_t::before,#b2_t::before,#c3_t::before,#h_t::before,.notes>div:nth-child(1) h3::before,.notes>div:nth-child(2) h3::before,.notes>div:nth-child(3) h3::before,.tag.free::before,.tag.prem::before,.watch::before,.verdict::before,.verdict.bad::before,#btop::before,#b2best::before,#c3v::before,.vbox.win .l::before{content:'';display:inline-block;flex:none;width:1.1em;height:1.1em;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.tabs button,.start button,.btns button,.btns a.btn,#reset,.up label.btn,.up button{display:inline-flex;align-items:center;gap:.5em}
+.card h2,.notes h3,#r_t{display:flex;align-items:center;gap:.55em}
+.card h2::before,.notes h3::before,#r_t::before{color:var(--or);width:1.15em;height:1.15em}
+.tag{display:inline-flex;align-items:center;gap:.35em}.tag::before{width:1.05em;height:1.05em}
+.watch{display:inline-flex;align-items:center;gap:.3em}.watch::before{width:.8em;height:.8em;color:var(--or)}
+.verdict{display:flex;gap:.65em;align-items:flex-start}
+.verdict::before{width:1.3em;height:1.3em;margin-top:.1em;color:var(--gr)}.verdict.bad::before{color:var(--or)}
+#btop::before,#b2best::before,#c3v::before{color:var(--ink)}
+.vbox .l{display:flex;align-items:center;gap:.4em}.vbox.win .l::before{color:var(--gr);width:1em;height:1em}
+
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes flash{0%{filter:brightness(1.25) saturate(1.3)}100%{filter:none}}
+@keyframes dash{to{stroke-dashoffset:0}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--or) 45%,transparent)}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--or) 0%,transparent)}}
+.series b{display:inline-block;animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.series b:nth-child(2){animation-delay:.12s}.series b:nth-child(3){animation-delay:.24s}
+h1{animation:rise .6s .1s cubic-bezier(.2,.7,.2,1) both}
+.lede{animation:rise .6s .18s cubic-bezier(.2,.7,.2,1) both}
+.top,.start,.tabs{animation:rise .6s .26s cubic-bezier(.2,.7,.2,1) both}
+.tab.on .card,.tab.on .steplbl+h2,.tab.on #r_s{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.tab.on .grid>.card:nth-child(2),.tab.on .ag>.card:nth-child(2),.tab.on .two>.card:nth-child(2){animation-delay:.08s}
+.tab.on .card.ad{animation-delay:.14s}
+.notes>div{animation:rise .6s .35s both}
+button,a.btn,.up label.btn,.task,.sumbar button{transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease,border-color .2s ease,color .2s ease}
+button:hover,a.btn:hover,.up label.btn:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgb(0 0 0/.12)}
+button:active,a.btn:active,.up label.btn:active{transform:translateY(0) scale(.97);box-shadow:none}
+button.p{animation:glow 2.4s 1.2s ease-in-out 2}
+.tabs button:hover{color:var(--ink);background:color-mix(in srgb,var(--or) 7%,transparent);box-shadow:none;transform:none}
+.tabs button::before{transition:transform .25s ease}.tabs button[aria-selected=true]::before{color:var(--or);transform:scale(1.12)}
+.task:hover{border-color:color-mix(in srgb,var(--or) 55%,var(--line))}
+.task:has(input:checked){border-color:var(--or);background:color-mix(in srgb,var(--or) 7%,var(--bg));animation:pop .3s ease}
+.fill,.adr .fl{transition:width .6s cubic-bezier(.2,.8,.2,1),background-color .3s}
+.vbox{transition:border-color .3s,box-shadow .3s}.vbox.win{animation:pop .35s ease}
+.verdict{transition:background-color .35s ease}
+.bump{animation:pop .35s ease}.flash{animation:flash .6s ease-out}
+#c1s.draw line[stroke-width="3"]{stroke-dasharray:3000;stroke-dashoffset:3000;animation:dash 1.1s cubic-bezier(.3,.7,.2,1) forwards}
+#c1s.draw circle{animation:fadein .4s .8s both}
+details.more summary::before{transition:transform .2s}details.more[open]>*:not(summary){animation:rise .35s both}
+@media print{.series b,h1,.lede,.card,.notes>div{animation:none!important;opacity:1!important;transform:none!important}}
+</style>
+<script id="fxjs">
+(()=>{
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm)return;
+const kick=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+const watch=(el,c)=>{let prev=el.textContent;new MutationObserver(()=>{const t=el.textContent;if(t!==prev){prev=t;kick(el,c)}}).observe(el,{childList:true,characterData:true,subtree:true})};
+['be','tbig','mres','aCost','lCost','bmonth','bper','atot','aun','b2fc','k4','k5'].forEach(id=>{const e=document.getElementById(id);if(e){if(getComputedStyle(e).display==='inline')e.style.display='inline-block';watch(e,'bump')}});
+document.querySelectorAll('.verdict').forEach(e=>{let pc=e.className;new MutationObserver(()=>{const c=e.className.replace(/\s*flash/,'');if(c!==pc){pc=c;kick(e,'flash')}}).observe(e,{attributes:true,attributeFilter:['class']})});
+const svg=document.getElementById('c1s');
+const draw=()=>{if(!svg)return;svg.classList.remove('draw');void svg.getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>{svg.classList.add('draw');setTimeout(()=>svg.classList.remove('draw'),1400)}))};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tab="agents"],[data-go="agents"]');if(b)draw()});
+if(location.hash.slice(1)==='agents')draw();
+})();
+</script>
+<link rel="stylesheet" href="extras.css?v=8">
+<script src="extras.js?v=8"></script>
+</body>
+</html>
