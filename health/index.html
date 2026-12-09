@@ -195,7 +195,7 @@ function grade(R){
  // 4 Safety
  L.y='g';
  if(R.secrets.length){L.y='r';F.push({c:'r',area:'Safety',t:`Possible password or key written into ${R.secrets.length} component${R.secrets.length>1?'s':''}`,w:'Anything in the export can be read by whoever gets the file, and keys in topics end up in every environment you import to.',li:R.secrets.slice(0,5).map(s=>`${s.where} (value hidden here on purpose)`),f:'Move secrets into <b>environment variables</b> linked to Azure Key Vault, then rotate the exposed key.'})}
- if(R.modelKnowledge===true){L.y=L.y==='r'?'r':'a';F.push({c:'a',area:'Safety',t:'The agent can answer from general AI knowledge',w:'It may answer questions that have nothing to do with your sources, and those answers are harder to check.',f:'If it should only use your own content, turn off <b>Use general knowledge</b> in Settings → Generative AI.'})}
+ if(R.modelKnowledge===true){L.y=L.y==='r'?'r':'a';F.push({c:'a',area:'Safety',t:'The agent can answer from general AI knowledge',w:'It may answer questions that have nothing to do with your sources, and those answers are harder to check.',f:'If it should only use your own content, turn off <b>Allow ungrounded responses</b> in Settings → Generative AI → Knowledge. Keep it on if the agent must give safety replies (such as crisis lines) that don\'t come from your documents.'})}
  if(R.moderation&&/low/i.test(R.moderation)){L.y=L.y==='r'?'r':'a';F.push({c:'a',area:'Safety',t:'Content moderation is set to Low',w:'Low lets more borderline answers through.',f:'Use <b>Medium or High</b> unless you have a tested reason not to.'})}
  if(L.y==='g')F.push({c:'g',area:'Safety',t:'No keys or passwords found in the agent',w:'',f:''});
  // 5 Cost

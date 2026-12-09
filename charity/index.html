@@ -50,7 +50,7 @@ h1{font-size:clamp(32px,5vw,48px);font-weight:900;line-height:1.05;margin:0;text
 </style>
 <main>
  <h1>A free helper agent for your charity</h1>
- <p class="lede">Answer the questions your volunteers and visitors ask every day, around the clock, with Microsoft Copilot Studio. Pick your kind of charity and this kit writes everything you need. Copy, paste, done.</p>
+ <p class="lede">Answer the questions your volunteers and visitors ask every day, around the clock, with Microsoft Copilot Studio. Pick your kind of charity and this kit writes everything you need, or import the ready-made agent below.</p>
 
  <h2 class="step"><span>1</span>What kind of charity are you?</h2>
  <div class="causes" id="causes" role="group" aria-label="Kind of charity"></div>
@@ -85,6 +85,28 @@ h1{font-size:clamp(32px,5vw,48px);font-weight:900;line-height:1.05;margin:0;text
 .small{font-size:14px;color:var(--mute)}
 a{color:inherit}
 </style>
+<style>
+.ready{margin:32px 0 0;background:var(--panel);border:2px solid var(--gr);border-radius:20px;padding:clamp(20px,3vw,30px)}
+.ready h2{margin:0 0 6px;font-size:24px}
+.ready .tag{display:inline-block;font-size:13px;font-weight:800;color:var(--gr);margin-bottom:6px}
+.ready ol{margin:10px 0 0;padding-left:22px}.ready li{margin:9px 0}
+.dlbtn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:10px 22px;border-radius:12px;background:var(--gr);color:#fff;font-weight:800;text-decoration:none;margin:12px 0 4px}
+code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:15px}
+</style>
+ <section class="ready" aria-labelledby="readyh">
+  <span class="tag">FASTEST WAY</span>
+  <h2 id="readyh">Import the ready-made agent</h2>
+  <p class="small" style="font-size:16px;margin:0">A Copilot Studio agent with the instructions and safety settings already in place. Import it, fill in your details, add your website, publish.</p>
+  <a class="dlbtn" href="CharityHelperAgent_1_0_0_1.zip" download>Download the agent (.zip, 34 KB)</a>
+  <p class="small" style="margin:0">Unmanaged Copilot Studio solution, version 1.0.0.1, exported December 2026. Free to use and change.</p>
+  <ol>
+   <li><b>Import it.</b> In <a href="https://copilotstudio.microsoft.com">Copilot Studio</a>, select the three dots (…) in the left menu, then <b>Solutions → Import solution</b>. Choose the file, select <b>Next</b>, then <b>Import</b>.</li>
+   <li><b>Fill in your details.</b> Open the <b>Charity Helper</b> agent. Under <b>Instructions</b>, select <b>Edit</b> and replace <code>[CHARITY NAME]</code>, <code>[TOWN OR REGION]</code>, <code>[PHONE]</code> and <code>[EMAIL]</code>. Or paste in the Instructions tab from step 3 below, which fills them in for you.</li>
+   <li><b>Fix the safety message.</b> In <b>Settings → Generative AI → Moderation</b>, replace the same placeholders in the message people see when a reply is blocked.</li>
+   <li><b>Let the public use it.</b> It comes set to Microsoft sign-in, so only your staff can use it at first. For your website, go to <b>Settings → Security → Authentication</b> and choose <b>No authentication</b>.</li>
+   <li><b>Add your website</b> under <b>Knowledge</b>, test it with the starter questions below, then <b>Publish</b> and add it to your site from <b>Channels</b>.</li>
+  </ol>
+ </section>
  <h2 class="step"><span>3</span>Your kit</h2>
  <p class="small" id="kitfor" style="margin:-6px 0 0"></p>
  <section class="kit" aria-label="Your kit">
@@ -216,7 +238,7 @@ ${safety(i,c)}`;
   `<b>Create the agent.</b> Go to <a href="https://copilotstudio.microsoft.com">copilotstudio.microsoft.com</a>, select <b>Create</b>, then <b>New agent</b>. Name it something like "${esc(i.name)} Helper".`,
   `<b>Paste the instructions.</b> Copy the Instructions tab from this kit into the agent's <b>Instructions</b> box.`,
   `<b>Add your knowledge.</b> Under <b>Knowledge</b>, add your website (${esc(i.web)}). Add a Word document that answers the starter questions, if your website doesn't cover them all.`,
-  `<b>Turn off general knowledge.</b> In <b>Settings → Generative AI</b>, turn off answering from general AI knowledge, so the agent only uses your own information.`,
+  `<b>Turn off web search.</b> In <b>Settings → Generative AI → Knowledge</b>, turn off <b>Use information from the Web</b>, so the agent only uses your own information. Leave <b>Allow ungrounded responses</b> on, so it can still give the crisis lines from its safety rules.`,
   `<b>Test it.</b> Ask every starter question in the <b>Test</b> panel, plus a few tricky ones: someone in crisis, someone asking for medical advice, someone sharing private details. Check that it follows the safety rules.`,
   `<b>Publish.</b> Select <b>Publish</b>, then <b>Channels → Web app</b> (or <b>Demo website</b> to try it first), and copy the code into your website. Your web person can do this in a few minutes.`,
   `<b>Check it every month.</b> Read a sample of conversations in <b>Analytics</b>, fix wrong answers on your website, and run a free <a href="/health/">health check</a> after big changes.`
