@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Health Check</title>
+<meta name="description" content="Free health check for Microsoft Copilot Studio agents. Drop in a solution export and get a plain-English report on sign-in, connectors, topics, safety and cost. Runs in your browser; nothing is uploaded.">
+<link rel="canonical" href="https://priceitkit.com/health/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Cpath d='M6 17h5l2-5 4 10 3-7 2 2h4' stroke='%233DDC84' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/nav.css">
+<style>
+/* VOICE: a calm doctor's check-up note — plain words, one finding at a time, always with the fix.
+   IDEA: a clinic report card with traffic lights per area.
+   PICTURE: the drop zone, then a scorecard of five lights and the findings under it.
+   COLOUR and TYPE: series brand — charcoal, orange, green; red only for real problems; Inter.
+   LAYOUT: one centred column, max 880px, steps then report. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f3,#111318);--panel:light-dark(#fff,#1b1e26);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#5b6170,#a8afbe);--line:light-dark(#dfe1e6,#2d3240);--or:#FF7A1A;--gr:light-dark(#1f9d5b,#3DDC84);--rd:light-dark(#c8322b,#ff6b61);--am:light-dark(#b86e00,#ffb547)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="pk-nav" aria-label="Site"><a class="pk-home" href="/"><span class="pk-dot"></span>Price It Kit</a><span class="pk-links"><a href="/copilot/">Copilot licence</a><a href="/agent/">Agent cost</a><a href="/health/" aria-current="page">Health check</a><a href="/charity/">Charity kit</a></span></nav>
+
+<style>
+main{max-width:880px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 24px}
+h1{font-size:clamp(32px,5vw,48px);font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
+.lede{color:var(--mute);font-size:18px;margin:12px 0 24px;max-width:60ch}
+.privacy{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--gr) 12%,transparent);border-radius:12px;padding:12px 16px;font-size:15px;font-weight:600;margin-bottom:24px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px)}
+.drop{display:grid;place-items:center;text-align:center;gap:10px;min-height:220px;border:3px dashed var(--line);border-radius:16px;padding:24px;cursor:pointer;transition:border-color .2s,background .2s}
+.drop.over,.drop:hover{border-color:var(--or);background:color-mix(in srgb,var(--or) 6%,transparent)}
+.drop b{font-size:22px}.drop span{color:var(--mute)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.btn{min-height:48px;padding:10px 20px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;color:var(--ink)}
+details.how{margin-top:20px}
+details.how summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.how ol{margin:6px 0 0;padding-left:22px}.how li{margin:6px 0}
+.err{color:var(--rd);font-weight:700;margin:14px 0 0;text-align:center}
+</style>
+<main>
+ <h1>Is your Copilot Studio agent healthy?</h1>
+ <p class="lede">Drop in your agent's solution export. In a few seconds you get a plain-English check-up: sign-in, connectors, topics, safety and cost, with what to fix first.</p>
+ <div class="privacy"><span aria-hidden="true">🔒</span><span>Your file never leaves your computer. The check runs inside this page, and nothing is uploaded or saved.</span></div>
+
+ <section class="card" id="start" aria-label="Choose your export">
+  <label class="drop" id="drop" for="file">
+   <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+   <b>Drop your solution .zip here</b>
+   <span>or tap to choose the file</span>
+   <input type="file" id="file" accept=".zip,application/zip">
+  </label>
+  <div class="btns"><button class="btn ghost" id="sample" type="button">Try it with a sample agent</button></div>
+  <p class="err" id="err" hidden></p>
+  <details class="how">
+   <summary>How do I get the export file?</summary>
+   <ol>
+    <li>In Copilot Studio, open your agent, select the three dots (…) in the left menu, then <b>Solutions</b>.</li>
+    <li>Open the solution that holds your agent. If it isn't in one yet, create a solution and add the agent with <b>Add existing → Agent</b>.</li>
+    <li>Select <b>Export solution</b>, keep <b>Unmanaged</b>, and select <b>Export</b>. When it's ready, select <b>Download</b>.</li>
+    <li>Drop the downloaded .zip file in the box above.</li>
+   </ol>
+  </details>
+ </section>
+
+<style>
+#report{margin-top:28px}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}
+.rhead h2{font-size:clamp(26px,4vw,34px);font-weight:900;margin:0;line-height:1.1}
+.rhead p{margin:4px 0 0;color:var(--mute)}
+.lights{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.light{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.light i{display:block;width:26px;height:26px;border-radius:50%;margin:0 auto 8px}
+.light b{display:block;font-size:15px}.light small{color:var(--mute);font-size:13px}
+.g i{background:var(--gr)}.a i{background:var(--am)}.r i{background:var(--rd)}
+@media(max-width:640px){.lights{grid-template-columns:repeat(2,minmax(0,1fr))}.light:last-child{grid-column:1/-1}}
+.sum{font-size:20px;font-weight:700;margin:0 0 18px}
+.find{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;background:var(--panel);border:2px solid var(--line);border-left-width:8px;border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.find.r{border-left-color:var(--rd)}.find.a{border-left-color:var(--am)}.find.g{border-left-color:var(--gr)}
+.find .tag{font-size:12px;font-weight:800;letter-spacing:.03em;padding:3px 8px;border-radius:6px;align-self:start;white-space:nowrap}
+.find.r .tag{background:color-mix(in srgb,var(--rd) 15%,transparent);color:var(--rd)}
+.find.a .tag{background:color-mix(in srgb,var(--am) 18%,transparent);color:var(--am)}
+.find.g .tag{background:color-mix(in srgb,var(--gr) 15%,transparent);color:var(--gr)}
+.find h3{margin:0;font-size:18px;line-height:1.3}
+.find p{grid-column:2;margin:4px 0 0;color:var(--mute);font-size:16px}
+.find p.fix{color:var(--ink)}.find p.fix b{color:var(--gr)}
+.find ul{grid-column:2;margin:6px 0 0;padding-left:18px;font-size:15px;color:var(--mute)}
+.inv{margin-top:22px}.inv summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.inv table{width:100%;border-collapse:collapse;font-size:15px}.inv td{padding:8px 6px;border-bottom:1px solid var(--line)}.inv td:last-child{text-align:right;font-weight:800}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+</style>
+ <section id="report" hidden aria-live="polite">
+  <div class="rhead"><div><h2 id="rtitle"></h2><p id="rsub"></p></div><div class="btns" style="margin:0"><button class="btn" id="copy" type="button">Copy report</button><button class="btn ghost" id="again" type="button">Check another</button></div></div>
+  <div class="lights" id="lights"></div>
+  <p class="sum" id="sum"></p>
+  <div id="finds"></div>
+  <details class="inv"><summary>What we found in the file</summary><table id="inv"></table></details>
+  <p class="note">These checks read the files in your export and look for common patterns. They can't see your live settings, data policies or who has access, so treat a green light as "nothing obvious", not a guarantee. Microsoft's export format can change; if something looks wrong, tell us.</p>
+ </section>
+</main>
+
+<div class="pk-next"><a href="/agent/"><span>Know what this agent will cost?<small>Price it in a minute with Agent Bill</small></span><span aria-hidden="true">→</span></a></div>
+
+<style>
+footer{max-width:880px;margin:0 auto;padding:8px max(5vw,16px) 48px;color:var(--mute);font-size:14px}
+footer a{color:inherit}
+</style>
+<footer><p>Made by Paras Dodhia · <a href="https://blog.dodhia.co">The Signal</a>. An independent community tool, not affiliated with Microsoft.</p></footer>
+
+<script src="jszip.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// Connectors that can send, change or share things on someone's behalf
+const RISK={
+ shared_office365:'Office 365 Outlook (can send email)',shared_outlook:'Outlook.com (can send email)',shared_gmail:'Gmail (can send email)',shared_sendgrid:'SendGrid (can send email)',shared_sendmail:'Mail (can send email)',
+ shared_sharepointonline:'SharePoint (can read and change files and lists)',shared_onedriveforbusiness:'OneDrive for Business (can read and change files)',shared_onedrive:'OneDrive (can read and change files)',
+ shared_commondataserviceforapps:'Dataverse (can read and change records)',shared_sql:'SQL Server (can read and change data)',shared_excelonlinebusiness:'Excel Online (can change spreadsheets)',
+ shared_teams:'Microsoft Teams (can post messages)',shared_twitter:'X / Twitter (can post publicly)',shared_slack:'Slack (can post messages)',shared_dropbox:'Dropbox (can share files)',shared_salesforce:'Salesforce (can change records)',
+ shared_office365users:'Office 365 Users (can read staff profiles)',shared_azureblob:'Azure Blob Storage (can read and write files)'
+};
+// Only real-looking values: key = value pairs, keys in web addresses, bearer tokens, storage keys
+const SECRET=/((api[_-]?key|apikey|client[_-]?secret|secret|password|passwd|pwd|token)["']?\s*[:=]\s*["']?(?!=)[^\s"'{}=]{8,})|([?&](api[_-]?key|apikey|key|token|code|sig)=[A-Za-z0-9%._-]{16,})|(bearer\s+[A-Za-z0-9._-]{20,})|(AccountKey=[A-Za-z0-9+/=]{20,})/i;
+const tag=(xml,t)=>{const m=xml.match(new RegExp('<'+t+'>([\\s\\S]*?)</'+t+'>','i'));return m?m[1].trim():null};
+const words=s=>new Set(s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!['the','and','for','you','can','how','what','with','your','our','are'].includes(w)));
+function jac(a,b){let i=0;for(const w of a)if(b.has(w))i++;const u=a.size+b.size-i;return u?i/u:0}
+
+async function analyse(zip){
+ const R={name:'Your agent',auth:null,topics:[],tools:0,flows:0,gen:0,know:[],http:0,secrets:[],conns:[],instr:null,modelKnowledge:null,moderation:null,files:0,orchestration:null};
+ const names=Object.keys(zip.files).filter(n=>!zip.files[n].dir);R.files=names.length;
+ if(!names.some(n=>/^solution\.xml$/i.test(n))&&!names.some(n=>/botcomponents\//i.test(n)))throw new Error('notsolution');
+ for(const n of names){
+  const low=n.toLowerCase(), size=zip.files[n]._data&&zip.files[n]._data.uncompressedSize||0;
+  if(size>3e6||/\.(png|jpg|jpeg|gif|docx|pdf|xlsx|pptx|ico)$/.test(low))continue;
+  const t=await zip.files[n].async('string');
+  if(/^bots\/[^/]+\/bot\.xml$/.test(low)){R.name=tag(t,'name')||R.name;const m=tag(t,'authenticationmode');if(m!=null)R.auth=+m}
+  else if(/^bots\/[^/]+\/configuration\.json$/.test(low)){
+   const mk=t.match(/"useModelKnowledge"\s*:\s*(true|false)/i);if(mk)R.modelKnowledge=mk[1]==='true';
+   const cm=t.match(/"contentModeration"\s*:\s*"?(\w+)/i);if(cm)R.moderation=cm[1];
+   const go=t.match(/"GenerativeActionsEnabled"\s*:\s*(true|false)/i);if(go)R.orchestration=go[1]==='true';
+  }
+  else if(low==='customizations.xml'){
+   const re=/<connectionreference\b[\s\S]*?<\/connectionreference>/gi;let m;
+   while((m=re.exec(t))){const id=(m[0].match(/apis\/(shared_[a-z0-9_]+)/i)||[])[1];if(id)R.conns.push(id.toLowerCase())}
+  }
+  else if(/^botcomponents\//.test(low)&&!/botcomponent\.xml$/.test(low)&&!/filedata\//.test(low)){
+   const kind=(t.match(/^kind:\s*(\w+)/m)||[])[1];
+   const nm=(t.match(/^#\s*Name:\s*(.+)$/mi)||t.match(/^\s*displayName:\s*(.+)$/m)||[])[1]||n.split('/')[1];
+   if(kind==='AdaptiveDialog'){
+    const trig=[];const tq=t.match(/triggerQueries:\s*\n((?:\s+-\s.*\n?)+)/);if(tq)tq[1].split('\n').forEach(l=>{const q=l.replace(/^\s*-\s*/,'').replace(/^["']|["']$/g,'').trim();if(q)trig.push(q)});
+    const sys=/OnConversationStart|OnError|OnUnknownIntent|OnEscalate|OnSignIn|OnSystemRedirect|OnEndOfConversation|OnSelectIntent/.test(t);
+    R.topics.push({name:nm.trim(),trig,sys});
+    R.gen+=(t.match(/kind:\s*SearchAndSummarizeContent/g)||[]).length;
+   }
+   else if(kind==='TaskDialog')R.tools++;
+   else if(kind==='KnowledgeSourceConfiguration'){const src=(t.match(/kind:\s*(\w+Source\w*)/g)||[]).map(x=>x.split(/:\s*/)[1]);R.know.push({name:nm.trim(),src:src.find(s=>s!=='KnowledgeSourceConfiguration')||'Unknown'})}
+   else if(kind==='GptComponentMetadata'){const ins=t.match(/instructions:\s*\|?-?\s*\n?([\s\S]*?)(?:\n\S|$)/);R.instr=ins?ins[1].trim():''}
+   R.http+=(t.match(/kind:\s*HttpRequestAction/g)||[]).length;
+   R.flows+=(t.match(/kind:\s*InvokeFlowAction/g)||[]).length;
+   if(SECRET.test(t)){const line=t.split('\n').find(l=>SECRET.test(l))||'';R.secrets.push({where:nm.trim(),line:line.trim().slice(0,60)})}
+  }
+ }
+ R.conns=[...new Set(R.conns)];
+ return R;
+}
+
+function grade(R){
+ const F=[],L={};
+ const acting=R.conns.filter(c=>RISK[c]);
+ // 1 Sign-in
+ if(R.auth===1){L.s=acting.length?'r':'a';F.push({c:L.s,area:'Sign-in',t:'Anyone can talk to this agent without signing in',w:acting.length?`It also uses ${acting.length} connector${acting.length>1?'s':''} that can act on data. Without sign-in you can't tell who asked it to do what.`:'That can be fine for a public website helper, as long as it only shares public information.',f:acting.length?'Turn on <b>Authenticate with Microsoft</b> (Settings → Security → Authentication), or remove the connectors that change things.':'If it should only serve staff, turn on <b>Authenticate with Microsoft</b> in Settings → Security → Authentication.'})}
+ else if(R.auth===2||R.auth===3){L.s='g';F.push({c:'g',area:'Sign-in',t:R.auth===2?'People sign in with their Microsoft account':'People sign in through your own Microsoft Entra app',w:'You know who is using the agent, and connectors can act as that person.',f:''})}
+ else{L.s='a';F.push({c:'a',area:'Sign-in',t:"We couldn't find the sign-in setting",w:'The export may be from an older version, or the agent file was left out of the solution.',f:'Check <b>Settings → Security → Authentication</b> in Copilot Studio.'})}
+ // 2 Connectors
+ if(acting.length){L.c=acting.length>3?'r':'a';F.push({c:L.c,area:'Connectors',t:`${acting.length} connector${acting.length>1?'s':''} can send, change or share things`,w:'Each one is a door to real data. Make sure the agent only uses what it needs, and that a person confirms before anything is sent or changed.',li:acting.map(c=>RISK[c]),f:'Remove any you no longer use, and add a <b>confirmation question</b> before actions that send or change data.'})}
+ else{L.c='g';F.push({c:'g',area:'Connectors',t:R.conns.length?`${R.conns.length} connector${R.conns.length>1?'s':''}, none that send or change data`:'No connectors found',w:'Nothing in the export can send email, post messages or change records.',f:''})}
+ if(R.http){L.c=L.c==='g'?'a':L.c;F.push({c:'a',area:'Connectors',t:`${R.http} raw web request${R.http>1?'s':''} (HTTP) in topics`,w:'Direct web calls skip the connector safety rules your admin sets, and are easy to forget about.',f:'Where you can, swap them for a <b>connector</b> or a <b>custom connector</b> so your data policies apply.'})}
+ // 3 Topics
+ const user=R.topics.filter(t=>!t.sys);const pairs=[];
+ for(let i=0;i<user.length;i++)for(let j=i+1;j<user.length;j++){let best=0,ex='';for(const a of user[i].trig)for(const b of user[j].trig){const s=jac(words(a),words(b));if(s>best){best=s;ex=`"${a}" / "${b}"`}}if(best>=.6)pairs.push(`${user[i].name} and ${user[j].name}: ${ex}`)}
+ const thin=user.filter(t=>t.trig.length&&t.trig.length<3);
+ if(pairs.length){L.t='a';F.push({c:'a',area:'Topics',t:`${pairs.length} pair${pairs.length>1?'s':''} of topics sound alike`,w:'When two topics answer the same kind of question, the agent can pick the wrong one.',li:pairs.slice(0,5),f:'Merge them, or rewrite the <b>trigger phrases</b> or <b>descriptions</b> so each topic covers something different.'})}
+ if(thin.length){L.t='a';F.push({c:'a',area:'Topics',t:`${thin.length} topic${thin.length>1?'s have':' has'} fewer than 3 trigger phrases`,w:'With so few examples, people who word things differently may not reach the right topic.',li:thin.slice(0,6).map(t=>t.name),f:'Add <b>5 to 10 phrases</b> per topic, the way real people would ask.'})}
+ if(!L.t){L.t='g';F.push({c:'g',area:'Topics',t:user.length?`${user.length} topics, no obvious overlaps`:'No custom topics, so the agent relies on its instructions and knowledge',w:'',f:''})}
+ if(R.instr!==null&&R.instr.length<200){L.t=L.t==='g'?'a':L.t;F.push({c:'a',area:'Topics',t:R.instr.length?'The agent instructions are very short':'The agent has no instructions',w:'Instructions tell the agent who it serves, what it must not do, and when to hand over to a person.',f:'Write a few paragraphs: <b>who it helps</b>, <b>what it covers</b>, <b>what it must never do</b>, and <b>when to pass to a person</b>.'})}
+ // 4 Safety
+ L.y='g';
+ if(R.secrets.length){L.y='r';F.push({c:'r',area:'Safety',t:`Possible password or key written into ${R.secrets.length} component${R.secrets.length>1?'s':''}`,w:'Anything in the export can be read by whoever gets the file, and keys in topics end up in every environment you import to.',li:R.secrets.slice(0,5).map(s=>`${s.where} (value hidden here on purpose)`),f:'Move secrets into <b>environment variables</b> linked to Azure Key Vault, then rotate the exposed key.'})}
+ if(R.modelKnowledge===true){L.y=L.y==='r'?'r':'a';F.push({c:'a',area:'Safety',t:'The agent can answer from general AI knowledge',w:'It may answer questions that have nothing to do with your sources, and those answers are harder to check.',f:'If it should only use your own content, turn off <b>Use general knowledge</b> in Settings → Generative AI.'})}
+ if(R.moderation&&/low/i.test(R.moderation)){L.y=L.y==='r'?'r':'a';F.push({c:'a',area:'Safety',t:'Content moderation is set to Low',w:'Low lets more borderline answers through.',f:'Use <b>Medium or High</b> unless you have a tested reason not to.'})}
+ if(L.y==='g')F.push({c:'g',area:'Safety',t:'No keys or passwords found in the agent',w:'',f:''});
+ // 5 Cost
+ const graphK=R.know.filter(k=>/SharePoint|Graph|OneDrive/i.test(k.src)).length;
+ const heavy=R.tools+R.flows;
+ L.m=(graphK||heavy>5||R.gen>4)?'a':'g';
+ F.push({c:L.m,area:'Cost',t:`${R.gen} generative answer step${R.gen===1?'':'s'}, ${heavy} action${heavy===1?'':'s'}, ${R.know.length} knowledge source${R.know.length===1?'':'s'}`,w:(graphK?`${graphK} knowledge source${graphK>1?'s use':' uses'} Microsoft 365 data, which can cost 10 Copilot Credits per answer instead of 2. `:'')+(heavy>5?'Each action call costs 5 credits, so many actions per conversation add up fast. ':'')+(L.m==='g'?'Nothing here looks expensive.':''),f:L.m==='g'?'':'Price a typical month in <a href="/agent/">Agent Bill</a> before you roll it out widely.'});
+ return {F,L};
+}
+
+const AREAS=[['s','Sign-in'],['c','Connectors'],['t','Topics'],['y','Safety'],['m','Cost']],WORD={g:'Looks good',a:'Worth a look',r:'Fix first'};
+let last='';
+function render(R){
+ const {F,L}=grade(R);const red=F.filter(f=>f.c==='r').length,amb=F.filter(f=>f.c==='a').length;
+ $('rtitle').textContent=R.name;$('rsub').textContent=`${R.files} files checked · ${new Date().toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric'})}`;
+ $('lights').innerHTML=AREAS.map(([k,n])=>`<div class="light ${L[k]}"><i></i><b>${n}</b><small>${WORD[L[k]]}</small></div>`).join('');
+ $('sum').textContent=red?`${red} thing${red>1?'s':''} to fix first, and ${amb} worth a look.`:amb?`Nothing urgent. ${amb} thing${amb>1?'s':''} worth a look.`:'Nothing obvious to fix. Nice work.';
+ const order={r:0,a:1,g:2};
+ $('finds').innerHTML=F.sort((a,b)=>order[a.c]-order[b.c]).map(f=>`<div class="find ${f.c}"><span class="tag">${esc(f.area.toUpperCase())}</span><h3>${esc(f.t)}</h3>${f.w?`<p>${esc(f.w)}</p>`:''}${f.li?`<ul>${f.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${f.f?`<p class="fix"><b>Fix:</b> ${f.f}</p>`:''}</div>`).join('');
+ const authW={0:'Not set',1:'No sign-in',2:'Microsoft sign-in',3:'Your own Entra app'};
+ $('inv').innerHTML=[['Sign-in',R.auth==null?'Not found':authW[R.auth]||R.auth],['Topics (yours / built-in)',`${R.topics.filter(t=>!t.sys).length} / ${R.topics.filter(t=>t.sys).length}`],['Tools and connector actions',R.tools],['Agent flows called',R.flows],['Generative answer steps',R.gen],['Knowledge sources',R.know.length],['Connectors in the solution',R.conns.length],['Raw web requests',R.http]].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
+ last=`Agent health check: ${R.name}\n${$('sum').textContent}\n\n`+F.map(f=>`[${WORD[f.c]}] ${f.area}: ${f.t}${f.w?'\n  '+f.w:''}${f.li?'\n  - '+f.li.join('\n  - '):''}${f.f?'\n  Fix: '+f.f.replace(/<[^>]+>/g,''):''}`).join('\n\n')+'\n\nChecked with priceitkit.com/health';
+ $('report').hidden=false;$('report').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function run(buf){
+ $('err').hidden=true;
+ try{const zip=await JSZip.loadAsync(buf);render(await analyse(zip))}
+ catch(e){$('err').textContent=e.message==='notsolution'?"That zip doesn't look like a Copilot Studio solution export. See \"How do I get the export file?\" below.":"We couldn't open that file. Make sure it's the .zip you downloaded from Export solution.";$('err').hidden=false}
+}
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(f)f.arrayBuffer().then(run)});
+const d=$('drop');['dragenter','dragover'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove('over')}));
+d.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)f.arrayBuffer().then(run)});
+$('again').addEventListener('click',()=>{$('report').hidden=true;$('file').value='';$('start').scrollIntoView({behavior:'smooth'})});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copy blocked'}setTimeout(()=>$('copy').textContent='Copy report',1800)});
+$('sample').addEventListener('click',async()=>{
+ const z=new JSZip();
+ z.file('solution.xml','<ImportExportXml><SolutionManifest><UniqueName>SampleHelpdesk</UniqueName></SolutionManifest></ImportExportXml>');
+ z.file('customizations.xml','<ImportExportXml><connectionreferences><connectionreference connectionreferencelogicalname="cr_outlook"><connectorid>/providers/Microsoft.PowerApps/apis/shared_office365</connectorid></connectionreference><connectionreference connectionreferencelogicalname="cr_sp"><connectorid>/providers/Microsoft.PowerApps/apis/shared_sharepointonline</connectorid></connectionreference><connectionreference connectionreferencelogicalname="cr_teams"><connectorid>/providers/Microsoft.PowerApps/apis/shared_teams</connectorid></connectionreference></connectionreferences></ImportExportXml>');
+ z.file('bots/sample_helpdesk/bot.xml','<bot><name>Sample IT Helpdesk (demo)</name><authenticationmode>1</authenticationmode></bot>');
+ z.file('bots/sample_helpdesk/configuration.json','{"aISettings":{"useModelKnowledge":true,"contentModeration":"Medium"},"settings":{"GenerativeActionsEnabled":true}}');
+ const topic=(n,q,extra='')=>`# Name: ${n}\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnRecognizedIntent\n  id: main\n  intent:\n    triggerQueries:\n${q.map(x=>'      - '+x).join('\n')}\n  actions:\n    - kind: SearchAndSummarizeContent\n      id: gen1\n${extra}`;
+ z.file('botcomponents/s.topic.Reset/data',topic('Reset password',['reset my password','forgot my password','change password']));
+ z.file('botcomponents/s.topic.Unlock/data',topic('Unlock account',['reset my password please','account locked']));
+ z.file('botcomponents/s.topic.Ticket/data',topic('Log a ticket',['open a ticket','report a problem','something is broken'],'    - kind: HttpRequestAction\n      id: h1\n      url: https://example.invalid/api?apikey=abc123def456ghi789jkl\n'));
+ z.file('botcomponents/s.topic.Greeting/data','# Name: Conversation Start\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnConversationStart\n  id: main\n');
+ z.file('botcomponents/s.action.SendMail/data','kind: TaskDialog\naction:\n  kind: InvokeConnectorTaskAction\n  connectionReference: cr_outlook\n');
+ z.file('botcomponents/s.knowledge.Policies/data','# Name: IT policies site\nkind: KnowledgeSourceConfiguration\nsource:\n  kind: SharePointSearchSource\n');
+ z.file('botcomponents/s.gpt.default/data','kind: GptComponentMetadata\ninstructions: Help staff with IT.\n');
+ run(await z.generateAsync({type:'arraybuffer'}));
+});
+}
+</script>
+</body>
+</html>

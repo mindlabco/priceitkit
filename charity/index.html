@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Charity Agent Kit</title>
+<meta name="description" content="A free starter kit for charities and nonprofits to build a safe Microsoft Copilot Studio helper agent. Pick your type of charity and get ready-to-paste instructions, starter questions, safety rules, setup steps and the monthly cost.">
+<link rel="canonical" href="https://priceitkit.com/charity/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Cpath d='M16 24s-8-4.6-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 24 14c0 5.4-8 10-8 10z' fill='%23FF7A1A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/nav.css">
+<style>
+/* VOICE: warm and practical, written for a volunteer coordinator, not an IT team.
+   IDEA: a volunteer's welcome pack — pick your cause, get everything ready to use.
+   PICTURE: six cause cards, then the kit with copy buttons on every part.
+   COLOUR and TYPE: series brand — charcoal, orange, green; Inter.
+   LAYOUT: one column, 3 steps; the kit is a set of tabs with Copy on each. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f3,#111318);--panel:light-dark(#fff,#1b1e26);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#5b6170,#a8afbe);--line:light-dark(#dfe1e6,#2d3240);--or:#FF7A1A;--gr:light-dark(#1f9d5b,#3DDC84);--soft:light-dark(#fff3ea,#2a2018)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="pk-nav" aria-label="Site"><a class="pk-home" href="/"><span class="pk-dot"></span>Price It Kit</a><span class="pk-links"><a href="/copilot/">Copilot licence</a><a href="/agent/">Agent cost</a><a href="/health/">Health check</a><a href="/charity/" aria-current="page">Charity kit</a></span></nav>
+
+<style>
+main{max-width:920px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 24px}
+h1{font-size:clamp(32px,5vw,48px);font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
+.lede{color:var(--mute);font-size:18px;margin:12px 0 28px;max-width:62ch}
+.step{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800;margin:32px 0 14px}
+.step span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--or);color:#fff;font-size:16px;flex:none}
+.causes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cause{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:18px;border-radius:16px;border:2px solid var(--line);background:var(--panel);cursor:pointer;min-height:120px}
+.cause:hover{border-color:var(--or)}
+.cause[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.cause b{font-size:18px}.cause small{color:var(--mute);font-size:14px}
+.cause svg{width:30px;height:30px;color:var(--or)}
+@media(max-width:720px){.causes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:20px}
+.form label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.form input{min-height:46px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+.form .wide{grid-column:1/-1}
+.form small{color:var(--mute);font-weight:500}
+@media(max-width:600px){.form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+ <h1>A free helper agent for your charity</h1>
+ <p class="lede">Answer the questions your volunteers and visitors ask every day, around the clock, with Microsoft Copilot Studio. Pick your kind of charity and this kit writes everything you need. Copy, paste, done.</p>
+
+ <h2 class="step"><span>1</span>What kind of charity are you?</h2>
+ <div class="causes" id="causes" role="group" aria-label="Kind of charity"></div>
+
+ <h2 class="step"><span>2</span>Tell us a little about you <small style="font-weight:500;font-size:15px;color:var(--mute)">(optional)</small></h2>
+ <form class="form" id="form" autocomplete="off">
+  <label>Charity name<input id="f_name" placeholder="e.g. Riverside Food Bank"></label>
+  <label>Town or region<input id="f_place" placeholder="e.g. Cambridge, Ontario"></label>
+  <label>Website<input id="f_web" placeholder="e.g. riversidefoodbank.org"></label>
+  <label>Phone for people who need a person<input id="f_phone" placeholder="e.g. 519-555-0100"></label>
+  <label class="wide">Email for people who need a person<input id="f_email" placeholder="e.g. hello@riversidefoodbank.org"><small>Left blank, the kit uses "[your phone]" style placeholders you can fill in later.</small></label>
+ </form>
+
+<style>
+.kit{margin-top:14px;background:var(--panel);border:2px solid var(--line);border-radius:20px;overflow:hidden}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--line);background:var(--bg)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:52px;padding:10px 18px;border:0;background:transparent;font-weight:700;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--or);background:var(--panel)}
+.pane{display:none;padding:clamp(18px,3vw,28px)}.pane.on{display:block}
+.pane h3{margin:0 0 6px;font-size:20px}
+.pane .why{color:var(--mute);margin:0 0 14px;font-size:16px}
+.box{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;white-space:pre-wrap;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:420px;overflow:auto}
+.copy{min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:800;cursor:pointer;margin:12px 8px 0 0}
+.copy.ghost{background:transparent;color:var(--ink)}
+.steps{margin:0;padding-left:22px}.steps li{margin:10px 0}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0}
+.offer{border:2px solid var(--line);border-radius:14px;padding:14px}.offer b{display:block;font-size:24px;color:var(--gr)}.offer span{font-size:15px}
+@media(max-width:640px){.offers{grid-template-columns:minmax(0,1fr)}}
+.cost{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:8px 0 4px}
+.cost b{font-size:clamp(44px,8vw,64px);font-weight:900;line-height:1}
+.small{font-size:14px;color:var(--mute)}
+a{color:inherit}
+</style>
+ <h2 class="step"><span>3</span>Your kit</h2>
+ <p class="small" id="kitfor" style="margin:-6px 0 0"></p>
+ <section class="kit" aria-label="Your kit">
+  <div class="tabs" role="tablist" id="tabs">
+   <button role="tab" data-t="ins" aria-selected="true">Instructions</button>
+   <button role="tab" data-t="qs" aria-selected="false">Starter questions</button>
+   <button role="tab" data-t="safe" aria-selected="false">Safety rules</button>
+   <button role="tab" data-t="setup" aria-selected="false">Set it up</button>
+   <button role="tab" data-t="cost" aria-selected="false">Cost and offers</button>
+  </div>
+  <div class="pane on" id="p_ins" role="tabpanel">
+   <h3>Agent instructions</h3>
+   <p class="why">Paste this into the <b>Instructions</b> box when you create the agent. It tells the agent who it helps, what it covers, and when to hand over to a person.</p>
+   <div class="box" id="b_ins"></div>
+   <button class="copy" data-c="b_ins">Copy instructions</button>
+  </div>
+  <div class="pane" id="p_qs" role="tabpanel">
+   <h3>Starter questions</h3>
+   <p class="why">The questions people ask most. Put the answers on your website (or in a simple Word document) and add it as a knowledge source, then use these to test the agent.</p>
+   <div class="box" id="b_qs"></div>
+   <button class="copy" data-c="b_qs">Copy questions</button>
+  </div>
+  <div class="pane" id="p_safe" role="tabpanel">
+   <h3>Safety rules</h3>
+   <p class="why">Already included in the instructions. They're here on their own so your board or safeguarding lead can review them.</p>
+   <div class="box" id="b_safe"></div>
+   <button class="copy" data-c="b_safe">Copy safety rules</button>
+  </div>
+  <div class="pane" id="p_setup" role="tabpanel">
+   <h3>Set it up in about an hour</h3>
+   <ol class="steps" id="b_setup"></ol>
+  </div>
+  <div class="pane" id="p_cost" role="tabpanel">
+   <h3>What it costs to run</h3>
+   <div class="cost"><b id="c_amt"></b><span id="c_what"></span></div>
+   <p class="small" id="c_how"></p>
+   <p class="small">Want to try your own numbers? <a href="/agent/">Price it in Agent Bill →</a></p>
+   <h3 style="margin-top:24px">Microsoft offers for nonprofits</h3>
+   <p class="why">Eligible nonprofits can register with Microsoft for grants and discounts. These were listed on Microsoft's nonprofit page in December 2026:</p>
+   <div class="offers">
+    <div class="offer"><b>75% off</b><span>Microsoft 365 Business Premium</span></div>
+    <div class="offer"><b>15% off</b><span>Microsoft 365 Copilot</span></div>
+    <div class="offer"><b>$2,000 a year</b><span>Azure grant credits (USD)</span></div>
+   </div>
+   <p class="small">Check what you qualify for at <a href="https://www.microsoft.com/nonprofits">microsoft.com/nonprofits</a>. Offers and eligibility vary by country and can change.</p>
+  </div>
+ </section>
+ <button class="copy ghost" id="all" style="margin-top:14px">Copy the whole kit</button>
+ <button class="copy ghost" id="dl" style="margin-top:14px">Download as a text file</button>
+</main>
+
+<div class="pk-next"><a href="/health/"><span>Built your agent?<small>Give it a free health check before you share it</small></span><span aria-hidden="true">→</span></a></div>
+
+<style>
+footer{max-width:920px;margin:0 auto;padding:8px max(5vw,16px) 48px;color:var(--mute);font-size:14px}
+</style>
+<footer><p>Made by Paras Dodhia · <a href="https://blog.dodhia.co">The Signal</a>. Free to use and share. An independent community kit, not affiliated with Microsoft. Your details stay in your browser.</p></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ICON={
+ food:'<path d="M3 11h18M5 11a7 7 0 0 0 14 0M12 4v3M8 5l1 2M16 5l-1 2"/>',
+ animal:'<circle cx="7" cy="8" r="2"/><circle cx="17" cy="8" r="2"/><circle cx="4.5" cy="13" r="1.8"/><circle cx="19.5" cy="13" r="1.8"/><path d="M12 12c-3 0-5 3-5 5.5 0 1.5 1.5 2.5 3 2 1-.3 1.4-.7 2-.7s1 .4 2 .7c1.5.5 3-.5 3-2C17 15 15 12 12 12z"/>',
+ shelter:'<path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-5h4v5"/>',
+ youth:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/>',
+ health:'<path d="M12 21s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.7-7 10-7 10z"/><path d="M9 12h6M12 9v6"/>',
+ env:'<path d="M5 21c0-9 5-15 15-16-1 10-7 15-15 16z"/><path d="M5 21 13 13"/>'
+};
+const C={
+ food:{n:'Food bank or meal program',d:'Hampers, meals, eligibility',who:'people looking for food support, donors and volunteers',
+  cover:'opening hours and locations, how to get a food hamper or meal, what to bring and who is eligible, dietary and allergy options, how to donate food or money, what items are needed most, and how to volunteer',
+  qs:['When are you open and where are you?','Do I need a referral or ID to get food?','How often can I visit?','Do you have halal, kosher, vegetarian or allergy-friendly food?','Can someone pick up food for me?','What food do you need most right now?','Can I drop off donations, and when?','Do you take money donations, and are they tax-deductible?','How do I sign up to volunteer?','Do you deliver to people who cannot leave home?'],
+  extra:'Never ask people to prove they are poor enough. Treat every request for food with dignity and give the next step plainly.'},
+ animal:{n:'Animal rescue or shelter',d:'Adoption, fostering, surrender',who:'people looking to adopt or foster, people who found or need to rehome an animal, donors and volunteers',
+  cover:'how adoption works and what it costs, which animals are available (point to the website listing), fostering, what to do if you found a lost or injured animal, rehoming or surrender, donations and wish-list items, and volunteering',
+  qs:['How do I adopt and how much does it cost?','How long does adoption take?','Can I foster an animal?','I found a stray or injured animal. What do I do?','I can no longer keep my pet. Can you take it?','Do you microchip, vaccinate and spay or neuter?','What supplies do you need donated?','How can I volunteer, and is there a minimum age?','Can I visit the animals?','Do you help with low-cost vet care?'],
+  extra:'For an injured animal or an animal in danger, give the emergency vet or animal control contact first. Never give medical advice for animals; send people to a vet.'},
+ shelter:{n:'Shelter or housing support',d:'Beds, drop-in, housing help',who:'people who need a safe place to stay or housing help, their families, donors and volunteers',
+  cover:'how to get a bed tonight and check-in times, drop-in services such as showers, meals and laundry, housing and rent help programs, what to bring, house rules, donations needed, and volunteering',
+  qs:['Do you have a bed tonight?','What time is check-in?','Can I bring my partner, children or pet?','Do you have showers, laundry or meals?','Can you help me find housing or pay rent?','What should I bring?','Is it safe, and is there staff overnight?','What donations do you need?','Can I volunteer?','Where can I go if you are full?'],
+  extra:'Never promise a bed is free. Say availability changes and give the phone number to confirm. Always give a fallback place or line to call if the shelter is full.'},
+ youth:{n:'Youth or education program',d:'Programs, registration, tutoring',who:'parents and caregivers, young people, teachers, donors and volunteers',
+  cover:'which programs run for which ages, schedules and locations, how to register and any fees or subsidies, what to bring, pick-up and safety rules, how to volunteer (including background checks), and donations',
+  qs:['What programs do you have for my child\'s age?','How do I register, and is there a fee?','Is there financial help or a subsidy?','When and where do programs run?','What should my child bring?','Who picks up and drops off, and what are the rules?','Do you support children with additional needs?','How do I volunteer, and do I need a background check?','Can my company donate or sponsor?','Who do I contact about a concern?'],
+  extra:'Never collect a child\'s personal details in the chat. Send registration and any concern about a child\'s safety to staff straight away.'},
+ health:{n:'Health or community support',d:'Services, support groups, help lines',who:'people looking for support for themselves or someone they care for, families, donors and volunteers',
+  cover:'which services and support groups you offer, who they are for, how to sign up or get referred, hours and locations, whether there is a cost, accessibility, donations and volunteering',
+  qs:['What services do you offer?','Who can use them, and do I need a referral?','Is there a cost?','When and where do support groups meet?','Can I join online?','Is your building accessible?','Can family members come too?','How do I volunteer?','How can I donate?','What do I do if I need help right now?'],
+  extra:'Never diagnose, suggest treatments or comment on medication. Always point people to a doctor, pharmacist or your trained staff.'},
+ env:{n:'Environment or volunteer group',d:'Events, sign-ups, donations',who:'volunteers, local residents, schools, companies and donors',
+  cover:'upcoming events and clean-ups, how to sign up, what to wear and bring, group and company volunteering, school visits, what your group works on, and donations',
+  qs:['What events are coming up?','How do I sign up?','What should I wear and bring?','Can I bring my kids?','Can my company or school volunteer as a group?','Do I get volunteer hours for school?','What happens if it rains?','How can I donate?','How can I start a group in my area?','Who do I contact on the day?'],
+  extra:'Give weather and safety information only from the event page; never guess.'}
+};
+let cur='food';
+const v=id=>$(id).value.trim();
+function info(){return{name:v('f_name')||'[Your charity name]',place:v('f_place')||'[your town or region]',web:v('f_web')||'[your website]',phone:v('f_phone')||'[your phone]',email:v('f_email')||'[your email]'}}
+function safety(i,c){return [
+ `If someone says they are in danger, are thinking about hurting themselves or someone else, or describes an emergency: stop, tell them to call the local emergency number right away (911 in Canada and the US), and share the suicide and crisis line: call or text 988 (in Canada and the US). Do not try to handle it yourself.`,
+ `Never give medical, legal, immigration or financial advice. Say you can't help with that and give ${i.phone} or ${i.email} so a person can point them to the right service.`,
+ `Never ask for, or repeat back, personal details such as health information, home address, ID numbers or bank details. If someone shares them, don't store them and remind them not to share private details in chat.`,
+ `Only answer from ${i.name}'s own website and documents. If you don't know, say so plainly and give ${i.phone} or ${i.email}. Never make up opening hours, availability, prices or rules.`,
+ `Always tell people they are chatting with an automated helper, not a person, and how to reach a person.`,
+ `Be warm, patient and non-judgmental. Use short, simple sentences. Many people asking for help are stressed, tired or reading in a second language.`,
+ c.extra
+].map((s,k)=>`${k+1}. ${s}`).join('\n')}
+function build(){
+ const c=C[cur],i=info();
+ const ins=`You are the online helper for ${i.name} in ${i.place}. You help ${c.who}.
+
+What you cover: ${c.cover}.
+
+How to answer:
+- Use only the information in your knowledge sources (${i.web} and the documents provided). Keep answers short: two to four sentences, then the next step.
+- Use plain, friendly language at about a grade 6 reading level. No jargon.
+- Answer in the language the person writes in, if you can.
+- When someone needs a person, give: phone ${i.phone}, email ${i.email}.
+- End with a helpful next step, such as a link, a phone number or what to bring.
+
+Safety rules (always follow these first):
+${safety(i,c)}`;
+ $('b_ins').textContent=ins;
+ $('b_qs').textContent=c.qs.map((q,k)=>`${k+1}. ${q}`).join('\n');
+ $('b_safe').textContent=safety(i,c);
+ const steps=[
+  `<b>Check your licence.</b> Copilot Studio needs a licence or a pay-as-you-go billing plan. If your charity is registered with Microsoft's nonprofit program, ask your IT volunteer or Microsoft partner to set up pay-as-you-go in the Power Platform admin center so you only pay for what you use.`,
+  `<b>Create the agent.</b> Go to <a href="https://copilotstudio.microsoft.com">copilotstudio.microsoft.com</a>, select <b>Create</b>, then <b>New agent</b>. Name it something like "${esc(i.name)} Helper".`,
+  `<b>Paste the instructions.</b> Copy the Instructions tab from this kit into the agent's <b>Instructions</b> box.`,
+  `<b>Add your knowledge.</b> Under <b>Knowledge</b>, add your website (${esc(i.web)}). Add a Word document that answers the starter questions, if your website doesn't cover them all.`,
+  `<b>Turn off general knowledge.</b> In <b>Settings → Generative AI</b>, turn off answering from general AI knowledge, so the agent only uses your own information.`,
+  `<b>Test it.</b> Ask every starter question in the <b>Test</b> panel, plus a few tricky ones: someone in crisis, someone asking for medical advice, someone sharing private details. Check that it follows the safety rules.`,
+  `<b>Publish.</b> Select <b>Publish</b>, then <b>Channels → Web app</b> (or <b>Demo website</b> to try it first), and copy the code into your website. Your web person can do this in a few minutes.`,
+  `<b>Check it every month.</b> Read a sample of conversations in <b>Analytics</b>, fix wrong answers on your website, and run a free <a href="/health/">health check</a> after big changes.`
+ ];
+ $('b_setup').innerHTML=steps.map(s=>`<li>${s}</li>`).join('');
+ // cost: 300 conversations a month, ~1 scripted + 2 generative answers each, public website (no licensed users)
+ const convos=300,credits=convos*(1*1+2*2);
+ $('c_amt').textContent='$'+(credits*0.01).toFixed(0);
+ $('c_what').textContent='USD a month, pay as you go';
+ $('c_how').textContent=`Based on about ${convos} conversations a month, each with one scripted answer and two AI answers: ${credits.toLocaleString('en-US')} Copilot Credits at $0.01 each (Microsoft's published pay-as-you-go rate, December 2026). A busy month with 1,000 conversations would be about $${(1000*5*0.01).toFixed(0)}. No per-user licences are needed for visitors.`;
+ $('kitfor').textContent=`For: ${c.n}${v('f_name')?' · '+v('f_name'):''}`;
+ for(const b of $('causes').children)b.setAttribute('aria-pressed',String(b.dataset.k===cur));
+ try{localStorage.setItem('pik.charity',JSON.stringify({cur,f:['f_name','f_place','f_web','f_phone','f_email'].map(v)}))}catch(e){}
+}
+$('causes').innerHTML=Object.entries(C).map(([k,c])=>`<button class="cause" data-k="${k}" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg><b>${esc(c.n)}</b><small>${esc(c.d)}</small></button>`).join('');
+$('causes').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){cur=b.dataset.k;build()}});
+$('form').addEventListener('input',build);$('form').addEventListener('submit',e=>e.preventDefault());
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;for(const x of $('tabs').children){const on=x===b;x.setAttribute('aria-selected',String(on));$('p_'+x.dataset.t).classList.toggle('on',on)}});
+async function copy(btn,text){const o=btn.textContent;try{await navigator.clipboard.writeText(text);btn.textContent='Copied'}catch(e){btn.textContent='Copy blocked'}setTimeout(()=>btn.textContent=o,1800)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)copy(b,$(b.dataset.c).textContent)});
+const whole=()=>`CHARITY AGENT KIT: ${C[cur].n}\nFrom priceitkit.com/charity\n\n== INSTRUCTIONS ==\n${$('b_ins').textContent}\n\n== STARTER QUESTIONS ==\n${$('b_qs').textContent}\n\n== SET IT UP ==\n${[...$('b_setup').children].map((l,k)=>`${k+1}. ${l.textContent}`).join('\n')}\n\n== COST ==\n${$('c_amt').textContent} ${$('c_what').textContent}. ${$('c_how').textContent}`;
+$('all').addEventListener('click',()=>copy($('all'),whole()));
+$('dl').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([whole()],{type:'text/plain'}));a.download='charity-agent-kit.txt';document.body.appendChild(a);a.click();a.remove()});
+try{const s=JSON.parse(localStorage.getItem('pik.charity'));if(s&&C[s.cur]){cur=s.cur;['f_name','f_place','f_web','f_phone','f_email'].forEach((id,k)=>$(id).value=s.f[k]||'')}}catch(e){}
+build();
+}
+</script>
+</body>
+</html>
