@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About This Agent card</title>
+<meta name="description" content="Free generator for a Copilot Studio 'About this agent' card. Tell your users who owns the agent, what it uses, what it won't do and when it was last checked. Paste-ready topic, card JSON and review reminder. Runs in your browser.">
+<meta property="og:title" content="About This Agent: a free transparency card for Copilot Studio agents">
+<meta property="og:description" content="Show people who owns your agent, what it uses, what it won't do and when it was last checked. Paste one topic into Copilot Studio.">
+<link rel="canonical" href="https://priceitkit.com/agent-card/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Crect x='7' y='9' width='18' height='14' rx='3' stroke='%233DDC84' stroke-width='2.4' fill='none'/%3E%3Ccircle cx='12.5' cy='15' r='2' fill='%23FF7A1A'/%3E%3Cpath d='M17 14h5M17 18h4' stroke='%233DDC84' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/nav.css">
+<style>
+/* VOICE: plain and reassuring, written for the maker who owns an agent, not a compliance team.
+   IDEA: the label on the back of a product — who made it, what's inside, when it was checked.
+   PICTURE: a form on the left, the real card on the right updating as you type.
+   COLOUR and TYPE: series brand — charcoal, orange, green; amber only for an overdue review; Inter.
+   LAYOUT: steps 1 and 2 side by side on desktop, stacked on phones; step 3 is tabs with Copy on each. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f3,#111318);--panel:light-dark(#fff,#1b1e26);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#5b6170,#a8afbe);--line:light-dark(#dfe1e6,#2d3240);--or:#FF7A1A;--gr:light-dark(#1f9d5b,#3DDC84);--am:light-dark(#9a5a00,#ffb547);--soft:light-dark(#fff3ea,#2a2018)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="pk-nav" aria-label="Site"><a class="pk-home" href="/"><span class="pk-dot"></span>Price It Kit</a><span class="pk-links"><a href="/copilot/">Copilot licence</a><a href="/agent/">Agent cost</a><a href="/health/">Health check</a><a href="/charity/">Charity kit</a><a href="/agent-card/" aria-current="page">Agent card</a></span></nav>
+
+<style>
+main{max-width:1160px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 24px}
+h1{font-size:clamp(32px,5vw,50px);font-weight:900;line-height:1.05;margin:0;text-wrap:balance;max-width:20ch}
+.lede{color:var(--mute);font-size:18px;margin:12px 0 18px;max-width:64ch}
+.privacy{display:inline-flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--gr) 12%,transparent);border-radius:12px;padding:10px 16px;font-size:15px;font-weight:600}
+.step{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800;margin:0 0 14px}
+.step span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--or);color:#fff;font-size:16px;flex:none}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;margin-top:32px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:20px}
+.form label{display:grid;gap:4px;font-weight:700;font-size:15px;align-content:start}
+.form input,.form select,.form textarea{min-height:46px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;font-weight:500}
+.form textarea{min-height:96px;resize:vertical;line-height:1.45}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--or);outline:none}
+.form .wide{grid-column:1/-1}
+.form small{color:var(--mute);font-weight:500;font-size:13.5px}
+.form h3{grid-column:1/-1;margin:6px 0 -4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:600px){.form{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{min-height:46px;padding:8px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.sticky{position:sticky;top:16px}
+@media(max-width:900px){.sticky{position:static}}
+.chat{background:light-dark(#eef0f4,#0c0e12);border:2px solid var(--line);border-radius:18px;overflow:hidden}
+.chat-top{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--panel);border-bottom:2px solid var(--line);font-weight:800;font-size:15px}
+.chat-top i{width:10px;height:10px;border-radius:50%;background:var(--gr);display:inline-block}
+.chat-body{padding:18px;display:grid;gap:12px}
+.you{justify-self:end;background:var(--or);color:#fff;border-radius:16px 16px 4px 16px;padding:8px 14px;font-weight:600;font-size:15px;max-width:80%}
+.bot{justify-self:start;width:100%;max-width:460px;background:#fff;color:#1b1b1b;border-radius:4px 16px 16px 16px;padding:4px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.warn{display:none;gap:10px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:12px;border:2px solid var(--am);color:var(--am);font-weight:700;font-size:15px;background:color-mix(in srgb,var(--am) 10%,transparent)}
+.warn.on{display:flex}
+.note{color:var(--mute);font-size:14px;margin:10px 2px 0}
+/* Adaptive Card host styles (preview only) */
+.ac-adaptiveCard{font-family:"Segoe UI",Inter,system-ui,sans-serif!important;border-radius:12px}
+.ac-textBlock ul{margin:2px 0;padding-left:20px}.ac-textBlock li{margin:2px 0}
+.ac-pushButton{min-height:38px;border-radius:8px;border:1px solid #c7c7c7;background:#fff;color:#1b1b1b;font:600 14px "Segoe UI",Inter,sans-serif;cursor:pointer;padding:6px 12px}
+.ac-pushButton:hover{background:#f3f3f3}
+</style>
+<main>
+ <h1>Give your agent an "About this agent" card.</h1>
+ <p class="lede">People trust an agent more when they can see who runs it. Fill in a few details and get a card your users can open any time: who owns it, what it uses, what it won't do, and when it was last checked. Paste one topic into Copilot Studio and you're done.</p>
+ <div class="privacy"><span aria-hidden="true">🔒</span><span>Everything stays in your browser. Nothing you type is sent anywhere.</span></div>
+
+ <div class="grid">
+  <section aria-labelledby="s1">
+   <h2 class="step" id="s1"><span>1</span>Tell us about your agent</h2>
+   <div class="row" style="margin:-4px 0 14px">
+    <button class="btn ghost" id="sample" type="button">Try an example</button>
+    <button class="btn ghost" id="clear" type="button">Clear</button>
+   </div>
+   <form class="form" id="form" autocomplete="off" onsubmit="return false">
+    <h3>The agent</h3>
+    <label class="wide">Agent name<input id="f_name" placeholder="e.g. Leave Policy Helper" maxlength="60"></label>
+    <label class="wide">What it helps with<input id="f_purpose" placeholder="e.g. Answers questions about vacation, sick days and leave" maxlength="160"></label>
+    <label class="wide">Who it's for<input id="f_audience" placeholder="e.g. All staff in Canada" maxlength="80"></label>
+    <h3>Who runs it</h3>
+    <label>Owner<input id="f_owner" placeholder="e.g. Sam Rivera" maxlength="60"></label>
+    <label>Team<input id="f_team" placeholder="e.g. HR Operations" maxlength="60"></label>
+    <label class="wide">Where to reach a person<input id="f_contact" placeholder="e.g. hr-help@contoso.com or a web link" maxlength="120"><small>An email or a link becomes a button on the card.</small></label>
+    <h3>What's inside</h3>
+    <label class="wide">What it uses to answer<textarea id="f_data" placeholder="One per line, e.g.&#10;Leave and vacation policy (HR SharePoint site)&#10;2027 public holidays list"></textarea></label>
+    <label class="wide">What it won't do<textarea id="f_limits" placeholder="One per line, e.g.&#10;Approve or book your leave&#10;Look at your pay or personal file"></textarea></label>
+    <h3>Checks</h3>
+    <label>Last checked<input type="date" id="f_checked"></label>
+    <label>Next review<input type="date" id="f_review"><small>Six months after the last check, unless you change it.</small></label>
+    <label>Risk level<select id="f_risk"><option value="">Don't show</option><option>Low</option><option>Medium</option><option>High</option></select></label>
+    <label>Chats are kept for<input id="f_kept" placeholder="e.g. 30 days" maxlength="40"></label>
+    <label class="wide">Report a problem link <small>(optional)</small><input id="f_report" placeholder="e.g. https://forms.office.com/…" maxlength="300"></label>
+   </form>
+  </section>
+
+  <section class="sticky" aria-labelledby="s2">
+   <h2 class="step" id="s2"><span>2</span>See your card</h2>
+   <div class="chat" aria-label="Card preview">
+    <div class="chat-top"><i aria-hidden="true"></i><span id="ptitle">Your agent</span></div>
+    <div class="chat-body">
+     <div class="you">About this agent</div>
+     <div class="bot" id="card"></div>
+    </div>
+   </div>
+   <div class="warn" id="overdue" role="status"><span aria-hidden="true">⏰</span><span id="overdueText"></span></div>
+   <p class="note">This is the real card. It looks the same in Copilot Studio's test pane, with your agent's own colours.</p>
+  </section>
+ </div>
+
+<style>
+.kitwrap{margin-top:44px}
+.kit{background:var(--panel);border:2px solid var(--line);border-radius:20px;overflow:hidden}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--line);background:var(--bg)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:52px;padding:10px 18px;border:0;background:transparent;font-weight:700;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--or);background:var(--panel)}
+.pane{display:none;padding:clamp(18px,3vw,28px)}.pane.on{display:block}
+.pane h3{margin:0 0 6px;font-size:20px}
+.pane .why{color:var(--mute);margin:0 0 14px;font-size:16px;max-width:70ch}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;white-space:pre;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:400px;overflow:auto}
+.box.wrap{white-space:pre-wrap}
+.steps{margin:0;padding-left:22px}.steps li{margin:10px 0}
+code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:15px}
+.done{color:var(--gr);font-weight:800;margin-left:6px}
+</style>
+ <section class="kitwrap" aria-labelledby="s3">
+  <h2 class="step" id="s3"><span>3</span>Add it to your agent</h2>
+  <div class="kit">
+   <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-t="topic" aria-selected="true">Topic (fastest)</button>
+    <button role="tab" data-t="setup" aria-selected="false">How to add it</button>
+    <button role="tab" data-t="ins" aria-selected="false">Instructions add-on</button>
+    <button role="tab" data-t="json" aria-selected="false">Card JSON</button>
+    <button role="tab" data-t="sheet" aria-selected="false">Fact sheet</button>
+   </div>
+   <div class="pane on" id="p_topic" role="tabpanel">
+    <h3>The "About this agent" topic</h3>
+    <p class="why">One topic with the card already inside and the phrases people use to ask for it. Paste it into Copilot Studio's code editor.</p>
+    <div class="box" id="b_topic"></div>
+    <button class="btn" data-c="b_topic" style="margin-top:12px">Copy topic</button>
+    <button class="btn ghost" id="dlTopic" style="margin-top:12px">Download .yaml</button>
+   </div>
+   <div class="pane" id="p_setup" role="tabpanel">
+    <h3>Add it in about 3 minutes</h3>
+    <ol class="steps">
+     <li>Open your agent in <a href="https://copilotstudio.microsoft.com">Copilot Studio</a> and select <b>Topics</b>.</li>
+     <li>Select <b>+ Add a topic</b>, then <b>From blank</b>.</li>
+     <li>Select the three dots (…) at the top right, then <b>Open code editor</b>.</li>
+     <li>Select everything in the editor, paste the topic from the first tab, and select <b>Save</b>.</li>
+     <li>In the test pane, type <code>About this agent</code>. Your card appears.</li>
+     <li>Optional: in your <b>Conversation Start</b> topic, add the line <code>Type "About this agent" any time to see who runs me.</code></li>
+     <li>Put the review date in your calendar so the card never goes stale.</li>
+    </ol>
+    <button class="btn" id="ics" style="margin-top:8px">Add review reminder to my calendar (.ics)</button>
+    <h3 style="margin-top:28px">What it costs</h3>
+    <p class="why" style="margin:0">Each time someone opens the card, it's one topic reply. That's <b>1 Copilot Credit</b> with classic orchestration, or <b>5 Copilot Credits</b> with generative orchestration, where topics count as agent actions. On pay-as-you-go that's about US$0.01 to US$0.05 a look, and there's no charge when the person has a Microsoft 365 Copilot licence. Rates from Microsoft's Copilot Studio billing page, December 2026. <a href="/agent/">Price your whole agent in Agent Bill →</a></p>
+   </div>
+   <div class="pane" id="p_ins" role="tabpanel">
+    <h3>Instructions add-on</h3>
+    <p class="why">Add this to the end of your agent's <b>Instructions</b> as well. Then the agent can answer "who owns you?" in its own words, even when nobody types the exact phrase.</p>
+    <div class="box wrap" id="b_ins"></div>
+    <button class="btn" data-c="b_ins" style="margin-top:12px">Copy instructions</button>
+   </div>
+   <div class="pane" id="p_json" role="tabpanel">
+    <h3>Card JSON</h3>
+    <p class="why">The plain card (Adaptive Card 1.5, works in Teams and on websites). Use this if you'd rather add a <b>Message</b> node yourself and choose <b>Adaptive card</b>.</p>
+    <div class="box" id="b_json"></div>
+    <button class="btn" data-c="b_json" style="margin-top:12px">Copy JSON</button>
+   </div>
+   <div class="pane" id="p_sheet" role="tabpanel">
+    <h3>Fact sheet</h3>
+    <p class="why">The same facts as plain text, for your intranet page, your agent register or your risk team.</p>
+    <div class="box wrap" id="b_sheet"></div>
+    <button class="btn" data-c="b_sheet" style="margin-top:12px">Copy fact sheet</button>
+   </div>
+  </div>
+ </section>
+</main>
+
+<div class="pk-next"><a href="/health/"><span>Card added?<small>Give the whole agent a free health check before you share it</small></span><span aria-hidden="true">→</span></a></div>
+
+<style>
+footer{max-width:1160px;margin:0 auto;padding:8px max(5vw,16px) 48px;color:var(--mute);font-size:14px}
+footer p{margin:6px 0;max-width:80ch}
+</style>
+<footer>
+ <p>Made by Paras Dodhia · <a href="https://blog.dodhia.co">The Signal</a>. Free to use and share. An independent community tool, not affiliated with Microsoft. The card preview uses Microsoft's open-source Adaptive Cards renderer (<a href="adaptivecards-LICENSE.txt">MIT licence</a>).</p>
+</footer>
+
+<script src="adaptivecards.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const F=['name','purpose','audience','owner','team','contact','data','limits','checked','review','risk','kept','report'];
+const KEY='pk-agent-card-v1';
+const SAMPLE={name:'Leave Policy Helper',purpose:'Answers questions about vacation, sick days and other leave.',audience:'All staff in Canada',owner:'Sam Rivera',team:'HR Operations',contact:'hr-help@contoso.com',
+ data:'Leave and vacation policy (HR SharePoint site)\n2027 public holidays list\nHR frequently asked questions page',
+ limits:'Approve or book your leave\nLook at your pay or personal file\nGive legal or medical advice',
+ checked:'',review:'',risk:'Low',kept:'30 days',report:''};
+
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addMonths=(s,m)=>{const d=new Date(s+'T12:00:00');d.setMonth(d.getMonth()+m);return iso(d)};
+const nice=s=>{if(!s)return'';const d=new Date(s+'T12:00:00');return isNaN(d)?s:d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const lines=s=>String(s||'').split(/\n+/).map(x=>x.replace(/^[-•*\s]+/,'').trim()).filter(Boolean);
+const val=k=>($('f_'+k).value||'').trim();
+const read=()=>Object.fromEntries(F.map(k=>[k,val(k)]));
+const put=d=>F.forEach(k=>{$('f_'+k).value=d[k]||''});
+let reviewTouched=false;
+
+/* ---------- card ---------- */
+function buildCard(d){
+ const name=d.name||'Your agent';
+ const body=[
+  {type:'TextBlock',text:'ABOUT THIS AGENT',size:'Small',weight:'Bolder',color:'Accent',spacing:'None'},
+  {type:'TextBlock',text:name,size:'Large',weight:'Bolder',wrap:true,spacing:'Small',style:'heading'},
+ ];
+ if(d.purpose)body.push({type:'TextBlock',text:d.purpose,wrap:true,spacing:'Small'});
+ if(d.audience)body.push({type:'TextBlock',text:'Made for: '+d.audience,wrap:true,isSubtle:true,spacing:'Small',size:'Small'});
+ body.push({type:'Container',style:'warning',spacing:'Medium',items:[{type:'TextBlock',text:'**I\'m an AI agent.** My answers can be wrong, so check anything important with a person.',wrap:true,size:'Small'}]});
+ const facts=[];
+ const who=[d.owner,d.team].filter(Boolean).join(', ');
+ if(who)facts.push({title:'Owner',value:who});
+ if(d.contact)facts.push({title:'Need a person?',value:d.contact});
+ if(d.risk)facts.push({title:'Risk level',value:d.risk});
+ if(d.checked)facts.push({title:'Last checked',value:nice(d.checked)});
+ if(d.review)facts.push({title:'Next review',value:nice(d.review)});
+ if(d.kept)facts.push({title:'Chats kept for',value:d.kept});
+ if(facts.length)body.push({type:'FactSet',facts,spacing:'Medium'});
+ const list=(title,items)=>{if(!items.length)return;body.push({type:'TextBlock',text:title,weight:'Bolder',wrap:true,spacing:'Medium'});items.forEach((x,i)=>body.push({type:'TextBlock',text:'• '+x,wrap:true,spacing:i?'None':'Small'}))};
+ list('What I use to answer',lines(d.data));
+ list('What I won\'t do',lines(d.limits));
+ const actions=[];
+ if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.contact))actions.push({type:'Action.OpenUrl',title:'Contact the owner',url:'mailto:'+d.contact});
+ else if(/^https?:\/\//i.test(d.contact))actions.push({type:'Action.OpenUrl',title:'Contact the owner',url:d.contact});
+ if(/^https?:\/\//i.test(d.report))actions.push({type:'Action.OpenUrl',title:'Report a problem',url:d.report});
+ const card={type:'AdaptiveCard',$schema:'http://adaptivecards.io/schemas/adaptive-card.json',version:'1.5',body};
+ if(actions.length)card.actions=actions;
+ return card;
+}
+
+/* ---------- Power Fx record (for the topic's code view) ---------- */
+function fx(v,ind){
+ const pad='  '.repeat(ind+1),end='  '.repeat(ind);
+ if(Array.isArray(v))return v.length?'[\n'+v.map(x=>pad+fx(x,ind+1)).join(',\n')+'\n'+end+']':'[]';
+ if(v&&typeof v==='object'){
+  return '{\n'+Object.entries(v).map(([k,x])=>pad+(/^[A-Za-z_][A-Za-z0-9_]*$/.test(k)?k:"'"+k+"'")+': '+fx(x,ind+1)).join(',\n')+'\n'+end+'}';
+ }
+ if(typeof v==='string')return '"'+v.replace(/"/g,'""')+'"';
+ return String(v);
+}
+const yq=s=>'"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'"';
+
+function buildTopic(d,card){
+ const name=d.name||'this agent';
+ const triggers=['About this agent','Who owns this agent','Who made you','Who runs this agent','What data do you use','What can\'t you do','Who do I contact about this agent','When were you last checked','Is this agent safe to use'];
+ const desc='Shows the "About this agent" card when someone asks who owns, built or runs '+name+', what it uses to answer, what it will not do, who to contact, or when it was last checked.';
+ const fxCard=fx(card,0).split('\n').map(l=>'              '+l).join('\n').replace(/^ {14}/,'');
+ return [
+  'kind: AdaptiveDialog',
+  'modelDescription: '+yq(desc),
+  'beginDialog:',
+  '  kind: OnRecognizedIntent',
+  '  id: main',
+  '  intent:',
+  '    displayName: About this agent',
+  '    triggerQueries:',
+  ...triggers.map(t=>'      - '+t),
+  '',
+  '  actions:',
+  '    - kind: SendActivity',
+  '      id: sendActivity_aboutCard',
+  '      activity:',
+  '        attachments:',
+  '          - kind: AdaptiveCardTemplate',
+  '            cardContent: |-',
+  '              ='+fxCard,
+  '',
+  'inputType: {}',
+  'outputType: {}'
+ ].join('\n');
+}
+
+function buildIns(d){
+ const who=[d.owner,d.team].filter(Boolean).join(', ')||'[owner and team]';
+ const out=['## About me',
+ 'If anyone asks who owns, built or runs you, what you use to answer, what you won\'t do, who to contact, or when you were last checked, use the "About this agent" topic. If you answer in your own words instead, use only these facts:',
+ '- I am '+(d.name||'[agent name]')+', an AI agent. I am not a person.',
+ '- Owner: '+who+'.',
+ d.contact?'- To reach a person: '+d.contact+'.':'- To reach a person: [contact].'];
+ const dl=lines(d.data),ll=lines(d.limits);
+ if(dl.length)out.push('- I answer using: '+dl.join('; ')+'.');
+ if(ll.length)out.push('- I will not: '+ll.map(x=>x.charAt(0).toLowerCase()+x.slice(1)).join('; ')+'.');
+ if(d.checked)out.push('- Last checked: '+nice(d.checked)+'.');
+ out.push('Never make up facts about who owns or checks you. If you are unsure, give the contact above.');
+ return out.join('\n');
+}
+
+function buildSheet(d){
+ const row=(k,v)=>v?k+': '+v:null;
+ return [
+  'ABOUT THIS AGENT',
+  '',
+  row('Agent',d.name),row('Helps with',d.purpose),row('Made for',d.audience),
+  row('Owner',[d.owner,d.team].filter(Boolean).join(', ')),row('Contact',d.contact),
+  row('Risk level',d.risk),row('Last checked',nice(d.checked)),row('Next review',nice(d.review)),
+  row('Chats kept for',d.kept),row('Report a problem',d.report),
+  '',
+  lines(d.data).length?'Uses to answer:\n'+lines(d.data).map(x=>'  - '+x).join('\n'):null,
+  lines(d.limits).length?'Will not:\n'+lines(d.limits).map(x=>'  - '+x).join('\n'):null,
+  '',
+  'Made with the free About This Agent card generator: https://priceitkit.com/agent-card/'
+ ].filter(x=>x!==null).join('\n').replace(/\n{3,}/g,'\n\n');
+}
+
+/* ---------- preview ---------- */
+const AC=window.AdaptiveCards;
+const md=t=>{
+ const e=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+ const ls=t.split(/\r\n|\r|\n/);
+ if(ls.every(l=>/^- /.test(l)))return '<ul>'+ls.map(l=>'<li>'+e(l.slice(2))+'</li>').join('')+'</ul>';
+ return '<p style="margin:0">'+ls.map(e).join('<br>')+'</p>';
+};
+if(AC){
+ AC.AdaptiveCard.onProcessMarkdown=(text,result)=>{result.outputHtml=md(text);result.didProcess=true};
+}
+const host=AC&&new AC.HostConfig({
+ fontFamily:'"Segoe UI", Inter, system-ui, sans-serif',
+ spacing:{small:6,default:10,medium:16,large:22,extraLarge:28,padding:16},
+ fontSizes:{small:13,default:15,medium:17,large:22,extraLarge:26},
+ containerStyles:{
+  default:{backgroundColor:'#FFFFFF',foregroundColors:{default:{default:'#1b1b1b',subtle:'#5f6368'},accent:{default:'#c4520a',subtle:'#c4520a'},attention:{default:'#b3261e'},good:{default:'#1f7a45'},warning:{default:'#7a4a00'}}},
+  emphasis:{backgroundColor:'#F4F4F4',foregroundColors:{default:{default:'#1b1b1b',subtle:'#5f6368'}}},
+  warning:{backgroundColor:'#FFF4E5',foregroundColors:{default:{default:'#4a2c00',subtle:'#4a2c00'}}}
+ },
+ factSet:{title:{weight:'Bolder',wrap:true,maxWidth:150},value:{wrap:true},spacing:8},
+ actions:{actionsOrientation:'Horizontal',buttonSpacing:8,maxActions:5,spacing:'Medium',actionAlignment:'Left'}
+});
+function preview(card){
+ const el=$('card');el.innerHTML='';
+ if(!AC){el.textContent='Preview unavailable.';return}
+ const a=new AC.AdaptiveCard();a.hostConfig=host;
+ a.onExecuteAction=act=>{if(act.url)window.open(act.url,'_blank','noopener')};
+ a.parse(card);el.appendChild(a.render());
+}
+
+/* ---------- update ---------- */
+let last={};
+function update(){
+ const d=read();
+ if(!d.checked){d.checked=iso(new Date());$('f_checked').value=d.checked}
+ if(!reviewTouched&&d.checked){d.review=addMonths(d.checked,6);$('f_review').value=d.review}
+ const card=buildCard(d);
+ preview(card);
+ $('ptitle').textContent=d.name||'Your agent';
+ $('b_topic').textContent=buildTopic(d,card);
+ $('b_json').textContent=JSON.stringify(card,null,2);
+ $('b_ins').textContent=buildIns(d);
+ $('b_sheet').textContent=buildSheet(d);
+ const today=iso(new Date());
+ const od=$('overdue');
+ if(d.review&&d.review<today){od.classList.add('on');$('overdueText').textContent='The review date ('+nice(d.review)+') has passed. Check the agent again, then update "Last checked" so people can see it\'s current.'}
+ else if(d.checked&&d.review&&d.review<=d.checked){od.classList.add('on');$('overdueText').textContent='The next review is on or before the last check. Pick a later date.'}
+ else od.classList.remove('on');
+ last=d;
+ try{localStorage.setItem(KEY,JSON.stringify({...d,_rt:reviewTouched}))}catch(e){}
+}
+
+/* ---------- events ---------- */
+F.forEach(k=>$('f_'+k).addEventListener('input',()=>{if(k==='review')reviewTouched=true;update()}));
+$('f_checked').addEventListener('change',()=>{update()});
+$('sample').onclick=()=>{put(SAMPLE);reviewTouched=false;update()};
+$('clear').onclick=()=>{put({});reviewTouched=false;update()};
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p_'+b.dataset.t));
+});
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{
+ const t=$(b.dataset.c).textContent,old=b.textContent;
+ try{await navigator.clipboard.writeText(t);b.textContent='Copied ✓'}catch(e){b.textContent='Select and copy the text above'}
+ setTimeout(()=>b.textContent=old,1800);
+});
+const save=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+const slug=s=>(s||'agent').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'agent';
+$('dlTopic').onclick=()=>save('about-this-agent-'+slug(last.name)+'.yaml',$('b_topic').textContent,'text/yaml');
+$('ics').onclick=()=>{
+ const d=last;if(!d.review)return;
+ const dt=d.review.replace(/-/g,''),nd=addMonths(d.review,0).replace(/-/g,'');
+ const next=new Date(d.review+'T12:00:00');next.setDate(next.getDate()+1);
+ const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Price It Kit//Agent card//EN','BEGIN:VEVENT',
+  'UID:'+Date.now()+'@priceitkit.com','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+dt,'DTEND;VALUE=DATE:'+iso(next).replace(/-/g,''),
+  'SUMMARY:Review agent: '+(d.name||'my agent').replace(/[,;]/g,' '),
+  'DESCRIPTION:Check the answers\\, sources and limits are still right. Then update Last checked on the About this agent card: https://priceitkit.com/agent-card/',
+  'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Agent review due','TRIGGER:-P7D','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ save('review-'+slug(d.name)+'.ics',ics,'text/calendar');
+};
+
+/* ---------- start ---------- */
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){put(s);reviewTouched=!!s._rt}}catch(e){}
+update();
+}
+</script>
+</body>
+</html>
