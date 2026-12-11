@@ -82,8 +82,9 @@ at 10:00 a.m. Toronto on launch day, right after the tool is live. Paras asked f
 
 - Text: a short press-release-style post in plain English. Hook line naming the problem, "Today: <Tool name>,
   a free tool on priceitkit.com", what it does in 2-3 lines, 3 short bullets (who it's for / what you get / what it checks),
-  "Free, no sign-up, your numbers stay in your browser.", and "Works alongside Microsoft's own Copilot tools." Link goes in
-  the first comment, not the post: https://priceitkit.com/<slug>/?utm_source=linkedin&utm_medium=organic&utm_campaign=launch&utm_content=<slug>
+  "Free, no sign-up, your numbers stay in your browser.", and "Works alongside Microsoft's own Copilot tools." Put the direct
+  link to the tool in the post itself ("Try it: <link>"), and repeat it as the first comment once the post is live:
+  https://priceitkit.com/<slug>/?utm_source=linkedin&utm_medium=organic&utm_campaign=launch&utm_content=<slug>
   End with one question to invite comments. 3-5 hashtags (#CopilotStudio #MicrosoftCopilot #PowerPlatform ...).
 - Image: 1200x1200 PNG in the site brand (charcoal background, soft orange #ff8a3d and green #3cc47d, Inter):
   "NEW TOOL" label, the tool name, one-line promise, a real screenshot of the live tool (Playwright, 1280 px), and
