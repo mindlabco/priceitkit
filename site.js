@@ -156,6 +156,15 @@ var EMB=d.classList.contains('pk-embed');
 if(EMB){var cr=document.createElement('a');cr.className='pk-credit';cr.href=location.origin+path;cr.target='_blank';cr.rel='noopener';
  cr.innerHTML='<span class="pk-dot"></span>Made with <b>Price It Kit</b> · free tools for Copilot ↗';b.appendChild(cr)}
 
+/* ---------- The Signal blog banner (every page) ---------- */
+if(!EMB&&ft){
+ var BT=FR?['Le blog','The Signal : des articles chaque semaine sur Copilot Studio et Power Platform.','Lire le blog']:ES?['El blog','The Signal: artículos cada semana sobre Copilot Studio y Power Platform.','Leer el blog']:HI?['ब्लॉग','The Signal: Copilot Studio और Power Platform पर हर हफ़्ते लेख।','ब्लॉग पढ़ें']:ZH?['博客','The Signal：每周关于 Copilot Studio 和 Power Platform 的文章。','阅读博客']:['From the blog','The Signal: weekly articles on Copilot Studio, Power Platform and what agents really cost. The stories behind these tools.','Read The Signal'];
+ var bl=document.createElement('a');bl.className='pk-blogban pk-noprint';bl.href='https://blog.dodhia.co/?utm_source=priceitkit&utm_medium=banner';
+ bl.innerHTML='<span class="pk-bb-ic" aria-hidden="true">✍️</span><span class="pk-bb-t"><small></small><b></b></span><span class="pk-bb-btn"></span>';
+ bl.querySelector('small').textContent=BT[0];bl.querySelector('b').textContent=BT[1];bl.querySelector('.pk-bb-btn').textContent=BT[2]+' →';
+ ft.parentNode.insertBefore(bl,ft);
+}
+
 /* ---------- newsletter sign-up ---------- */
 var NEWS=['/','/lab/','/whats-new/','/guides/','/videos/','/showcase/'].concat(TOOLP);
 if(!EMB&&!FR&&!ES&&!HI&&!ZH&&(NEWS.indexOf(tp)>=0||/^\/guides\//.test(path))&&ft){
@@ -182,5 +191,18 @@ function count(ev){
  try{fetch('https://blog.dodhia.co/pk/hit.php',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({p:path,e:ev||'view'})})}catch(e){}
 }
 window.pkCount.track=count;
+
+/* ---------- Microsoft Clarity (usage analytics, cookie-free) ----------
+   Only on priceitkit.com, never in embeds, never with Do Not Track / Global Privacy Control.
+   Consent is set to "denied" before Clarity loads, so it sets no cookies and keeps nothing between visits. */
+var CLARITY_ID='x77iylct24';
+if(CLARITY_ID&&!EMB&&/(^|\.)priceitkit\.com$/.test(location.hostname)&&!(navigator.doNotTrack==='1'||navigator.globalPrivacyControl)){
+ b.setAttribute('data-clarity-mask','True'); /* hide all page text and typed answers from recordings */
+ (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  c[a]('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});
+  t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+ })(window,document,'clarity','script',CLARITY_ID);
+ try{window.clarity('set','site','priceitkit')}catch(e){}
+}
 count();if(EMB)count('embed');
 })();

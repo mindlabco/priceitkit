@@ -76,6 +76,8 @@ def nav(current, lang='en'):
     gd = {'en':'Guides','fr':'Guides','es':'Guías','hi':'गाइड','zh':'指南'}[lang]
     out.append('<a class="pk-gb pk-lab" href="/guides/"' + (' aria-current="page"' if current.startswith('/guides/') else '') + '><i style="background:#f0438a"></i>' + gd + '</a>')
     out.append('<a class="pk-gb pk-lab" href="/lab/"' + (' aria-current="page"' if current == '/lab/' else '') + '><i style="background:#3cc47d"></i>' + lab + '</a>')
+    blog = {'en':'Blog','fr':'Blog','es':'Blog','hi':'ब्लॉग','zh':'博客'}[lang]
+    out.append('<a class="pk-gb pk-lab pk-blog" href="https://blog.dodhia.co/?utm_source=priceitkit&amp;utm_medium=nav" title="The Signal blog (opens blog.dodhia.co)"><i style="background:#3cc47d"></i>' + blog + ' <span aria-hidden="true">↗</span></a>')
     out.append(f'<div class="pk-disp"><button type="button" data-act="theme" aria-pressed="false">{dark}</button><button type="button" data-act="contrast" aria-pressed="false">{con}</button></div>')
     out.append('</div>')
     out.append(f'<div class="pk-tools"><button class="pk-tb" type="button" data-act="share" aria-label="{sh}" title="{sh}">{ICON_SHARE}<span class="pk-lbl">{sh}</span></button>'

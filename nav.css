@@ -163,3 +163,19 @@ html.pk-embed body{background-image:none}
 
 .pk-langs a{color:inherit}
 html.pk-embed .pk-langs{display:none}
+
+/* The Signal blog link */
+.pk-blog{font-weight:700}
+.pk-blogban{box-sizing:border-box;display:flex;align-items:center;gap:18px;max-width:calc(1100px - 2*max(4vw,16px));width:calc(100% - 2*max(4vw,16px));margin:32px auto 0;padding:20px 24px;border-radius:22px;text-decoration:none;color:inherit;border:1px solid color-mix(in srgb,#3cc47d 40%,var(--pk-card-line));background:radial-gradient(120% 180% at 0% 0%,var(--pk-gr-soft),transparent 60%),radial-gradient(120% 180% at 100% 100%,var(--pk-or-soft),transparent 60%),var(--pk-card);box-shadow:0 24px 50px -34px rgba(60,196,125,.7);font-family:Inter,system-ui,sans-serif;transition:transform .25s,box-shadow .25s}
+.pk-blogban:hover{transform:translateY(-2px)}
+.pk-bb-ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:Canvas;border:1px solid var(--pk-card-line);font-size:24px}
+.pk-bb-t{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.pk-bb-t small{font:700 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--pk-gr-ink)}
+.pk-bb-t b{font:600 16px/1.4 Inter,system-ui,sans-serif}
+.pk-bb-btn{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:linear-gradient(180deg,#5fd496,#33b56f);color:#0b2416;font:700 14px Inter,system-ui,sans-serif;white-space:nowrap}
+@media (max-width:640px){.pk-blogban{flex-wrap:wrap;padding:18px;gap:14px}.pk-bb-ic{width:44px;height:44px}.pk-bb-t{flex-basis:calc(100% - 60px)}.pk-bb-btn{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.pk-blogban{transition:none}.pk-blogban:hover{transform:none}}
+.pk-nav .pk-gb{white-space:nowrap}
+@media (max-width:1360px){.pk-nav .pk-tb .pk-lbl{display:none}}
+@media (min-width:1021px) and (max-width:1200px){.pk-nav .pk-menu{gap:2px!important}.pk-nav .pk-gb{padding-left:8px!important;padding-right:8px!important;font-size:14px}.pk-nav .pk-tools{gap:2px!important}.pk-nav .pk-cta{padding-left:14px!important;padding-right:14px!important}}
+@media (min-width:1021px) and (max-width:1120px){.pk-nav .pk-tools .pk-tb[data-act="theme"],.pk-nav .pk-tools .pk-tb[data-act="contrast"]{display:none!important}}
