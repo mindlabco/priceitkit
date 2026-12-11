@@ -21,6 +21,7 @@ def kind(title, link):
     return 'episode'
 
 def thumb(vid, k):
+    os.makedirs('img/yt', exist_ok=True)
     path = f'img/yt/{vid}.jpg'
     if os.path.exists(path):
         return True

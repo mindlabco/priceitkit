@@ -26,7 +26,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add videos img/yt
+          git add -A videos img
           if git diff --cached --quiet; then echo "No new videos."; exit 0; fi
           git commit -m "Sync videos from the YouTube channel"
           git push
