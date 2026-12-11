@@ -6,22 +6,22 @@
 <title>Agent Bill</title>
 <meta name="claude:search" content="A free calculator that estimates the monthly Copilot Credits bill for a Microsoft Copilot Studio agent before you build it. A simple mode asks a few plain questions one at a time with big buttons and gives one number; a detailed mode has sliders and an itemized receipt with the cheapest way to pay. Calm pale green page with white cards. Also called a Copilot Studio cost estimator or pricing calculator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a sharp, friendly money tool — plain words, no jargon without a hint.
    IDEA: an itemized utility bill that prints itself as you describe your agent.
    PICTURE: the live receipt — big monthly total, line items, cheapest way to pay.
-   COLOUR and TYPE: emerald field, white paper, pale pink accent block, black ink; Schibsted Grotesk.
+   COLOUR and TYPE: Price It Kit series brand — charcoal, orange #FF7A1A, green #3DDC84; Inter.
    LAYOUT: controls left, receipt right (sticky); stacks on phones with a total bar pinned to the bottom. */
-:root{color-scheme:light dark;--bg:light-dark(#eef6f1,#07150f);--paper:light-dark(#fff,#0b2219);--ink:light-dark(#0b0f0d,#eaf7f0);--soft:light-dark(#5b6661,#9fb8ad);--line:light-dark(#e3e8e5,#1d3a2e);--pink:light-dark(#ffd6e0,#4a2430);--em:light-dark(#00a86b,#2fd59a);--emd:light-dark(#007a4d,#2fd59a)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f3,#111318);--paper:light-dark(#ffffff,#1b1e26);--ink:light-dark(#16181d,#eceef2);--soft:light-dark(#5b6170,#a8afbe);--line:light-dark(#dfe1e6,#2d3240);--pink:light-dark(#fff0e4,#33241a);--em:light-dark(#1f9d5b,#3DDC84);--emd:light-dark(#1f9d5b,#3DDC84);--or:#FF7A1A}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="canonical" href="https://priceitkit.com/agent/">
@@ -48,7 +48,7 @@ body.simple footer .card,body.simple main,body.simple #presets,body.simple .dock
  <div class="wrap">
   <div class="top">
    <div class="brand">
-    <svg class="logo" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="2" width="24" height="30" rx="3" fill="#fff" stroke="#00a86b" stroke-width="2"/><path d="M5 28l4 4 4-4 4 4 4-4 4 4 4-4v4H5z" fill="#00a86b"/><rect x="9" y="8" width="16" height="3" rx="1.5" fill="#0b0f0d"/><rect x="9" y="14" width="11" height="2" rx="1" fill="#9aa"/><rect x="9" y="19" width="13" height="2" rx="1" fill="#9aa"/><circle cx="24" cy="21" r="5" fill="#ffd6e0"/></svg>
+    <svg class="logo" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="2" width="24" height="30" rx="3" fill="#fff" stroke="#FF7A1A" stroke-width="2"/><path d="M5 28l4 4 4-4 4 4 4-4 4 4 4-4v4H5z" fill="#FF7A1A"/><rect x="9" y="8" width="16" height="3" rx="1.5" fill="#111318"/><rect x="9" y="14" width="11" height="2" rx="1" fill="#9aa"/><rect x="9" y="19" width="13" height="2" rx="1" fill="#9aa"/><circle cx="24" cy="21" r="5" fill="#3DDC84"/></svg>
     Agent Bill
    </div>
    <div class="mode" role="group" aria-label="View"><button id="mSimple" aria-pressed="true">Simple</button><button id="mDetail" aria-pressed="false">Detailed</button></div>
@@ -68,8 +68,8 @@ body.simple footer .card,body.simple main,body.simple #presets,body.simple .dock
 .wh{color:var(--soft);margin:0 0 20px;font-size:17px}
 .opts{display:grid;gap:10px}
 .opt{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 18px;border:2px solid var(--line);border-radius:14px;background:transparent;text-align:left;cursor:pointer;font-size:18px;font-weight:700}
-.opt:hover{border-color:var(--em)}
-.opt[aria-pressed=true]{border-color:var(--ink);background:var(--pink)}
+.opt:hover{border-color:var(--or)}
+.opt[aria-pressed=true]{border-color:var(--or);background:var(--pink)}
 .opt .ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-size:15px;font-weight:800}
 .opt small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
@@ -91,7 +91,7 @@ main{padding-bottom:64px}
 .step{border-top:1px solid var(--line);padding-top:20px;margin-top:20px}
 .step:first-child{border:0;margin:0;padding:0}
 .step h2{font-size:22px;font-weight:800;display:flex;gap:10px;align-items:center}
-.step h2 span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pink);font-size:15px;flex:none}
+.step h2 span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--or);color:#fff;font-size:15px;flex:none}
 .hint{color:var(--soft);font-size:14px;margin:6px 0 0}
 .f{margin-top:16px}
 .f label{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15px}
@@ -223,7 +223,7 @@ footer a{color:inherit}
    </table>
   </div>
   <p class="fine">An independent community estimate, not a quote and not affiliated with Microsoft. Real bills depend on your agreement, region and fair-use limits; autonomous runs and agents on the Microsoft Copilot harness are always billed. Check the <a href="https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management">official rates</a> and <a href="https://www.microsoft.com/licensing/guidance/microsoft-copilot-studio">licensing guide</a> before you buy. Built by Paras Dodhia · <a href="https://blog.dodhia.co">The Signal</a>.</p>
-  <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/mindlabco/priceitkit">Source code</a></p>
+  <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/mindlabco/priceitkit">Source code</a></p><p class="pk-tm" style="font-size:12px;opacity:.8;margin-top:6px">Microsoft, Copilot and Copilot Studio are trademarks of the Microsoft group of companies. Price It Kit is an independent community project.</p>
 </div>
 </footer>
 
