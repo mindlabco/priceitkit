@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is It Worth It? Copilot agent outcome calculator</title>
+<meta name="description" content="Free calculator: is your Copilot or Copilot Studio agent worth it? Enter the time it saves and what it costs, and get hours saved, payback in months, a break-even point and a plain verdict. No sign-up.">
+<meta property="og:title" content="Is It Worth It? Free AI outcome calculator">
+<meta property="og:description" content="Agent Bill tells you what an agent costs. This tells you what it gives back: hours saved, payback and a plain verdict.">
+<link rel="canonical" href="https://priceitkit.com/worth/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Cpath d='M9 22l5-5 4 4 6-8' stroke='%233DDC84' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='13' r='3' fill='%23FF7A1A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, honest money talk; says "not yet" when the numbers say so.
+   IDEA: a balance scale: hours given back on one side, the bill on the other.
+   PICTURE: the verdict card: one word, one big number, payback and break-even.
+   COLOUR and TYPE: warm paper, charcoal ink, amber accent; green/amber/red verdicts always with words; Inter.
+   LAYOUT: shared top bar; simple one-question-at-a-time view by default; detailed view with inputs left and the card right. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ea,#14120c);--paper:light-dark(#fff,#1f1c14);--ink:light-dark(#17140c,#f3eee2);--soft:light-dark(#655e4d,#b5ac97);--line:light-dark(#e8e0cc,#3a3427);--am:#f0a020;--amd:light-dark(#9a5d00,#f6b94a);--amt:light-dark(#fff1d2,#3b2c0d);--ok:light-dark(#137a43,#4ad38a);--okt:light-dark(#dcf5e6,#11301f);--no:light-dark(#b23a1e,#ff8a6b);--not:light-dark(#fde3dc,#3a1a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{padding:22px 0 18px}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}
+header h1{font-size:clamp(32px,5vw,54px);font-weight:900;margin-top:14px;max-width:18ch}
+header p{margin:10px 0 0;max-width:62ch;font-size:18px;color:var(--soft)}
+.mode{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}.mode button{min-height:44px;padding:8px 18px;border:0;background:transparent;font-weight:800;cursor:pointer}.mode button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.cur{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.cur select{min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--paper);padding:0 10px;font-weight:700}
+.from{margin-top:16px;font-size:16px;color:var(--soft);background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:10px 14px;max-width:62ch}
+.from a{font-weight:800;color:var(--ink)}
+body.simple #detail{display:none!important}body:not(.simple) #wiz{display:none}
+/* wizard */
+#wiz{padding-bottom:40px}
+.wcard{background:var(--paper);border-radius:22px;padding:clamp(22px,4vw,44px);max-width:780px;margin:0 auto;border:2px solid var(--line)}
+.prog{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:var(--soft);font-weight:700}
+.dots{display:flex;gap:6px;flex-wrap:wrap}.dots i{width:24px;height:8px;border-radius:4px;background:var(--line)}.dots i.on{background:var(--am)}
+.wq{font-size:clamp(26px,4vw,36px);font-weight:900;margin:22px 0 6px;line-height:1.15}
+.wh{color:var(--soft);margin:0 0 20px;font-size:17px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 18px;border:2px solid var(--line);border-radius:14px;background:transparent;text-align:left;cursor:pointer;font-size:18px;font-weight:700}
+.opt:hover{border-color:var(--am)}
+.opt[aria-pressed=true]{border-color:var(--ink);background:var(--amt)}
+.opt .ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-size:15px;font-weight:800}
+.opt small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+.btn{min-height:48px;padding:8px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.typed{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.typed input{width:180px;height:52px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:transparent;font-size:18px;font-weight:700;text-align:right}
+/* verdict card */
+.vcard{background:var(--paper);border-radius:22px;border:2px solid var(--line);overflow:hidden}
+.vtop{padding:22px clamp(20px,3vw,30px) 20px;background:var(--vt,var(--amt))}
+.vlab{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.verdict{display:flex;align-items:center;gap:12px;margin-top:6px;font-size:clamp(34px,5vw,46px);font-weight:900;line-height:1;color:var(--vc,var(--amd))}
+.verdict svg{flex:none}
+.vsay{margin:10px 0 0;font-size:18px}
+.vbody{padding:20px clamp(20px,3vw,30px) 24px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:clamp(24px,3vw,32px);font-weight:900;line-height:1.1}
+.kpi span{font-size:14px;color:var(--soft);font-weight:600}
+.scale{margin:18px 0 4px}
+.scale .lbl{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--soft);gap:8px}
+.bar{height:16px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;border-radius:8px;transition:width .4s}
+.change{margin:16px 0 0;padding:0;list-style:none}
+.change li{padding:10px 0 10px 30px;border-top:1px solid var(--line);position:relative;font-size:16px}
+.change li::before{content:"→";position:absolute;left:4px;font-weight:900;color:var(--amd)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.note{font-size:13px;color:var(--soft);margin:12px 0 0}
+/* detailed */
+#detail{padding-bottom:48px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:start}
+.card{background:var(--paper);border-radius:20px;padding:clamp(18px,2.6vw,28px);border:2px solid var(--line)}
+.card h2{font-size:22px;font-weight:900}
+.f{margin-top:16px}
+.f label{display:block;font-weight:800;font-size:15px}
+.f small{display:block;color:var(--soft);font-weight:400;font-size:14px}
+.f input,.f select{width:100%;height:48px;margin-top:6px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:transparent;font-size:17px;font-variant-numeric:tabular-nums}
+.f input:focus{border-color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stick{position:sticky;top:16px}
+.demo{max-width:780px;margin:8px auto 36px}
+.demo video{display:block;width:100%;height:auto;border-radius:16px;border:2px solid var(--line);background:#111318}
+.demo figcaption{color:var(--soft);font-size:14px;margin-top:8px}
+.how{margin:0 auto 40px}
+.how h2{font-size:24px;font-weight:900;margin-bottom:10px}
+.how p,.how li{color:var(--soft);font-size:16px;max-width:75ch}
+footer{color:var(--soft);font-size:14px;padding:8px 0 56px}
+footer p{margin:6px 0;max-width:75ch}
+.series{font-weight:900;color:var(--ink)}.series b:nth-child(2){color:#FF7A1A}.series b:nth-child(3){color:#1f9d5b}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.stick{position:static}#cardD{order:-1}}
+@media(max-width:520px){.kpis,.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body class="simple">
+<nav class="pk-nav" aria-label="Site"><a class="pk-home" href="/"><span class="pk-dot"></span>Price It Kit</a><span class="pk-links"><a href="/copilot/">Copilot licence</a><a href="/agent/">Agent cost</a><a href="/health/">Health check</a><a href="/charity/">Charity kit</a><a href="/agent-card/">Agent card</a><a href="/picker/">Use cases</a><a href="/worth/" aria-current="page">Worth it?</a><a href="/tracker/">Tracker</a></span></nav>
+
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#17140c"/><path d="M17 7v20M9 27h16M7 13h20" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M7 13l-3 7h6zM27 13l-3 7h6z" fill="#f0a020"/></svg>
+    Is It Worth It?
+   </div>
+   <div class="top" style="gap:12px">
+    <label class="cur">Currency <select id="cur" aria-label="Currency"><option value="$">$ USD</option><option value="CA$">$ CAD</option><option value="£">£ GBP</option><option value="€">€ EUR</option><option value="₹">₹ INR</option></select></label>
+    <div class="mode" role="group" aria-label="View"><button id="mSimple" aria-pressed="true">Simple</button><button id="mDetail" aria-pressed="false">Detailed</button></div>
+   </div>
+  </div>
+  <h1>Will your AI agent pay for itself?</h1>
+  <p>Agent Bill tells you what an agent costs. This tells you what it gives back. Answer 8 short questions and get hours saved, payback and a plain verdict.</p>
+  <p class="from" id="from" hidden></p>
+ </div>
+</header>
+
+<section id="wiz" aria-live="polite"><div class="wrap"><div class="wcard" id="wbody"></div></div></section>
+
+<section id="detail" aria-label="Detailed view">
+ <div class="wrap grid">
+  <div class="card">
+   <h2>Your numbers</h2>
+   <div class="f"><label for="d_task">What does it help with?</label><select id="d_task"></select></div>
+   <div class="two">
+    <div class="f"><label for="d_people">People who could use it</label><input id="d_people" type="number" min="0" step="1" inputmode="numeric"></div>
+    <div class="f"><label for="d_freq">Uses per person, per month</label><input id="d_freq" type="number" min="0" step="1" inputmode="decimal"></div>
+    <div class="f"><label for="d_mins">Minutes saved each use</label><input id="d_mins" type="number" min="0" step="1" inputmode="decimal"></div>
+    <div class="f"><label for="d_adopt">How many really use it (%)</label><input id="d_adopt" type="number" min="0" max="100" step="5" inputmode="numeric"></div>
+    <div class="f"><label for="d_rate">Cost of an hour of their time<small>Pay plus benefits</small></label><input id="d_rate" type="number" min="0" step="1" inputmode="decimal"></div>
+    <div class="f"><label for="d_run">Running cost per month<small>Credits, licences, Azure</small></label><input id="d_run" type="number" min="0" step="1" inputmode="decimal"></div>
+    <div class="f"><label for="d_build">One-time setup cost<small>Build time, partner fees</small></label><input id="d_build" type="number" min="0" step="100" inputmode="decimal"></div>
+    <div class="f"><label for="d_name">Name (for your card)</label><input id="d_name" type="text" maxlength="40" placeholder="e.g. HR policy helper"></div>
+   </div>
+  </div>
+  <div class="stick" id="cardD"></div>
+ </div>
+</section>
+
+<div class="wrap"><figure class="demo" id="demo" hidden><video controls preload="none" playsinline poster="demo-poster.jpg" width="1280" height="720"><source src="demo.mp4" type="video/mp4"></video><figcaption>Watch the 1-minute demo: build it, break it, price it.</figcaption></figure></div>
+
+<div class="pk-next"><a href="/tracker/"><span>Already live?<small>Track the real hours saved against this estimate, month by month</small></span><span aria-hidden="true">→</span></a></div>
+
+<section class="wrap how">
+ <h2>How the numbers work</h2>
+ <ul>
+  <li><b>Hours saved a month</b> = people × uses per person × the share who really use it × minutes saved ÷ 60.</li>
+  <li><b>Value</b> = hours saved × the cost of an hour of their time. <b>Net</b> = value minus the running cost.</li>
+  <li><b>Payback</b> = one-time setup cost ÷ net value a month. <b>Break-even</b> = the uses a month needed to cover the running cost plus a twelfth of the setup cost.</li>
+  <li><b>Verdict:</b> Worth it pays back within 6 months and returns at least 2 times its cost in year one. Borderline pays back within 12 months. Anything slower is Not yet.</li>
+ </ul>
+ <p>Saved time only turns into money when people use it for other work, so be honest about minutes saved. Time a few real uses if you can. Everything stays in your browser.</p>
+</section>
+
+<footer><div class="wrap">
+ <p class="series"><b>BUILD IT. </b><b>BREAK IT. </b><b>PRICE IT.</b></p>
+ <p>Made by Paras Dodhia. Read more on <a href="https://blog.dodhia.co">The Signal</a>.</p>
+ <p>Independent community tool, not affiliated with Microsoft. An estimate to support a decision, not financial advice.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='worth.v1',TKEY='pik.tracker.v1';
+const TASKS={
+ questions:['Answer staff questions','HR, IT or policy questions',5],
+ writing:['Write emails, reports or summaries','First drafts and recaps',15],
+ docs:['Read invoices, forms or contracts','Pull out the details and check them',10],
+ customers:['Answer customer questions','On a website or in chat',6],
+ find:['Find information across files','SharePoint, Teams and email',8],
+ other:['Something else','',10]};
+const DEF={task:'questions',people:100,freq:4,mins:5,adopt:50,rate:40,run:25,build:0,name:'',cur:'$'};
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||typeof S!=='object')S={...DEF};S={...DEF,...S};
+let AB=null;try{AB=JSON.parse(localStorage.getItem('agentbill.v1.result'))}catch(e){}
+// hand-off from the Use-Case Picker
+try{const h=JSON.parse(sessionStorage.getItem('worth.handoff'));if(h){Object.assign(S,h);sessionStorage.removeItem('worth.handoff');$('from').hidden=false;$('from').innerHTML=`Filled in from the Use-Case Picker: <b>${esc(h.name||'')}</b>. Change any answer you like.`}}catch(e){}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}
+const money=n=>{const s=S.cur,a=Math.abs(n),v=a>=100?Math.round(a).toLocaleString('en-US'):a.toFixed(a%1?2:0);return (n<0?'−':'')+s+v};
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+
+function calc(s=S){
+ const uses=s.people*s.freq*s.adopt/100;
+ const hours=uses*s.mins/60, value=hours*s.rate, net=value-s.run;
+ const year1Cost=s.run*12+s.build, year1Value=value*12, year1Net=year1Value-year1Cost;
+ const payback=s.build<=0?(net>0?0:Infinity):(net>0?s.build/net:Infinity);
+ const perUse=s.mins/60*s.rate;
+ const breakEven=perUse>0?(s.run+s.build/12)/perUse:Infinity;
+ const roi=year1Cost>0?year1Value/year1Cost:(year1Value>0?Infinity:0);
+ let v;
+ if(net<=0||!isFinite(payback)||payback>12)v='no';
+ else if(payback<=6&&roi>=2)v='ok';
+ else v='mid';
+ return {uses,hours,value,net,year1Cost,year1Value,year1Net,payback,perUse,breakEven,roi,v};
+}
+const V={ok:['Worth it','var(--ok)','var(--okt)','<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>'],
+ mid:['Borderline','var(--amd)','var(--amt)','<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>'],
+ no:['Not yet','var(--no)','var(--not)','<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>']};
+function paybackText(r){if(!isFinite(r.payback))return 'Never at these numbers';if(r.payback===0)return 'Right away';if(r.payback<1)return 'Under a month';return `${r.payback<10?r.payback.toFixed(1).replace(/\.0$/,''):Math.round(r.payback)} months`}
+function say(r){
+ if(r.v==='ok')return `It gives back about <b class="num">${money(r.value)}</b> of time a month for <b class="num">${money(S.run)}</b> of running cost.`;
+ if(r.v==='mid')return `It pays back, but slowly. Year one returns <b class="num">${r.roi.toFixed(1)}×</b> what it costs.`;
+ if(r.net<=0)return `At these numbers it costs more to run (<b class="num">${money(S.run)}</b>) than the time it saves (<b class="num">${money(r.value)}</b>) each month.`;
+ return `It would take <b>${paybackText(r).toLowerCase()}</b> to earn back the setup cost.`;
+}
+function changes(r){
+ const t=[],have=r.uses;
+ if(isFinite(r.breakEven))t.push(have>=r.breakEven?`It breaks even at <b class="num">${fmt(Math.ceil(r.breakEven))}</b> uses a month. You expect <b class="num">${fmt(have)}</b>, so you have room to spare.`:`It needs <b class="num">${fmt(Math.ceil(r.breakEven))}</b> uses a month to break even. You expect <b class="num">${fmt(have)}</b>.`);
+ if(r.v!=='ok'&&S.adopt<100){const a=Math.min(100,S.adopt+25);const r2=calc({...S,adopt:a});if(r2.v!==r.v)t.push(`Getting <b>${a}%</b> of people to really use it would change the verdict to <b>${V[r2.v][0]}</b>. Training and a launch email matter.`)}
+ if(r.v!=='ok'&&S.mins>0){const need=S.run>0||S.build>0?((S.run+S.build/6)/(r.uses||1))/(S.rate||1)*60:0;if(need>S.mins&&need<240)t.push(`Each use would need to save about <b class="num">${Math.ceil(need)}</b> minutes to pay back in 6 months. Is there a bigger task it could take on?`)}
+ if(S.run>0&&r.v!=='ok')t.push(`Cutting the running cost helps most. <a href="/agent/">Agent Bill</a> lists ways to pay less, like scripted answers instead of generated ones.`);
+ if(r.v==='ok')t.push(`Check it really happens: once it's live, log real uses and minutes in the <a href="/tracker/">Outcome Tracker</a>.`);
+ t.push('Hours saved only become money when people spend them on other work. Plan what the time goes to.');
+ return t.slice(0,4);
+}
+function card(r,id){
+ const [w,c,bg,ic]=V[r.v],mx=Math.max(r.value,S.run+S.build/12,1);
+ return `<div class="vcard" style="--vc:${c};--vt:${bg}">
+ <div class="vtop"><div class="vlab">${S.name?esc(S.name):esc(TASKS[S.task][0])}</div>
+  <div class="verdict" id="${id}v">${ic}<span>${w}</span></div><p class="vsay">${say(r)}</p></div>
+ <div class="vbody">
+  <div class="kpis">
+   <div class="kpi"><b class="num">${fmt(r.hours)}</b><span>hours saved a month</span></div>
+   <div class="kpi"><b class="num">${money(r.year1Net)}</b><span>net value in year one</span></div>
+   <div class="kpi"><b class="num">${paybackText(r)}</b><span>to pay back the setup</span></div>
+   <div class="kpi"><b class="num">${isFinite(r.breakEven)?fmt(Math.ceil(r.breakEven)):'–'}</b><span>uses a month to break even</span></div>
+  </div>
+  <div class="scale" aria-label="Monthly value compared with monthly cost">
+   <div class="lbl"><span>Time given back each month</span><span class="num">${money(r.value)}</span></div>
+   <div class="bar"><i style="width:${(r.value/mx*100).toFixed(1)}%;background:var(--ok)"></i></div>
+   <div class="lbl"><span>Cost each month${S.build?' (incl. setup ÷ 12)':''}</span><span class="num">${money(S.run+S.build/12)}</span></div>
+   <div class="bar"><i style="width:${((S.run+S.build/12)/mx*100).toFixed(1)}%;background:var(--no)"></i></div>
+  </div>
+  <h3 style="font-size:17px;font-weight:900;margin-top:18px">What would change the answer</h3>
+  <ul class="change">${changes(r).map(x=>`<li>${x}</li>`).join('')}</ul>
+  <div class="acts"><button class="btn" data-act="png">Download card</button><button class="btn ghost" data-act="copy">Copy summary</button><button class="btn ghost" data-act="track">Track it after launch</button></div>
+  <p class="note" data-msg hidden></p>
+ </div></div>`;
+}
+// questions
+const Q=[
+ {k:'task',q:'What will the agent help with?',h:'Pick the closest one.',o:Object.entries(TASKS).map(([k,v])=>[k,v[0],v[1]])},
+ {k:'people',q:'How many people could use it?',h:'Staff or customers. A rough guess is fine.',o:[[10,'About 10'],[25,'About 25'],[100,'About 100'],[500,'About 500'],[2000,'About 2,000']],type:1},
+ {k:'freq',q:'How often would each person use it?',o:[[1,'About once a month'],[4,'About once a week'],[12,'A few times a week'],[20,'Every work day'],[60,'Several times a day']],type:1},
+ {k:'mins',q:'How many minutes does it save each time?',h:'Think of the slow way today, then subtract the time to check the agent’s answer.',o:[[2,'About 2 minutes','A quick lookup'],[5,'About 5 minutes'],[10,'About 10 minutes'],[20,'About 20 minutes'],[45,'About 45 minutes','A whole task done for them']],type:1},
+ {k:'rate',q:'What does an hour of their time cost?',h:'Pay plus benefits. Not sure? Pick 40.',o:[[25,'About 25'],[40,'About 40'],[60,'About 60'],[90,'About 90'],[150,'About 150']],type:1,cur:1},
+ {k:'adopt',q:'How many will really use it?',h:'Most tools never reach everyone. Be honest.',o:[[100,'Everyone'],[75,'Most of them'],[50,'About half'],[25,'A few']],type:1},
+ {k:'run',q:'What will it cost to run each month?',h:'Credits, licences or Azure. Agent Bill can work this out.',o:()=>{const o=[];if(AB&&AB.mo>=0)o.push([Math.round(AB.mo*100)/100,`My Agent Bill estimate: ${'$'}${AB.mo<100?AB.mo.toFixed(2):fmt(AB.mo)}`,'From your last visit to Agent Bill (US dollars)']);return o.concat([[0,'Nothing extra','Covered by licences we already pay for'],[25,'About 25'],[100,'About 100'],[500,'About 500'],[2000,'About 2,000']])},type:1,cur:1,typed:1},
+ {k:'build',q:'What does it cost to set up?',h:'Staff time to build it, or a partner’s fee. One time only.',o:[[0,'Nothing','We build it ourselves in spare time'],[2500,'About 2,500'],[10000,'About 10,000'],[30000,'About 30,000']],type:1,cur:1,typed:1}
+];
+let wi=0;
+const opts=s=>typeof s.o==='function'?s.o():s.o;
+const lab=(s,t)=>s.cur&&/^About /.test(t)?t.replace(/^About /,'About '+S.cur):t;
+function wdraw(){
+ save();
+ if(wi>=Q.length)return wresult();
+ const s=Q[wi],o=opts(s);
+ $('wbody').innerHTML=`<div class="prog"><span>Question ${wi+1} of ${Q.length}</span><span class="dots">${Q.map((x,i)=>`<i class="${i<=wi?'on':''}"></i>`).join('')}</span></div>
+ <h2 class="wq" id="wq" tabindex="-1">${esc(s.q)}</h2><p class="wh">${s.h?esc(s.h):''}</p>
+ <div class="opts" role="group" aria-labelledby="wq">${o.map((x,i)=>`<button class="opt" data-i="${i}" aria-pressed="${S[s.k]===x[0]}"><span class="ic">${i+1}</span><span>${esc(lab(s,x[1]))}${x[2]?`<small>${esc(x[2])}</small>`:''}</span></button>`).join('')}</div>
+ ${s.typed?`<div class="typed"><label for="wt" style="font-weight:700;color:var(--soft)">Or type an amount</label><input id="wt" type="number" min="0" step="1" inputmode="decimal" placeholder="${esc(S.cur)}"><button class="btn ghost" id="wtgo">Use it</button></div>`:''}
+ <div class="nav"><button class="btn ghost" id="wb" ${wi?'':'disabled'}>← Back</button><button class="btn" id="wn">Next →</button></div>`;
+ $('wq').focus({preventScroll:true});
+}
+function wresult(){
+ const r=calc();
+ $('wbody').innerHTML=`<div class="prog"><span>Your answer</span><span class="dots">${Q.map(()=>'<i class="on"></i>').join('')}</span></div><div style="margin-top:18px">${card(r,'w')}</div>
+ <div class="nav"><button class="btn ghost" id="wb">← Change answers</button><button class="btn ghost" id="wd">Fine-tune every number</button></div>`;
+ $('wv').setAttribute('tabindex','-1');$('wv').focus({preventScroll:true});
+}
+$('wbody').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.act)return act(b.dataset.act,b);
+ if(b.dataset.i!==undefined){const s=Q[wi];S[s.k]=opts(s)[+b.dataset.i][0];if(s.k==='task')S.mins=TASKS[S.task][2];wi++;wdraw();return}
+ if(b.id==='wtgo'){const v=parseFloat($('wt').value);if(!isNaN(v)&&v>=0){S[Q[wi].k]=v;wi++;wdraw()}return}
+ if(b.id==='wn'){wi++;wdraw()}else if(b.id==='wb'){wi=Math.max(0,Math.min(wi,Q.length)-1);wdraw()}else if(b.id==='wd')mode(false);
+});
+$('wbody').addEventListener('keydown',e=>{if(e.target.id==='wt'&&e.key==='Enter')$('wtgo').click()});
+document.addEventListener('keydown',e=>{if(!document.body.classList.contains('simple')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const n=+e.key,o=$('wbody').querySelectorAll('.opt');if(n>=1&&n<=o.length)o[n-1].click()});
+// detailed
+$('d_task').innerHTML=Object.entries(TASKS).map(([k,v])=>`<option value="${k}">${esc(v[0])}</option>`).join('');
+const DF=['people','freq','mins','adopt','rate','run','build'];
+function dsync(){$('d_task').value=S.task;for(const k of DF)if($('d_'+k)!==document.activeElement)$('d_'+k).value=S[k];if($('d_name')!==document.activeElement)$('d_name').value=S.name;dcalc()}
+function dcalc(){$('cardD').innerHTML=card(calc(),'d');save()}
+document.addEventListener('input',e=>{const m=e.target.id.match(/^d_(\w+)$/);if(!m)return;const k=m[1];
+ if(k==='name')S.name=e.target.value.slice(0,40);else if(k==='task'){S.task=e.target.value}else{let v=parseFloat(e.target.value);if(isNaN(v)||v<0)v=0;if(k==='adopt')v=Math.min(100,v);S[k]=v}dcalc()});
+$('d_task').addEventListener('change',()=>{S.task=$('d_task').value;S.mins=TASKS[S.task][2];dsync()});
+$('cardD').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(b)act(b.dataset.act,b)});
+$('cur').value=S.cur;$('cur').addEventListener('change',()=>{S.cur=$('cur').value;document.body.classList.contains('simple')?wdraw():dsync()});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function msg(b,t){const p=b.closest('.vbody').querySelector('[data-msg]');p.textContent=t;p.hidden=false;setTimeout(()=>p.hidden=true,5000)}
+function summary(){const r=calc();return `Is it worth it? ${S.name||TASKS[S.task][0]}\nVerdict: ${V[r.v][0]}\n\n${fmt(S.people)} people · ${S.freq} uses each a month · ${S.adopt}% really use it · ${S.mins} min saved each use · ${money(S.rate)}/hour\nRunning cost ${money(S.run)}/month · setup ${money(S.build)}\n\nHours saved: ${fmt(r.hours)} a month\nValue of that time: ${money(r.value)} a month\nNet value in year one: ${money(r.year1Net)}\nPayback: ${paybackText(r)}\nBreak-even: ${isFinite(r.breakEven)?fmt(Math.ceil(r.breakEven)):'–'} uses a month (expecting ${fmt(r.uses)})\n\nMade with Is It Worth It? · priceitkit.com/worth`}
+async function act(a,b){
+ if(a==='copy'){try{await navigator.clipboard.writeText(summary());msg(b,'Copied. Paste it into an email, Teams or your business case.')}catch(e){msg(b,'Copy was blocked by your browser.')}}
+ if(a==='png')drawPng();
+ if(a==='track'){const r=calc();let T;try{T=JSON.parse(localStorage.getItem(TKEY))}catch(e){}if(!T||!Array.isArray(T.agents))T={agents:[],cur:S.cur,sel:null};
+  const id='a'+Date.now().toString(36),d=new Date();
+  T.agents.push({id,name:S.name||TASKS[S.task][0],start:d.toISOString().slice(0,7),est:{uses:Math.round(r.uses),mins:S.mins,rate:S.rate,run:S.run,build:S.build},checks:[]});T.sel=id;T.cur=S.cur;
+  try{localStorage.setItem(TKEY,JSON.stringify(T))}catch(e){}location.href='/tracker/'}
+}
+function drawPng(){
+ const r=calc(),c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d');
+ const col={ok:['#137a43','#dcf5e6'],mid:['#9a5d00','#fff1d2'],no:['#b23a1e','#fde3dc']}[r.v];
+ x.fillStyle='#fbf6ea';x.fillRect(0,0,1200,630);x.fillStyle=col[1];x.fillRect(0,0,1200,250);
+ x.fillStyle='#655e4d';x.font='800 26px Inter,sans-serif';x.fillText((S.name||TASKS[S.task][0]).toUpperCase(),60,72);
+ x.fillStyle=col[0];x.font='900 96px Inter,sans-serif';x.fillText(V[r.v][0],60,180);
+ x.fillStyle='#17140c';x.font='500 26px Inter,sans-serif';x.fillText(`${fmt(S.people)} people · ${S.mins} min saved each use · ${money(S.run)}/month to run`,60,226);
+ const k=[[fmt(r.hours),'hours saved a month'],[money(r.year1Net),'net value in year one'],[paybackText(r),'to pay back the setup'],[isFinite(r.breakEven)?fmt(Math.ceil(r.breakEven)):'–','uses a month to break even']];
+ k.forEach((v,i)=>{const X=60+i*275;x.fillStyle='#17140c';x.font='900 44px Inter,sans-serif';let t=v[0];while(x.measureText(t).width>255&&t.length>3)t=t.slice(0,-1);x.fillText(t,X,340);x.fillStyle='#655e4d';x.font='600 22px Inter,sans-serif';x.fillText(v[1],X,376)});
+ x.fillStyle='#e8e0cc';x.fillRect(60,430,1080,2);
+ x.fillStyle='#17140c';x.font='800 24px Inter,sans-serif';x.fillText('Is It Worth It?',60,560);x.fillStyle='#655e4d';x.font='500 22px Inter,sans-serif';x.fillText('Free at priceitkit.com/worth · an estimate, not advice',60,592);
+ x.fillStyle='#FF7A1A';x.beginPath();x.arc(1080,568,14,0,7);x.fill();x.fillStyle='#3DDC84';x.beginPath();x.arc(1110,568,14,0,7);x.fill();
+ x.fillStyle='#17140c';x.font='600 24px Inter,sans-serif';
+ const line=r.v==='ok'?`Gives back ${money(r.value)} of time a month for ${money(S.run)} to run.`:r.net<=0?`Costs more to run than the time it saves, at these numbers.`:`Pays back in ${paybackText(r).toLowerCase()}.`;
+ x.fillText(line,60,486);
+ const a=document.createElement('a');a.download='is-it-worth-it.png';a.href=c.toDataURL('image/png');a.click();
+}
+function mode(simple){document.body.classList.toggle('simple',simple);$('mSimple').setAttribute('aria-pressed',simple);$('mDetail').setAttribute('aria-pressed',!simple);try{localStorage.setItem(KEY+'.m',simple?'s':'d')}catch(e){}if(simple){wi=0;wdraw()}else dsync()}
+$('mSimple').onclick=()=>mode(true);$('mDetail').onclick=()=>mode(false);
+let m0='s';try{m0=localStorage.getItem(KEY+'.m')||'s'}catch(e){}
+fetch('demo.mp4',{method:'HEAD'}).then(r=>{if(r.ok)$('demo').hidden=false}).catch(()=>{});
+mode(m0==='s');
+}
+</script>
+</body>
+</html>
