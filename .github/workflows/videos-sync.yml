@@ -1,0 +1,33 @@
+name: Sync YouTube videos
+
+# Twice a day, add new public videos from the channel to priceitkit.com/videos.
+on:
+  schedule:
+    - cron: "17 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: videos-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update the video list and thumbnails
+        run: python3 _build/videos_sync.py
+      - name: Save and publish
+        env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos img/yt
+          if git diff --cached --quiet; then echo "No new videos."; exit 0; fi
+          git commit -m "Sync videos from the YouTube channel"
+          git push
+          gh api -X POST "repos/${GH_REPO}/pages/builds" || true

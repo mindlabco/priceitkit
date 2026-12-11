@@ -70,6 +70,8 @@ def nav(current, lang='en'):
             out.append(f'<a href="{href}"{ac}><span class="pk-ic">{SV(I[ic])}</span><b>{html.escape(nm)}{tag}</b>{small}</a>')
         out.append('</div></div>')
     lab = {'en':'Lab','fr':'Labo','es':'Lab','hi':'लैब','zh':'实验室'}[lang]
+    vids = {'en':'Videos','fr':'Vidéos','es':'Vídeos','hi':'वीडियो','zh':'视频'}[lang]
+    out.append('<a class="pk-gb pk-lab" href="/videos/"' + (' aria-current="page"' if current == '/videos/' else '') + '><i style="background:#ff8a3d"></i>' + vids + '</a>')
     out.append('<a class="pk-gb pk-lab" href="/lab/"' + (' aria-current="page"' if current == '/lab/' else '') + '><i style="background:#3cc47d"></i>' + lab + '</a>')
     out.append(f'<div class="pk-disp"><button type="button" data-act="theme" aria-pressed="false">{dark}</button><button type="button" data-act="contrast" aria-pressed="false">{con}</button></div>')
     out.append('</div>')

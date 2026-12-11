@@ -102,6 +102,36 @@ if(TOOLP.indexOf(tp)>=0&&ft){var tw=document.createElement('p');tw.className='pk
  tw.firstChild.textContent=(FR?'Une idée pour améliorer cet outil ? Demander un changement':ES?'¿Algo que mejorar en esta herramienta? Pedir un cambio':HI?'इस टूल में कुछ बदलना है? बदलाव माँगें':ZH?'想改进这个工具？提出修改':'Something to change on this tool? Ask for a tweak')+' →';
  ft.parentNode.insertBefore(tw,ft)}
 
+/* ---------- click-to-play YouTube player ---------- */
+document.addEventListener('click',function(e){
+ var f=e.target.closest('.ytf');if(!f)return;
+ var w=document.createElement('div');w.className='ytw'+(f.classList.contains('v')?' v':'');
+ var fr=document.createElement('iframe');
+ fr.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(f.dataset.yt)+'?autoplay=1&rel=0&playsinline=1';
+ fr.title=f.dataset.title||'YouTube video';fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen; web-share';
+ fr.setAttribute('allowfullscreen','');fr.referrerPolicy='strict-origin-when-cross-origin';
+ w.appendChild(fr);f.replaceWith(w);
+});
+window.pkYT=function(v,big){
+ var vert=v.kind!=='episode',src=v.thumb?'/img/yt/'+v.id+'.jpg':'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg';
+ var b=document.createElement('button');b.type='button';b.className='ytf'+(vert?' v':'');b.dataset.yt=v.id;b.dataset.title=v.title;
+ b.setAttribute('aria-label','Play video: '+v.title);
+ var im=document.createElement('img');im.src=src;if(v.thumb)im.onerror=function(){im.onerror=null;im.src='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg'};im.alt='';im.loading=big?'eager':'lazy';im.decoding='async';
+ var p=document.createElement('span');p.className='ytp';p.setAttribute('aria-hidden','true');
+ b.appendChild(im);b.appendChild(p);return b;
+};
+
+/* ---------- "from the channel" on tool pages ---------- */
+if(TOOLP.indexOf(tp)>=0&&ft&&!FR&&!ES&&!HI&&!ZH){
+ fetch('/videos/videos.json').then(function(r){return r.ok?r.json():null}).then(function(d){
+  if(!d)return;var ep=d.items.filter(function(v){return v.kind==='episode'})[0];if(!ep)return;
+  var box=document.createElement('section');box.className='pk-watch pk-noprint';box.setAttribute('aria-label','From the channel');
+  box.innerHTML='<div><span></span><span><small>Watch a real build</small><b></b><a href="/videos/">More videos →</a></span></div>';
+  box.querySelector('span').appendChild(window.pkYT(ep));box.querySelector('b').textContent=ep.title;
+  var tw=document.querySelector('.pk-tweak');ft.parentNode.insertBefore(box,tw||ft);
+ }).catch(function(){});
+}
+
 /* ---------- print header ---------- */
 var ph=document.createElement('div');ph.className='pk-print-head';
 ph.innerHTML='<span></span><span></span>';ph.firstChild.textContent='Price It Kit · '+document.title.split(/[:|·]/)[0].trim();

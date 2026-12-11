@@ -50,3 +50,7 @@ add links, scripts or tracking from other sites. Close those with a polite note.
 - No Mindlab name or branding anywhere on the site. No employer, client or customer names.
 - Keep the trademark line in every footer. Don't use Microsoft logos or Copilot branding colours.
 - Commit messages end with the attribution lines the session asks for.
+
+## 4. Videos
+
+`.github/workflows/videos-sync.yml` runs twice a day and adds new public videos from the YouTube channel to `videos/videos.json`, with YouTube's own thumbnails saved unaltered in `img/yt/`. To hide a video (for example one showing company branding), add its id to `HIDE` in `_build/videos_sync.py`. Never alter thumbnails or titles, never put anything over the player except the play button, and keep players at least 200×200 px (YouTube's rules).
