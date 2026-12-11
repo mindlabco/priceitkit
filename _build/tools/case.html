@@ -1,0 +1,129 @@
+
+<style>
+.cz-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+@media(max-width:980px){.cz-grid{grid-template-columns:minmax(0,1fr)}}
+.cz-step{border-top:1px solid var(--line);padding:18px 0 4px}
+.cz-step:first-of-type{border-top:0;padding-top:4px}
+.cz-step h3{display:flex;gap:10px;align-items:center}
+.cz-step h3 i{font-style:normal;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--or-soft);color:var(--or-ink);font-size:15px;font-weight:750;flex:none}
+.cz-f{margin:12px 0}
+.cz-f label{display:block;font-weight:600;margin:0 0 6px;font-size:15px}
+.cz-f small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.cz-f textarea{min-height:110px}
+.cz-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cz-chips .chip{min-height:44px}
+.cz-risk{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:14px;margin:8px 0;cursor:pointer;background:var(--panel)}
+.cz-risk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--or)}
+.cz-risk b{font-weight:600;font-size:15px}
+.cz-risk span{display:block;color:var(--mute);font-size:14px}
+.cz-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.cz-two{grid-template-columns:1fr}}
+.cz-src{border-radius:14px;padding:12px 14px;font-size:15px;margin:0 0 14px}
+.cz-sticky{position:sticky;top:84px}
+@media(max-width:980px){.cz-sticky{position:static}}
+.cz-acts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.cz-acts .btn{flex:1 1 160px}
+/* the document itself: looks like paper in light and dark mode */
+#doc{background:#fff;color:#1d2129;border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,44px);font:400 15px/1.55 Inter,system-ui,sans-serif;box-shadow:0 24px 60px -30px rgba(20,22,30,.25)}
+#doc h1{font-size:clamp(24px,3vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px;color:#17191f}
+#doc .meta{color:#5d6372;font-size:14px;margin:0 0 18px}
+#doc h2{font-size:17px;font-weight:700;letter-spacing:0;margin:22px 0 6px;color:#9a4512}
+#doc p{margin:0 0 8px}
+#doc ul,#doc ol{margin:0 0 8px;padding-left:22px}
+#doc li{margin:3px 0}
+#doc .rec{border-radius:12px;padding:14px 16px;margin:0 0 6px;border-left:6px solid}
+#doc .rec b.v{display:block;font-size:18px;margin-bottom:4px}
+#doc .rec.ok{background:#ebf9f1;border-color:#3cc47d}#doc .rec.mid{background:#fff8e6;border-color:#f5a524}#doc .rec.no{background:#fdeeee;border-color:#ef5a3c}
+#doc table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 8px}
+#doc th,#doc td{border:1px solid #e3e5ea;padding:7px 9px;text-align:left;vertical-align:top}
+#doc th{background:#f6f6f8;font-weight:600}
+#doc td.n,#doc th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){#doc{padding:18px 14px}#doc table{font-size:12.5px;table-layout:fixed}#doc th,#doc td{padding:5px 6px}#doc td.n,#doc th.n{white-space:normal;overflow-wrap:anywhere}}
+#doc .foot{margin-top:22px;padding-top:12px;border-top:1px solid #e3e5ea;color:#5d6372;font-size:12.5px}
+@media print{
+ body>*:not(main),main>*:not(#czwrap),#form,.cz-acts,#msg{display:none!important}
+ main,#czwrap{break-inside:auto!important}
+ #czwrap,.cz-grid,.cz-sticky{display:block!important;padding:0!important;margin:0!important;max-width:none!important;position:static!important}
+ #doc{border:0;box-shadow:none;border-radius:0;padding:0;font-size:11pt}
+ #doc h2{break-after:avoid}#doc table,#doc .rec{break-inside:avoid}
+ @page{margin:18mm}
+}
+</style>
+
+<section class="wrap hero">
+ <span class="eyebrow" style="--gc:var(--or)"><i></i>Price it · Business case</span>
+ <h1>Turn your numbers into a <span class="pk-grad">business case</span></h1>
+ <p class="lede">A short, ready-to-send case your manager or finance team can approve. It uses your answers from Is It Worth It? and Agent Bill, then downloads as Word or PDF.</p>
+ <ul class="pk-checks"><li>Free</li><li>About 2 minutes</li><li>Everything stays in your browser</li></ul>
+</section>
+
+<section class="wrap" id="czwrap" style="padding-bottom:20px">
+ <div class="cz-grid">
+  <div class="panel" id="form">
+   <p class="cz-src" id="src"></p>
+
+   <div class="cz-step">
+    <h3><i>1</i>About the project</h3>
+    <div class="cz-f"><label for="c_name">Name of the agent</label><input id="c_name" type="text" maxlength="60" placeholder="e.g. HR policy helper"></div>
+    <div class="cz-f"><label for="c_for">Who will read this?<small>For example: IT leadership, the finance team, or your manager's name</small></label><input id="c_for" type="text" maxlength="80"></div>
+    <div class="cz-f"><label for="c_by">Prepared by<small>Your name or team. Leave blank if you like.</small></label><input id="c_by" type="text" maxlength="80"></div>
+   </div>
+
+   <div class="cz-step">
+    <h3><i>2</i>The problem today</h3>
+    <div class="cz-f"><label for="c_prob">What is slow or painful now?<small>We wrote a starting point. Make it about your team.</small></label><textarea id="c_prob" maxlength="900"></textarea></div>
+   </div>
+
+   <div class="cz-step">
+    <h3><i>3</i>What you are asking for</h3>
+    <div class="cz-f"><span class="lab" style="display:block;font-weight:600;margin:0 0 8px;font-size:15px" id="askL">Pick one</span>
+     <div class="cz-chips" role="group" aria-labelledby="askL" id="ask"></div></div>
+    <div class="cz-f" id="pilotF"><span style="display:block;font-weight:600;margin:0 0 8px;font-size:15px" id="pilotL">How long should the pilot run?</span>
+     <div class="cz-chips" role="group" aria-labelledby="pilotL" id="pilot"></div></div>
+   </div>
+
+   <div class="cz-step">
+    <h3><i>4</i>Risks to cover</h3>
+    <p class="muted" style="font-size:14px;margin:0 0 4px">Ticked ones go in the case, each with how you'll manage it.</p>
+    <div id="risks"></div>
+   </div>
+
+   <div class="cz-step">
+    <details id="nums"><summary style="cursor:pointer;font-weight:650;font-size:17px;min-height:44px;display:flex;align-items:center;gap:10px"><span style="width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--or-soft);color:var(--or-ink);font-size:15px;font-weight:750">5</span>Check the numbers</summary>
+     <p class="muted" style="font-size:14px;margin:8px 0">Changes here also update Is It Worth It?</p>
+     <div class="cz-two">
+      <div class="cz-f"><label for="n_cur">Currency</label><select id="n_cur"><option value="$">$ USD</option><option value="CA$">$ CAD</option><option value="£">£ GBP</option><option value="€">€ EUR</option><option value="₹">₹ INR</option></select></div>
+      <div class="cz-f"><label for="n_people">People who could use it</label><input id="n_people" type="number" min="0" step="1" inputmode="numeric"></div>
+      <div class="cz-f"><label for="n_freq">Uses per person, per month</label><input id="n_freq" type="number" min="0" step="1" inputmode="decimal"></div>
+      <div class="cz-f"><label for="n_adopt">How many really use it (%)</label><input id="n_adopt" type="number" min="0" max="100" step="5" inputmode="numeric"></div>
+      <div class="cz-f"><label for="n_mins">Minutes saved each use</label><input id="n_mins" type="number" min="0" step="1" inputmode="decimal"></div>
+      <div class="cz-f"><label for="n_rate">Cost of an hour of their time</label><input id="n_rate" type="number" min="0" step="1" inputmode="decimal"></div>
+      <div class="cz-f"><label for="n_run">Running cost per month</label><input id="n_run" type="number" min="0" step="1" inputmode="decimal"></div>
+      <div class="cz-f"><label for="n_build">One-time setup cost</label><input id="n_build" type="number" min="0" step="100" inputmode="decimal"></div>
+     </div>
+     <p id="abHint" class="muted" style="font-size:14px" hidden></p>
+    </details>
+   </div>
+  </div>
+
+  <div class="cz-sticky">
+   <div class="cz-acts pk-noprint">
+    <button class="btn primary" type="button" id="dlWord">Download Word</button>
+    <button class="btn green" type="button" id="dlPdf">Save as PDF</button>
+    <button class="btn ghost" type="button" id="copyTxt">Copy text</button>
+   </div>
+   <p class="muted pk-noprint" id="msg" role="status" style="font-size:14px;margin:-4px 0 10px;min-height:1em"></p>
+   <article id="doc" aria-label="Your business case, as it will download"></article>
+  </div>
+ </div>
+</section>
+
+<section class="wrap section faq" style="padding-top:20px;max-width:980px">
+ <h2 data-reveal>Good to know</h2>
+ <details><summary>Where do the numbers come from?</summary><p>From your last answers in <a href="/worth/">Is It Worth It?</a>, and from <a href="/agent/">Agent Bill</a> for the running cost if you used it. Nothing is sent anywhere. Change any number in step 5.</p></details>
+ <details><summary>How is the payback worked out?</summary><p>The same way as Is It Worth It?: hours saved a month = people × uses × the share who really use it × minutes saved ÷ 60. Value = hours × the cost of an hour. Payback = setup cost ÷ (value − running cost). The low and high cases change only how many people really use it.</p></details>
+ <details><summary>Can I edit the Word file?</summary><p>Yes. It's a normal Word document with headings and a table, so you can add your logo, change the wording or paste it into your own template.</p></details>
+ <details><summary>Is this financial advice?</summary><p>No. It's an estimate to support a decision. Time saved only turns into value when people spend it on other work, so say what that work will be.</p></details>
+</section>
+
+<div class="pk-next"><a href="/tracker/"><span>Approved? Prove it worked<small>Log real uses and minutes saved each month in the Outcome Tracker</small></span><span aria-hidden="true">→</span></a></div>

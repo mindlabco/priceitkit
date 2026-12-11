@@ -19,6 +19,7 @@ META = {
  'embed': ('Embed free Copilot tools on your site', 'Copy one line of code to put Agent Bill, the Copilot licence calculator or any Price It Kit tool on your blog, intranet or SharePoint page. Free.'),
  'showcase': ('Showcase: agents built with Price It Kit', 'Real Copilot Studio agents people priced, tested or launched with the free Price It Kit tools. Add yours.'),
  'accessibility': ('Accessibility statement', 'How Price It Kit is built to be easy for everyone to use, what we have checked against WCAG 2.1 AA, and how to tell us about a problem.'),
+ 'case': ('Business Case Builder: a ready-to-send case for your Copilot agent, in Word or PDF', 'Turn your Copilot Studio agent numbers into a short business case with costs, payback, risks and next steps. Download as Word or PDF. Free, runs in your browser.'),
  'knowledge': ('Knowledge Source Picker: where should your Copilot Studio agent read from?', 'Answer six questions and get the best knowledge source for your Copilot Studio agent, with the limits and set-up steps. Free.'),
 }
 FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Cpath d='M9 22l5-5 4 4 6-8' stroke='%233DDC84' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='13' r='3' fill='%23FF7A1A'/%3E%3C/svg%3E"
@@ -34,7 +35,7 @@ def build(slug):
     key = slug.replace('/', '-')
     body = open(f'_build/tools/{key}.html', encoding='utf-8').read()
     js = open(f'_build/tools/{key}.js', encoding='utf-8').read() if __import__('os').path.exists(f'_build/tools/{key}.js') else ''
-    extra = '<script src="/health/jszip.min.js" defer></script>\n' if slug == 'clashes' else ''
+    extra = '<script src="/health/jszip.min.js" defer></script>\n' if slug in ('clashes', 'case') else ''
     page = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
