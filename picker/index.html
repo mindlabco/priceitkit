@@ -100,7 +100,7 @@ footer p{margin:6px 0;max-width:75ch}
 
 <section aria-live="polite"><div class="wrap"><div class="wcard" id="wbody"></div><div id="res" hidden></div></div></section>
 
-<div class="wrap"><figure class="demo" id="demo" hidden><video controls preload="none" playsinline poster="demo-poster.jpg" width="1280" height="720"><source src="demo.mp4" type="video/mp4"></video><figcaption>Watch the 1-minute demo: build it, break it, price it.</figcaption></figure></div>
+<div class="wrap"><figure class="demo" id="demo"><video controls preload="none" playsinline poster="demo-poster.jpg" width="1280" height="720"><source src="demo.mp4" type="video/mp4"></video><figcaption>Watch the 1-minute demo: build it, break it, price it.</figcaption></figure></div>
 <div class="pk-next"><a href="/worth/"><span>Have an agent in mind already?<small>Check if it's worth it: hours saved, payback and a plain verdict</small></span><span aria-hidden="true">→</span></a></div>
 <footer><div class="wrap">
  <p class="series"><b>BUILD IT. </b><b>BREAK IT. </b><b>PRICE IT.</b></p>
@@ -253,7 +253,6 @@ document.addEventListener('click',async e=>{
   location.href='/agent/';return}
 });
 document.addEventListener('keydown',e=>{if($('wbody').hidden||/INPUT|TEXTAREA/.test(e.target.tagName))return;const n=+e.key,o=$('wbody').querySelectorAll('.opt');if(n>=1&&n<=o.length)o[n-1].click()});
-fetch('demo.mp4',{method:'HEAD'}).then(r=>{if(r.ok)$('demo').hidden=false}).catch(()=>{});
 wdraw();
 }
 </script>

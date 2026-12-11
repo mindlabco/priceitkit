@@ -148,7 +148,7 @@ footer p{margin:6px 0;max-width:75ch}
  </div>
 </section>
 
-<div class="wrap"><figure class="demo" id="demo" hidden><video controls preload="none" playsinline poster="demo-poster.jpg" width="1280" height="720"><source src="demo.mp4" type="video/mp4"></video><figcaption>Watch the 1-minute demo: build it, break it, price it.</figcaption></figure></div>
+<div class="wrap"><figure class="demo" id="demo"><video controls preload="none" playsinline poster="demo-poster.jpg" width="1280" height="720"><source src="demo.mp4" type="video/mp4"></video><figcaption>Watch the 1-minute demo: build it, break it, price it.</figcaption></figure></div>
 
 <div class="pk-next"><a href="/tracker/"><span>Already live?<small>Track the real hours saved against this estimate, month by month</small></span><span aria-hidden="true">→</span></a></div>
 
@@ -329,7 +329,6 @@ function drawPng(){
 function mode(simple){document.body.classList.toggle('simple',simple);$('mSimple').setAttribute('aria-pressed',simple);$('mDetail').setAttribute('aria-pressed',!simple);try{localStorage.setItem(KEY+'.m',simple?'s':'d')}catch(e){}if(simple){wi=0;wdraw()}else dsync()}
 $('mSimple').onclick=()=>mode(true);$('mDetail').onclick=()=>mode(false);
 let m0='s';try{m0=localStorage.getItem(KEY+'.m')||'s'}catch(e){}
-fetch('demo.mp4',{method:'HEAD'}).then(r=>{if(r.ok)$('demo').hidden=false}).catch(()=>{});
 mode(m0==='s');
 }
 </script>
