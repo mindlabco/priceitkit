@@ -218,13 +218,13 @@ if(!EMB&&ft){
 var NEWS=['/','/lab/','/whats-new/','/guides/','/videos/','/showcase/'].concat(TOOLP);
 if(!EMB&&!FR&&!ES&&!HI&&!ZH&&(NEWS.indexOf(tp)>=0||/^\/guides\//.test(path))&&ft){
  var nw=document.createElement('section');nw.className='pk-news pk-noprint';nw.setAttribute('aria-labelledby','pk-news-h');
- nw.innerHTML='<div><div><b id="pk-news-h">Get new tools by email</b><span>Join The Signal newsletter: new free tools when they launch, plus short Copilot notes. Unsubscribe from any email.</span></div>'+
+ nw.innerHTML='<div><div><b id="pk-news-h">Get new tools by email</b><span>Price It Kit monthly, on the 1st: new free tools, what\'s coming next, Copilot news in plain English and one tip. Unsubscribe in one click.</span></div>'+
   '<form novalidate><label class="pk-vh" for="pk-news-e">Email address</label><input id="pk-news-e" type="email" name="email" autocomplete="email" placeholder="you@work.com" required><button type="submit">Sign me up</button></form><p class="pk-news-m" aria-live="polite"></p></div>';
  var tw2=document.querySelector('.pk-watch')||document.querySelector('.pk-tweak');ft.parentNode.insertBefore(nw,tw2||ft);
  nw.querySelector('form').addEventListener('submit',function(e){e.preventDefault();
   var em=nw.querySelector('input').value.trim(),msg=nw.querySelector('.pk-news-m');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg.textContent='That email doesn\'t look right.';return}
-  var fd=new FormData();fd.append('email',em);msg.textContent='Signing you up…';
+  var fd=new FormData();fd.append('email',em);fd.append('list','pk');msg.textContent='Signing you up…';
   fetch('https://blog.dodhia.co/subscribe.php',{method:'POST',body:fd}).then(function(r){if(!r.ok)throw 0;msg.textContent='You\'re in. Check your inbox for a welcome email.';nw.querySelector('form').reset()})
    .catch(function(){msg.innerHTML='That didn\'t work. You can sign up on <a href="https://blog.dodhia.co">The Signal</a> instead.'});
  });
