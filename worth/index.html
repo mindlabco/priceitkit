@@ -317,7 +317,7 @@ function drawPng(){
  x.fillStyle=col[0];x.font='900 96px Inter,sans-serif';x.fillText(V[r.v][0],60,180);
  x.fillStyle='#17140c';x.font='500 26px Inter,sans-serif';x.fillText(`${fmt(S.people)} people · ${S.mins} min saved each use · ${money(S.run)}/month to run`,60,226);
  const k=[[fmt(r.hours),'hours saved a month'],[money(r.year1Net),'net value in year one'],[paybackText(r),'to pay back the setup'],[isFinite(r.breakEven)?fmt(Math.ceil(r.breakEven)):'–','uses a month to break even']];
- k.forEach((v,i)=>{const X=60+i*275;x.fillStyle='#17140c';x.font='900 44px Inter,sans-serif';let t=v[0];while(x.measureText(t).width>255&&t.length>3)t=t.slice(0,-1);x.fillText(t,X,340);x.fillStyle='#655e4d';x.font='600 22px Inter,sans-serif';x.fillText(v[1],X,376)});
+ k.forEach((v,i)=>{const X=60+i*275;x.fillStyle='#17140c';let fs=44;x.font='900 44px Inter,sans-serif';while(x.measureText(v[0]).width>250&&fs>20){fs-=2;x.font=`900 ${fs}px Inter,sans-serif`}x.fillText(v[0],X,340);x.fillStyle='#655e4d';x.font='600 22px Inter,sans-serif';x.fillText(v[1],X,376)});
  x.fillStyle='#e8e0cc';x.fillRect(60,430,1080,2);
  x.fillStyle='#17140c';x.font='800 24px Inter,sans-serif';x.fillText('Is It Worth It?',60,560);x.fillStyle='#655e4d';x.font='500 22px Inter,sans-serif';x.fillText('Free at priceitkit.com/worth · an estimate, not advice',60,592);
  x.fillStyle='#FF7A1A';x.beginPath();x.arc(1080,568,14,0,7);x.fill();x.fillStyle='#3DDC84';x.beginPath();x.arc(1110,568,14,0,7);x.fill();
