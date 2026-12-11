@@ -226,7 +226,7 @@ if(!EMB&&!FR&&!ES&&!HI&&!ZH&&(NEWS.indexOf(tp)>=0||/^\/guides\//.test(path))&&ft
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg.textContent='That email doesn\'t look right.';return}
   var fd=new FormData();fd.append('email',em);fd.append('list','pk');msg.textContent='Signing you up…';
   fetch('https://blog.dodhia.co/subscribe.php',{method:'POST',body:fd}).then(function(r){if(!r.ok)throw 0;msg.textContent='You\'re in. Check your inbox for a welcome email.';nw.querySelector('form').reset()})
-   .catch(function(){msg.innerHTML='That didn\'t work. You can sign up on <a href="https://blog.dodhia.co">The Signal</a> instead.'});
+   .catch(function(){msg.innerHTML='That didn\'t work. <a href="https://blog.dodhia.co/newsletter/pk/">Sign up here instead</a>.'});
  });
 }
 
