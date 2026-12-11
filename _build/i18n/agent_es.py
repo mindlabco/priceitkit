@@ -26,7 +26,7 @@ T = {
 'Voice, per minute (classic / GenAI / premium)': 'Voz, por minuto (clásica / IA generativa / premium)', 'Not covered here': 'No cubierto aquí',
 'Credit pack: 25,000 credits a month': 'Paquete de créditos: 25.000 créditos al mes', 'Billed annually, no rollover': 'Facturado anualmente, sin acumulación',
 '>Yes<': '>Sí<',
-'An independent community estimate, not a quote and not affiliated with Microsoft. Real bills depend on your agreement, region and fair-use limits; autonomous runs and agents on the Microsoft Copilot harness are always billed. Check the': 'Una estimación comunitaria independiente, no un presupuesto, sin relación con Microsoft. Las facturas reales dependen de tu contrato, región y límites de uso razonable; las ejecuciones autónomas y los agentes en el arnés de Microsoft Copilot siempre se facturan. Consulta las',
+'An independent community estimate, not a quote and not affiliated with or endorsed by Microsoft. Real bills depend on your agreement, region and fair-use limits; autonomous runs and agents on the Microsoft Copilot harness are always billed. Check the': 'Una estimación comunitaria independiente, no un presupuesto, sin relación con Microsoft. Las facturas reales dependen de tu contrato, región y límites de uso razonable; las ejecuciones autónomas y los agentes en el arnés de Microsoft Copilot siempre se facturan. Consulta las',
 '>official rates<': '>tarifas oficiales<', '> and <a': '> y la <a', '>licensing guide<': '>guía de licencias<', 'before you buy. Built by Paras Dodhia': 'antes de comprar. Creado por Paras Dodhia',
 "'People who use it'": "'Personas que lo usan'", "'Monthly active users'": "'Usuarios activos al mes'",
 "'Conversations per person, per month'": "'Conversaciones por persona, al mes'",

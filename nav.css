@@ -212,3 +212,14 @@ html{scroll-padding-top:84px}
 .pk-ask iframe{flex:1;border:0;width:100%}
 html.pk-embed .pk-fb,html.pk-embed .pk-ask-b{display:none!important}
 @media print{.pk-fb,.pk-ask-b{display:none!important}}
+/* Works alongside Microsoft's tools */
+.pk-alongside{font-size:15px;color:var(--mute);max-width:52ch;margin:12px 0 0}
+.pk-deeper{max-width:1120px;margin:32px auto 0;padding:0 clamp(16px,4vw,32px)}
+.pk-deeper>div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 24px}
+.pk-deeper h2{font-size:18px;margin:0 0 4px;letter-spacing:-.01em}
+.pk-deeper p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.pk-deeper ul{margin:0;padding-left:20px}
+.pk-deeper li{margin:6px 0}
+.pk-deeper a{font-weight:600}
+@media print{.pk-deeper{display:none}}
+.pk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

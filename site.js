@@ -253,5 +253,31 @@ if(CLARITY_ID&&!EMB&&/(^|\.)priceitkit\.com$/.test(location.hostname)&&!(navigat
  })(window,document,'clarity','script',CLARITY_ID);
  try{window.clarity('set','site','priceitkit')}catch(e){}
 }
+
+/* ---------- "Go deeper with Microsoft": links each tool to Microsoft's own official tool ---------- */
+(function(){
+ if(d.classList.contains('pk-embed')||FR||ES||HI||ZH)return;
+ var L='https://learn.microsoft.com/microsoft-copilot-studio/';
+ var M={
+  '/agent/':[['Agent usage estimator',L+'agent-usage-estimator'],['FastTrack Agents Cost Calculator','https://microsoft.github.io/FastTrack/r/agents-cost-calculator/']],
+  '/copilot/':[['Microsoft Copilot Dashboard','https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard'],['Copilot Scenario Library','https://adoption.microsoft.com/copilot-scenario-library/']],
+  '/worth/':[['Agent usage estimator',L+'agent-usage-estimator'],['Copilot Studio Kit: Agent Value',L+'guidance/kit-overview']],
+  '/tracker/':[['Copilot Studio Kit: Conversation KPIs and Agent Value',L+'guidance/kit-overview'],['Microsoft Copilot Dashboard','https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard']],
+  '/burn/':[['Copilot Credits and billing rates',L+'requirements-messages-management'],['Agent usage estimator',L+'agent-usage-estimator']],
+  '/testpack/':[['Agent evaluation in Copilot Studio',L+'analytics-agent-evaluation-intro'],['Copilot Studio Kit test automation',L+'guidance/kit-test-capabilities']],
+  '/health/':[['Copilot Studio Kit: Agent Review Tool',L+'guidance/kit-overview'],['Copilot Studio security and governance',L+'guidance/sec-gov-intro']],
+  '/instructions/':[['Copilot Studio Kit: Agent Review Tool',L+'guidance/kit-overview'],['Agent evaluation in Copilot Studio',L+'analytics-agent-evaluation-intro']],
+  '/clashes/':[['Copilot Studio Kit: Agent Review Tool',L+'guidance/kit-overview'],['Agent evaluation in Copilot Studio',L+'analytics-agent-evaluation-intro']],
+  '/knowledge/':[['Knowledge sources summary',L+'knowledge-copilot-studio']],
+  '/picker/':[['Copilot Scenario Library','https://adoption.microsoft.com/copilot-scenario-library/']],
+  '/agent-card/':[['Copilot Studio security and governance',L+'guidance/sec-gov-intro'],['Copilot Studio Kit: Compliance Hub',L+'guidance/kit-overview']]
+ };
+ var links=M[path];if(!links)return;
+ var box=document.createElement('aside');box.className='pk-deeper';box.setAttribute('aria-labelledby','pk-deeper-h');
+ box.innerHTML='<div><h2 id="pk-deeper-h">Go deeper with Microsoft</h2><p>This tool gives you a quick, plain-English answer. Microsoft’s own tools go further:</p><ul>'+
+  links.map(function(l){return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' <span aria-hidden="true">↗</span><span class="pk-sr"> (opens Microsoft’s site)</span></a></li>'}).join('')+'</ul></div>';
+ var foot=document.querySelector('body > footer')||document.querySelector('footer');
+ if(foot)foot.parentNode.insertBefore(box,foot);else if(main)main.appendChild(box);
+})();
 count();if(EMB)count('embed');
 })();
