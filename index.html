@@ -11,8 +11,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://priceitkit.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Cpath d='M9 22l5-5 4 4 6-8' stroke='%233DDC84' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='13' r='3' fill='%23FF7A1A'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/inter.css">
 <link rel="stylesheet" href="/tool.css">
 <link rel="stylesheet" href="/nav.css">
 <script src="/share.js"></script>
@@ -49,6 +49,22 @@
 .labband{margin-top:clamp(48px,7vw,96px);border-radius:28px;padding:clamp(26px,4vw,48px);background:radial-gradient(120% 140% at 0% 0%,var(--gr-soft),transparent 60%),radial-gradient(120% 140% at 100% 100%,var(--or-soft),transparent 60%),var(--panel);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:center}
 @media(max-width:800px){.labband{grid-template-columns:minmax(0,1fr)}}
 .cd{display:flex;gap:10px}.cd div{flex:1;text-align:center;padding:14px 6px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}.cd b{display:block;font-size:34px;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.cd small{color:var(--mute);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.finder{margin-top:clamp(40px,6vw,80px)}
+.fd-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px 28px;align-items:start;padding:clamp(22px,3.5vw,40px);border-radius:28px;background:var(--panel);border:1px solid var(--line)}
+.fd-head{grid-column:1/-1}.fd-head h2{margin:10px 0 4px}
+.fd-form{display:grid;gap:14px}
+.fd-form fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.fd-form legend{font-weight:650;margin-bottom:8px;padding:0}
+.fd-form label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:550;transition:border-color .2s,background .2s}
+.fd-form label:has(input:checked){border-color:#ff8a3d;background:var(--or-soft)}
+.fd-form input{accent-color:#f5813a;margin:0}
+.fd-out{position:sticky;top:96px;display:grid;gap:10px;padding:22px;border-radius:22px;background:radial-gradient(120% 140% at 0% 0%,var(--gr-soft),transparent 60%),radial-gradient(120% 140% at 100% 100%,var(--or-soft),transparent 60%),var(--card);border:1px solid var(--line)}
+.fd-out small{font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gr-ink);font-size:12px}
+.fd-main{display:grid;gap:4px;padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:inherit;transition:transform .2s}
+.fd-main:hover{transform:translateY(-2px)}
+.fd-main b{font-size:20px;letter-spacing:-.02em}.fd-main span{color:var(--mute)}
+.fd-also{margin:0;color:var(--mute);font-size:15px}.fd-also a{color:var(--or-ink);font-weight:600}
+@media (max-width:760px){.fd-in{grid-template-columns:minmax(0,1fr)}.fd-out{position:static}}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#fafafb" media="(prefers-color-scheme: light)">
@@ -81,6 +97,25 @@
   <div class="fl f4"><span class="mock">Trigger clashes</span>
    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px"><i style="aspect-ratio:1;border-radius:6px;background:var(--card)"></i><i style="aspect-ratio:1;border-radius:6px;background:var(--gr-soft)"></i><i style="aspect-ratio:1;border-radius:6px;background:color-mix(in srgb,var(--pk) 70%,var(--panel))"></i><i style="aspect-ratio:1;border-radius:6px;background:var(--gr-soft)"></i><i style="aspect-ratio:1;border-radius:6px;background:var(--gr-soft)"></i><i style="aspect-ratio:1;border-radius:6px;background:var(--card)"></i><i style="aspect-ratio:1;border-radius:6px;background:var(--gr-soft)"></i><i style="aspect-ratio:1;border-radius:6px;background:color-mix(in srgb,var(--pk) 35%,var(--panel))"></i><i style="aspect-ratio:1;border-radius:6px;background:color-mix(in srgb,var(--pk) 70%,var(--panel))"></i><i style="aspect-ratio:1;border-radius:6px;background:var(--gr-soft)"></i><i style="aspect-ratio:1;border-radius:6px;background:var(--card)"></i><i style="aspect-ratio:1;border-radius:6px;background:var(--gr-soft)"></i><i style="aspect-ratio:1;border-radius:6px;background:var(--gr-soft)"></i><i style="aspect-ratio:1;border-radius:6px;background:color-mix(in srgb,var(--pk) 35%,var(--panel))"></i><i style="aspect-ratio:1;border-radius:6px;background:var(--gr-soft)"></i><i style="aspect-ratio:1;border-radius:6px;background:var(--card)"></i></div>
    <div style="margin-top:10px"><span class="tag t-bad">2 clashes</span></div></div>
+ </div>
+</section>
+<section class="wrap finder" id="finder" aria-labelledby="h-finder" data-reveal>
+ <div class="fd-in">
+  <div class="fd-head"><span class="eyebrow" style="--gc:var(--or)"><i></i>30 seconds</span><h2 id="h-finder">Which tool do I need?</h2><p class="muted">Three quick questions. Nothing is saved.</p></div>
+  <form class="fd-form" novalidate>
+   <fieldset><legend>1. Which Copilot?</legend>
+    <label><input type="radio" name="fq1" value="studio" checked> Copilot Studio agents</label>
+    <label><input type="radio" name="fq1" value="m365"> Microsoft 365 Copilot licences</label></fieldset>
+   <fieldset><legend>2. Where are you?</legend>
+    <label><input type="radio" name="fq2" value="plan" checked> Planning</label>
+    <label><input type="radio" name="fq2" value="build"> Building or testing</label>
+    <label><input type="radio" name="fq2" value="live"> Already live</label></fieldset>
+   <fieldset><legend>3. What do you need most?</legend>
+    <label><input type="radio" name="fq3" value="cost" checked> Know the cost</label>
+    <label><input type="radio" name="fq3" value="safe"> Make it safe and right</label>
+    <label><input type="radio" name="fq3" value="value"> Show it's worth it</label></fieldset>
+  </form>
+  <div class="fd-out" aria-live="polite"><small>Start with</small><a class="fd-main" href="/agent/"><b></b><span></span></a><p class="fd-also"></p></div>
  </div>
 </section>
 <section class="wrap grp" id="build" aria-labelledby="h-build">
@@ -190,6 +225,28 @@ document.addEventListener('DOMContentLoaded',function(){
   tick();setInterval(tick,30000);
  }).catch(function(){});
 });
+</script>
+<script>
+(function(){
+ var T={agent:['/agent/','Agent Bill','What your agent will cost each month'],burn:['/burn/','Credit burn','When your Copilot credits run out'],
+  copilot:['/copilot/','Copilot licence','Free Chat or the paid licence?'],tracker:['/tracker/','Tracker','Did it deliver after launch?'],
+  worth:['/worth/','Worth it?','Time saved against the cost'],picker:['/picker/','Use cases','Which agent to build first'],
+  knowledge:['/knowledge/','Knowledge picker','Where your agent should read from'],instructions:['/instructions/','Instructions checker',"Score your agent's instructions"],
+  clashes:['/clashes/','Trigger clashes','Find topics that compete'],testpack:['/testpack/','Test pack','Test questions with answers'],
+  health:['/health/','Health check','Check an exported agent'],card:['/agent-card/','Agent card','Show who runs your agent']};
+ var M={studio:{plan:{cost:['agent','burn'],safe:['knowledge','picker'],value:['picker','worth']},
+  build:{cost:['agent','burn'],safe:['instructions','clashes','testpack'],value:['worth','card']},
+  live:{cost:['burn','agent'],safe:['health','testpack'],value:['tracker','worth']}},
+  m365:{plan:{cost:['copilot','worth'],safe:['knowledge','copilot'],value:['copilot','worth']},
+  build:{cost:['copilot','worth'],safe:['knowledge','copilot'],value:['worth','copilot']},
+  live:{cost:['copilot','tracker'],safe:['copilot','tracker'],value:['tracker','worth']}}};
+ var f=document.querySelector('.fd-form');if(!f)return;var o=document.querySelector('.fd-out');
+ function v(n){return f.querySelector('input[name='+n+']:checked').value}
+ function show(){var r=M[v('fq1')][v('fq2')][v('fq3')],m=T[r[0]],a=o.querySelector('.fd-main');
+  a.href=m[0];a.querySelector('b').textContent=m[1]+' →';a.querySelector('span').textContent=m[2];
+  var al=o.querySelector('.fd-also');al.textContent='';if(r.length>1){al.append('Then try ');r.slice(1).forEach(function(k,i){if(i)al.append(i===r.length-2?' and ':', ');var x=document.createElement('a');x.href=T[k][0];x.textContent=T[k][1];al.append(x)});if(!/\?$/.test(T[r[r.length-1]][1]))al.append('.')}}
+ f.addEventListener('change',show);show();
+})();
 </script>
 </body>
 </html>

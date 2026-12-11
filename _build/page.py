@@ -48,8 +48,8 @@ def build(slug):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://priceitkit.com/{slug}/">
 <link rel="icon" href="{FAV}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/inter.css">
 <link rel="stylesheet" href="/tool.css">
 <link rel="stylesheet" href="/nav.css">
 <script src="/share.js"></script>

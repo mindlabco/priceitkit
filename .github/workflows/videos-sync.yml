@@ -20,7 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Update the video list and thumbnails
-        run: python3 _build/videos_sync.py
+        run: |
+          pip install --quiet pillow || true
+          python3 _build/videos_sync.py
       - name: Save and publish
         env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
         run: |

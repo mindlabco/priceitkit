@@ -30,10 +30,22 @@ def blurb(desc):
             return s[:220]
     return ''
 
+def webp(path):
+    """Same picture in a lighter file format, for faster pages. Pixels are not changed."""
+    out = path[:-4] + '.webp'
+    if os.path.exists(out):
+        return
+    try:
+        from PIL import Image
+        Image.open(path).save(out, 'WEBP', quality=82, method=6)
+    except Exception:
+        pass
+
 def thumb(vid, k):
     os.makedirs('img/yt', exist_ok=True)
     path = f'img/yt/{vid}.jpg'
     if os.path.exists(path):
+        webp(path)
         return True
     names = ['oardefault', 'hqdefault'] if k in ('short', 'tip') else ['maxresdefault', 'hqdefault']
     for n in names:
@@ -41,6 +53,7 @@ def thumb(vid, k):
             data = get(f'https://i.ytimg.com/vi/{vid}/{n}.jpg')
             if len(data) > 2000:
                 open(path, 'wb').write(data)
+                webp(path)
                 return True
         except Exception:
             pass

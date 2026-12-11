@@ -1,0 +1,34 @@
+name: Save usage numbers
+# Once a day, copy the public totals from blog.dodhia.co/pk/stats.php into the "stats" branch,
+# so the monthly MVP report always has a saved copy. Uses a separate branch so the site isn't rebuilt.
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the numbers
+        run: |
+          curl -fsS --max-time 30 https://blog.dodhia.co/pk/stats.php -o latest.json
+          python3 -c "import json;d=json.load(open('latest.json'));assert 'total' in d"
+      - name: Save to the stats branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --quiet --depth 1 --branch stats "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" s 2>/dev/null || {
+            git clone --quiet --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" s
+            cd s && git checkout --orphan stats && git rm -rfq . && cd ..
+          }
+          mkdir -p s/daily
+          cp latest.json s/latest.json
+          cp latest.json "s/daily/$(date -u +%F).json"
+          cd s
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -qm "Usage numbers $(date -u +%F)"
+          git push -q origin stats

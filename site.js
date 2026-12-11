@@ -102,6 +102,55 @@ if(TOOLP.indexOf(tp)>=0&&ft){var tw=document.createElement('p');tw.className='pk
  tw.firstChild.textContent=(FR?'Une idée pour améliorer cet outil ? Demander un changement':ES?'¿Algo que mejorar en esta herramienta? Pedir un cambio':HI?'इस टूल में कुछ बदलना है? बदलाव माँगें':ZH?'想改进这个工具？提出修改':'Something to change on this tool? Ask for a tweak')+' →';
  ft.parentNode.insertBefore(tw,ft)}
 
+/* ---------- real tool use (counted once per visit, anonymous) ----------
+   A visit counts as "used" after two changes to the tool's own fields, or one press of one of its buttons.
+   Menus, share/PDF, the newsletter and the feedback box do not count. */
+if(TOOLP.indexOf(tp)>=0&&!EMB){
+ var used=false,edits=0,skip='.pk-nav,.pk-fb,.pk-news,.pk-tweak,.pk-watch,.pk-blogban,footer,.pk-ask';
+ function mark(){if(used)return;used=true;count('use')}
+ document.addEventListener('change',function(e){if(used||e.target.closest(skip))return;if(++edits>=2)mark()},true);
+ document.addEventListener('click',function(e){if(used)return;var t=e.target.closest('button,[role=button],input[type=submit],input[type=file]');if(!t||t.closest(skip))return;mark()},true);
+ document.addEventListener('drop',function(e){if(!e.target.closest(skip))mark()},true);
+}
+
+/* ---------- "Was this useful?" on every tool ---------- */
+if(TOOLP.indexOf(tp)>=0&&ft&&!EMB){
+ var FT=FR?['Cet outil vous a-t-il été utile ?','Oui','Pas vraiment','Merci !','Qu\'est-ce qui le rendrait meilleur ? (facultatif)','Envoyer','Merci, c\'est envoyé.','Une phrase ou deux, au moins 10 caractères.','Ça n\'a pas marché. Réessayez plus tard.']:
+  ES?['¿Te ha sido útil esta herramienta?','Sí','No mucho','¡Gracias!','¿Qué la mejoraría? (opcional)','Enviar','Gracias, enviado.','Una o dos frases, al menos 10 caracteres.','No funcionó. Inténtalo más tarde.']:
+  HI?['क्या यह टूल काम का था?','हाँ','ज़्यादा नहीं','धन्यवाद!','इसे बेहतर क्या बनाएगा? (वैकल्पिक)','भेजें','धन्यवाद, भेज दिया।','एक-दो वाक्य, कम से कम 10 अक्षर।','नहीं हो पाया। बाद में फिर कोशिश करें।']:
+  ZH?['这个工具有用吗？','有用','不太有用','谢谢！','怎样能让它更好？（可选）','发送','谢谢，已发送。','写一两句，至少 10 个字符。','发送失败，请稍后再试。']:
+  ['Was this tool useful?','Yes','Not really','Thanks!','What would make it better? (optional)','Send','Thanks, sent. It goes to the Lab.','A sentence or two, at least 10 characters.','That didn\'t go through. Please try again later.'];
+ var fb=document.createElement('section');fb.className='pk-fb pk-noprint';fb.setAttribute('aria-labelledby','pk-fb-h');
+ fb.innerHTML='<div><b id="pk-fb-h"></b><span class="pk-fb-b"><button type="button" data-v="up"><span aria-hidden="true">👍</span> <i></i></button><button type="button" data-v="down"><span aria-hidden="true">👎</span> <i></i></button></span>'+
+  '<form class="pk-fb-f" hidden novalidate><label for="pk-fb-t"></label><textarea id="pk-fb-t" rows="3" maxlength="1000"></textarea><button type="submit"></button><p class="pk-fb-m" aria-live="polite"></p></form></div>';
+ fb.querySelector('b').textContent=FT[0];var bs=fb.querySelectorAll('.pk-fb-b button');bs[0].querySelector('i').textContent=FT[1];bs[1].querySelector('i').textContent=FT[2];
+ var fm=fb.querySelector('form');fm.querySelector('label').textContent=FT[4];fm.querySelector('button').textContent=FT[5];
+ var KEY='pk.fb.'+path,t0=Date.now(),vote=null;try{vote=localStorage.getItem(KEY)}catch(e){}
+ function voted(v){fb.classList.add('done');bs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===v?'true':'false');x.disabled=true});fb.querySelector('b').textContent=FT[3]}
+ if(vote)voted(vote);
+ bs.forEach(function(x){x.addEventListener('click',function(){var v=x.dataset.v;count(v);try{localStorage.setItem(KEY,v)}catch(e){}voted(v);fb.querySelector('b').textContent=FT[3];fm.hidden=false;fm.querySelector('textarea').focus()})});
+ fm.addEventListener('submit',function(e){e.preventDefault();var t=fm.querySelector('textarea').value.trim(),m=fm.querySelector('.pk-fb-m');
+  if(t.length<10){m.textContent=FT[7];return}
+  m.textContent='…';var v=null;try{v=localStorage.getItem(KEY)}catch(e){}
+  fetch('https://blog.dodhia.co/pk/lab.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'tweak',tool:tp,title:'Feedback: '+(v==='down'?'not useful':'useful'),what:t,ms:Math.max(Date.now()-t0,4000)})})
+   .then(function(r){if(!r.ok)throw 0;m.textContent=FT[6];fm.querySelector('textarea').disabled=true;fm.querySelector('button').disabled=true})
+   .catch(function(){m.textContent=FT[8]});
+ });
+ var tw3=document.querySelector('.pk-tweak');ft.parentNode.insertBefore(fb,tw3||ft);
+}
+
+/* ---------- "Ask Price It Kit" helper (Copilot Studio web chat) ----------
+   Shown only once ASK_URL is set to the agent's published web-chat link. */
+var ASK_URL='';
+if(ASK_URL&&/^https:\/\//.test(ASK_URL)&&!EMB&&!FR&&!ES&&!HI&&!ZH){
+ var ab=document.createElement('button');ab.type='button';ab.className='pk-ask-b pk-noprint';ab.innerHTML='<span aria-hidden="true">💬</span> Ask Price It Kit';
+ var dl=document.createElement('dialog');dl.className='pk-ask';dl.setAttribute('aria-label','Ask Price It Kit');
+ dl.innerHTML='<div class="pk-ask-h"><b>Ask Price It Kit</b><button type="button" aria-label="Close">✕</button></div><p>An AI helper built in Copilot Studio. Answers can be wrong: check them against the tools. Don\'t share personal or company details.</p>';
+ b.appendChild(ab);b.appendChild(dl);
+ ab.addEventListener('click',function(){if(!dl.querySelector('iframe')){var f=document.createElement('iframe');f.src=ASK_URL;f.title='Ask Price It Kit chat';dl.appendChild(f)}dl.showModal();count('ask')});
+ dl.querySelector('.pk-ask-h button').addEventListener('click',function(){dl.close()});
+}
+
 /* ---------- click-to-play YouTube player ---------- */
 document.addEventListener('click',function(e){
  var f=e.target.closest('.ytf');if(!f)return;
@@ -113,10 +162,10 @@ document.addEventListener('click',function(e){
  w.appendChild(fr);f.replaceWith(w);count('play');
 });
 window.pkYT=function(v,big){
- var vert=v.kind!=='episode',src=v.thumb?'/img/yt/'+v.id+'.jpg':'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg';
+ var vert=v.kind!=='episode',src=v.thumb?'/img/yt/'+v.id+'.webp':'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg';
  var b=document.createElement('button');b.type='button';b.className='ytf'+(vert?' v':'');b.dataset.yt=v.id;b.dataset.title=v.title;
  b.setAttribute('aria-label','Play video: '+v.title);
- var im=document.createElement('img');im.src=src;if(v.thumb)im.onerror=function(){im.onerror=null;im.src='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg'};im.alt='';im.loading=big?'eager':'lazy';im.decoding='async';
+ var im=document.createElement('img');im.src=src;if(v.thumb)im.onerror=function(){if(/\.webp$/.test(im.src)){im.src='/img/yt/'+v.id+'.jpg';return}im.onerror=null;im.src='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg'};im.alt='';im.loading=big?'eager':'lazy';im.decoding='async';
  var p=document.createElement('span');p.className='ytp';p.setAttribute('aria-hidden','true');
  b.appendChild(im);b.appendChild(p);return b;
 };
