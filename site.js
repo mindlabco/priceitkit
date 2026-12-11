@@ -95,7 +95,7 @@ if(RATES[rk]&&h1&&!document.querySelector('.pk-badge')){var bd=document.createEl
  var wrap=document.createElement('div');wrap.appendChild(bd);h1.parentNode.insertBefore(wrap,h1.nextSibling)}
 
 /* ---------- "ask for a tweak" link on every tool ---------- */
-var TOOLP=['/copilot/','/agent/','/worth/','/burn/','/tracker/','/picker/','/knowledge/','/charity/','/agent-card/','/health/','/instructions/','/clashes/','/testpack/'];
+var TOOLP=['/copilot/','/agent/','/worth/','/case/','/burn/','/tracker/','/picker/','/knowledge/','/charity/','/agent-card/','/health/','/instructions/','/clashes/','/testpack/'];
 var tp=/^\/copilot\//.test(path)?'/copilot/':/^\/agent\//.test(path)?'/agent/':path,ft=document.querySelector('footer');
 if(TOOLP.indexOf(tp)>=0&&ft){var tw=document.createElement('p');tw.className='pk-tweak pk-noprint';
  tw.innerHTML='<a href="/lab/?tool='+encodeURIComponent(tp)+'#tweak"></a>';

@@ -21,6 +21,7 @@ I = {  # small line icons, 24x24
  'worth':'<path d="M12 4v16M6 20h12M4 8h16"/><path d="M4 8l-2 5h4zM20 8l-2 5h4z"/>',
  'burn':'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
  'tracker':'<path d="M4 18l5-5 4 3 7-9"/>',
+ 'case':'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
 }
 TOOLS = {
  'build':[('/picker/','picker','Use cases','Which agent to build first',0),
@@ -35,6 +36,7 @@ TOOLS = {
           ('/agent/','agent','Agent cost','Monthly cost of one agent',0),
           ('/worth/','worth','Worth it?','Time saved against the cost',0),
           ('/burn/','burn','Credit burn','When your credits run out',1),
+          ('/case/','case','Business case','A short case to get it approved',1),
           ('/tracker/','tracker','Tracker','Did it deliver after launch?',0),
           ('/copilot/report.html','worth','Spend report','What teams like yours spend',0)],
 }

@@ -8,7 +8,7 @@ window.PK_KEYS=function(p){
   '/worth/':['worth.v1','worth.v1.m','agentbill.v1.result'],
   '/picker/':['picker.v1'],'/testpack/':['testpack.v1'],'/tracker/':['pik.tracker.v1'],
   '/agent-card/':['pk-agent-card-v1'],'/charity/':['pik.charity'],
-  '/instructions/':['pk.instr.v1'],'/clashes/':['pk.clash.v1'],'/burn/':['pk.burn.v1'],'/knowledge/':['pk.know.v1']})[p]||[];
+  '/instructions/':['pk.instr.v1'],'/clashes/':['pk.clash.v1'],'/burn/':['pk.burn.v1'],'/case/':['case.v1','worth.v1','agentbill.v1.result'],'/knowledge/':['pk.know.v1']})[p]||[];
 };
 /* Runs first, in <head>: applies display settings before paint, and unpacks a shared result link.
    A shared link looks like /agent/#pk=<compressed answers>. Only this page's own keys are accepted.
