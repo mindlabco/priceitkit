@@ -1,7 +1,7 @@
 /* Price It Kit service worker: makes the site installable and usable offline.
    Pages: network first, falling back to the saved copy. Files: saved copy first, refreshed in the background.
    Only this site's own files are stored; nothing from other sites. */
-const V = 'pk-v2';
+const V = 'pk-v3';
 const CORE = ['/', '/nav.css', '/tool.css', '/site.js', '/share.js', '/agent/', '/copilot/', '/burn/', '/offline.html'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
