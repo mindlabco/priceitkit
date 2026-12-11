@@ -20,6 +20,16 @@ def kind(title, link):
         return 'tip' if re.search(r'Copilot Tip \d+/365', title) else 'short'
     return 'episode'
 
+def blurb(desc):
+    # The first real sentence of the description, without links or "Subscribe..." lines.
+    t = re.sub(r'[^.:!?\n]*:\s*https?://\S+', ' ', desc)
+    t = re.sub(r'https?://\S+', ' ', t)
+    t = re.sub(r'\s+', ' ', t).strip()
+    for s in re.split(r'(?<=[.!?])\s+', t):
+        if len(s) > 25 and not re.match(r'(All episodes|Subscribe|Free solution|Full build)', s):
+            return s[:220]
+    return ''
+
 def thumb(vid, k):
     os.makedirs('img/yt', exist_ok=True)
     path = f'img/yt/{vid}.jpg'
@@ -51,7 +61,7 @@ def main():
         stats = g.find('m:community/m:statistics', NS) if g is not None else None
         v = items.get(vid, {})
         v.update({'id': vid, 'title': title, 'kind': kind(title, link), 'published': e.find('a:published', NS).text[:10],
-                  'blurb': re.split(r'(?<=[.!?])\s', desc.strip(), maxsplit=1)[0][:220],
+                  'blurb': blurb(desc),
                   'views': int(stats.get('views')) if stats is not None else v.get('views', 0)})
         items[vid] = v
     for vid in SEED:
