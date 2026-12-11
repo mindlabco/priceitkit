@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instructions Checker: score your Copilot Studio agent instructions</title>
+<meta name="description" content="Paste your Copilot Studio agent instructions and get a score, plain fixes and a cleaner skeleton. Free, runs in your browser.">
+<meta property="og:title" content="Instructions Checker: score your Copilot Studio agent instructions">
+<meta property="og:description" content="Paste your Copilot Studio agent instructions and get a score, plain fixes and a cleaner skeleton. Free, runs in your browser.">
+<meta property="og:image" content="https://priceitkit.com/og/instructions.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://priceitkit.com/instructions/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Cpath d='M9 22l5-5 4 4 6-8' stroke='%233DDC84' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='13' r='3' fill='%23FF7A1A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tool.css">
+<link rel="stylesheet" href="/nav.css">
+<script src="/share.js"></script>
+<script src="/site.js" defer></script>
+</head>
+<body>
+<nav class="pk-nav" aria-label="Site"><a class="pk-home" href="/"><span class="pk-dot"></span>Price It Kit</a><div class="pk-menu" id="pk-menu"><div class="pk-g" style="--gc:#3cc47d"><button class="pk-gb" type="button" aria-expanded="false" aria-controls="pk-p-build"><i></i>Build it</button><div class="pk-panel" id="pk-p-build"><a href="/picker/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h7"/><circle cx="19" cy="17" r="3"/></svg></span><b>Use cases</b><small>Which agent to build first</small></a><a href="/knowledge/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h5"/></svg></span><b>Knowledge picker<span class="pk-new">New</span></b><small>Where your agent should read from</small></a><a href="/charity/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.7-7 10-7 10z"/></svg></span><b>Charity kit</b><small>A free helper agent for a charity</small></a><a href="/agent-card/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="11" r="2"/><path d="M14 10h4M14 14h3"/></svg></span><b>Agent card</b><small>Show who runs your agent</small></a></div></div><div class="pk-g" style="--gc:#f0438a"><button class="pk-gb" type="button" aria-expanded="false" aria-controls="pk-p-break"><i></i>Break it</button><div class="pk-panel" id="pk-p-break"><a href="/health/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 3-7 2 2h3"/></svg></span><b>Health check</b><small>Check an exported agent</small></a><a href="/instructions/" aria-current="page"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Instructions checker<span class="pk-new">New</span></b><small>Score your agent&#x27;s instructions</small></a><a href="/clashes/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/><circle cx="12" cy="12" r="9"/></svg></span><b>Trigger clashes<span class="pk-new">New</span></b><small>Find topics that compete</small></a><a href="/testpack/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L5 19a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-5-10V3"/></svg></span><b>Test pack</b><small>Test questions with answers</small></a></div></div><div class="pk-g" style="--gc:#ff8a3d"><button class="pk-gb" type="button" aria-expanded="false" aria-controls="pk-p-price"><i></i>Price it</button><div class="pk-panel" id="pk-p-price"><a href="/copilot/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 11l2 2 4-4"/></svg></span><b>Copilot licence</b><small>Free Chat or the paid licence?</small></a><a href="/agent/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.3-1.5L14.3 21 12 19.5 9.7 21l-2.4-1.5L5 21z"/><path d="M9 8h6M9 12h6"/></svg></span><b>Agent cost</b><small>Monthly cost of one agent</small></a><a href="/worth/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12M4 8h16"/><path d="M4 8l-2 5h4zM20 8l-2 5h4z"/></svg></span><b>Worth it?</b><small>Time saved against the cost</small></a><a href="/burn/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg></span><b>Credit burn<span class="pk-new">New</span></b><small>When your credits run out</small></a><a href="/tracker/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-5 4 3 7-9"/></svg></span><b>Tracker</b><small>Did it deliver after launch?</small></a></div></div><a class="pk-gb pk-lab" href="/lab/"><i style="background:#3cc47d"></i>Lab</a><div class="pk-disp"><button type="button" data-act="theme" aria-pressed="false">Dark mode</button><button type="button" data-act="contrast" aria-pressed="false">More contrast</button></div></div><div class="pk-tools"><button class="pk-tb" type="button" data-act="share" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="pk-lbl">Share</span></button><button class="pk-tb" type="button" data-act="pdf" aria-label="PDF" title="PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-2"/><path d="M6 14h12v7H6z"/></svg><span class="pk-lbl">PDF</span></button><button class="pk-tb" type="button" data-act="theme" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button><button class="pk-tb" type="button" data-act="contrast" aria-pressed="false" aria-label="More contrast" title="More contrast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><a class="pk-cta" href="/agent/">Price my agent</a><button class="pk-tb pk-burger" type="button" aria-expanded="false" aria-controls="pk-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button></div></nav>
+<main>
+<section class="wrap hero">
+ <span class="eyebrow" style="--gc:var(--pk)"><i></i>Break it · Instructions checker</span>
+ <h1>Are your agent's instructions <span class="pk-grad">clear enough?</span></h1>
+ <p class="lede">Paste the instructions from your Copilot Studio agent. You get a score, what's missing, and text you can paste back in to fix it.</p>
+ <ul class="pk-checks"><li>Free</li><li>No sign-up</li><li>Your text never leaves your browser</li></ul>
+</section>
+
+<section class="wrap">
+ <div class="grid2" style="align-items:start">
+  <div class="panel" data-reveal>
+   <label class="lab" for="txt">Your agent's instructions</label>
+   <p class="muted" style="margin:-4px 0 12px;font-size:15px">In Copilot Studio: open your agent, then <b>Overview</b>, then <b>Instructions</b>. Copy all of it.</p>
+   <textarea id="txt" spellcheck="true" placeholder="You are the HR helper for…"></textarea>
+   <div style="margin-top:14px">
+    <div class="row" style="justify-content:space-between;font-size:14px;font-weight:600"><span id="cc">0 of 8,000 characters</span><span id="cw" class="muted">0 words</span></div>
+    <div class="meter" id="cm" style="margin-top:8px"><i style="width:0"></i></div>
+   </div>
+   <div class="row" style="margin-top:18px">
+    <button class="btn ghost" type="button" id="exWeak">Try a weak example</button>
+    <button class="btn ghost" type="button" id="exGood">Try a strong example</button>
+    <button class="btn ghost" type="button" id="clr">Clear</button>
+   </div>
+  </div>
+
+  <div class="panel" data-reveal style="--d:.08s" aria-live="polite">
+   <div id="empty" class="muted" style="text-align:center;padding:40px 10px">
+    <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><path d="M45 60l10 10 22-22" fill="none" stroke="var(--line)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p>Paste instructions on the left, or try an example. The check runs as you type.</p>
+   </div>
+   <div id="res" class="hidden">
+    <div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+     <svg width="132" height="132" viewBox="0 0 132 132" role="img" aria-labelledby="scoreLbl" style="flex:none">
+      <circle cx="66" cy="66" r="54" fill="none" stroke="var(--card)" stroke-width="14"/>
+      <circle id="ring" cx="66" cy="66" r="54" fill="none" stroke="var(--gr)" stroke-width="14" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3" transform="rotate(-90 66 66)" style="transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1),stroke .4s"/>
+      <text x="66" y="74" text-anchor="middle" font-size="34" font-weight="700" fill="currentColor" id="scoreTxt">0</text>
+     </svg>
+     <div>
+      <span class="tag" id="grade">Checking</span>
+      <h2 id="scoreLbl" style="margin:8px 0 4px;font-size:26px">Score</h2>
+      <p class="muted" id="sumLine" style="margin:0"></p>
+     </div>
+    </div>
+    <div id="list" style="margin-top:18px"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap section" id="fixWrap" hidden>
+ <div class="soft" data-reveal>
+  <div class="row" style="justify-content:space-between">
+   <div><h2 style="margin:0">Paste these in to fix it</h2><p class="muted" style="margin:6px 0 0">Add these sections to the end of your instructions. Fill in the <b>[BRACKETS]</b> first.</p></div>
+   <button class="btn primary" type="button" id="copyFix">Copy the fixes</button>
+  </div>
+  <pre class="fix" id="fixTxt" style="margin-top:18px;font-size:14px;max-height:420px;overflow:auto"></pre>
+ </div>
+</section>
+
+<section class="wrap section faq" style="padding-top:0">
+ <h2 data-reveal>What this checks</h2>
+ <details><summary>The 8,000-character limit</summary><p>Copilot Studio allows up to 8,000 characters of instructions for an agent. Longer text won't save. Shorter is usually better: put long reference material, like policies, in knowledge sources instead.</p></details>
+ <details><summary>The four things every agent needs</summary><p>Who the agent is and who it helps, what it will and won't answer, what to do when it doesn't know, and how someone gets a real person. Agents missing these guess, wander off topic or make things up.</p></details>
+ <details><summary>Risky content</summary><p>Leftover placeholders like [NAME], passwords, keys and secret links. Anything in instructions can end up in an answer, so secrets never belong there.</p></details>
+ <details><summary>Wording that confuses the model</summary><p>Vague words ("etc.", "if needed", "try to"), rules that contradict each other, and SHOUTING in capitals. Clear, calm, specific sentences work better.</p></details>
+ <details><summary>Is this the same as testing my agent?</summary><p>No. This reads the text only. To see how the agent really behaves, build a <a href="/testpack/">test pack</a> and run it in Copilot Studio.</p></details>
+</section>
+
+<div class="pk-next"><a href="/testpack/"><span>Now test it for real<small>Get test questions with expected answers that import into Copilot Studio</small></span><span aria-hidden="true">→</span></a></div>
+
+</main>
+<footer class="f"><div class="wrap">
+ <p><b style="color:var(--ink)">BUILD IT. <span style="color:var(--or)">BREAK IT.</span> <span style="color:var(--gr)">PRICE IT.</span></b></p>
+ <p>An independent community tool, not affiliated with Microsoft. Limits and prices come from Microsoft's published pages and can change; check them before you rely on them. Made by Paras Dodhia · <a href="https://blog.dodhia.co">The Signal</a>.</p>
+ <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/mindlabco/priceitkit">Source code</a></p>
+ <p class="pk-tm" style="font-size:12px;opacity:.8;margin-top:6px">Microsoft, Copilot and Copilot Studio are trademarks of the Microsoft group of companies. Price It Kit is an independent community project.</p>
+</div></footer>
+<script>
+(function(){
+'use strict';
+var KEY='pk.instr.v1',LIMIT=8000,$=function(id){return document.getElementById(id)};
+var txt=$('txt');
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+
+var FIX={
+ role:'## Role\nYou are the [AGENT NAME] for [ORGANIZATION]. Your job is to help [WHO] with [WHAT].',
+ audience:'## Who you help\nYou help [employees / customers / volunteers] who [their situation, for example "are new to the company"].',
+ scope:'## What you help with\nOnly answer questions about [TOPIC 1], [TOPIC 2] and [TOPIC 3].\nIf a question is about anything else, say kindly that it is outside what you can help with, and suggest where to go.',
+ fallback:'## When you don\'t know\nIf the answer is not in your knowledge sources, say you don\'t know. Never guess or make up policies, prices, dates, names or links.',
+ handoff:'## Getting a person\nIf someone asks for a person, seems upset, or the matter is urgent, give them [CONTACT: email, phone or link] and tell them a person will help.',
+ sources:'## Where answers come from\nAnswer only from the knowledge sources added to this agent. Include a link to the source when you can.',
+ tone:'## Tone\nWrite in plain, friendly language. Use short sentences. Avoid jargon and explain any term you must use.',
+ format:'## Answer format\nKeep answers under 120 words. Use numbered steps for how-to answers. End with one short follow-up question only if it helps.',
+ privacy:'## Privacy\nNever ask for passwords, card numbers or government ID numbers. If someone shares one, tell them not to, and don\'t repeat it.'
+};
+var CORE={role:1,scope:1,fallback:1,handoff:1};
+
+function run(t){
+ var n=t.length,words=(t.match(/\S+/g)||[]).length,R=[];
+ function add(id,st,title,msg,fix){R.push({id:id,st:st,title:title,msg:msg,fix:fix})}
+ // length
+ if(n>LIMIT)add('len','bad','Too long to save','It is '+(n-LIMIT).toLocaleString()+' characters over the 8,000 limit. Copilot Studio will not save it. Move reference material, like policy text, into a knowledge source.');
+ else if(n>5000)add('len','warn','Long','At '+n.toLocaleString()+' characters it fits, but long instructions are easier for the model to half-follow. Keep rules here and move reference facts into knowledge.');
+ else if(n<250)add('len','warn','Very short','The agent will have to guess a lot. Add the sections below.');
+ else add('len','ok','Good length',n.toLocaleString()+' characters, well inside the 8,000 limit.');
+ function has(re){return re.test(t)}
+ var checks=[
+  ['role',/\b(you are|you're|your (job|role|purpose|goal) is|act as|you (help|assist|support|answer))\b/i,'Says who the agent is','No sentence tells the agent who it is or what its job is.'],
+  ['audience',/\b(users?|employees?|staff|colleagues|customers?|visitors?|members?|students?|clients?|volunteers?|patients?|residents?|donors?|people who)\b/i,'Says who it helps','It doesn\'t say who will be asking the questions.'],
+  ['scope',/(only (answer|help|respond|discuss|talk)|out of scope|outside (of )?(your|the) scope|(do not|don't|never) (answer|help with|discuss|give)|not (able|allowed) to help|stay on topic|limited to|politely decline|decline)/i,'Sets what it won\'t answer','Nothing tells it what is off limits, so it will try to answer anything.'],
+  ['fallback',/(if you (don't|do not|can't|cannot) (know|find)|if (the )?answer is(n't| not)|not sure|unsure|say (that )?you (don't|do not) know|(never|don't|do not) (guess|make up|invent|speculate))/i,'Says what to do when it doesn\'t know','Without this, agents tend to guess. That is how wrong answers happen.'],
+  ['handoff',/\b(contact|e-?mail|phone|call|human|real person|a person|escalate|hand ?off|transfer|help ?desk|service desk|ticket|support team)\b/i,'Gives a way to reach a person','There is no route to a real person when the agent can\'t help.'],
+  ['sources',/\b(knowledge|documents?|sources?|cite|citations?|link to|based on|use only|handbook|policy|policies|website)\b/i,'Points to where answers come from','It doesn\'t say to answer from your knowledge sources.'],
+  ['tone',/\b(tone|friendly|warm|plain (english|language|words)|simple (words|language)|professional|polite|empathetic|kind|calm|jargon)\b/i,'Sets a tone','No tone is set, so replies may feel robotic or inconsistent.'],
+  ['format',/\b(bullets?|bullet points|steps|numbered|sentences|paragraphs?|short answers?|under \d+ words|table|list|words or fewer)\b/i,'Sets an answer format','No length or format is set, so answers may be long walls of text.'],
+  ['privacy',/(personal (data|information|details)|passwords?|confidential|sensitive|private|PII|card numbers?|ID numbers?|health information|(don't|do not|never) (ask|share|store))/i,'Covers private information','It doesn\'t say what to do with passwords or personal details.']
+ ];
+ checks.forEach(function(c){
+  if(has(c[1]))add(c[0],'ok',c[2],'Found.');
+  else add(c[0],CORE[c[0]]?'bad':'warn',c[2].replace(/^Says|^Sets|^Points|^Gives|^Covers/,function(w){return{Says:'Doesn\'t say',Sets:'Doesn\'t set',Points:'Doesn\'t point',Gives:'No way',Covers:'Doesn\'t cover'}[w]}).replace(/^No way a way/,'No way'),c[3],FIX[c[0]]);
+ });
+ // risky content
+ var ph=t.match(/\[[A-Z][A-Z0-9 _\/-]{2,}\]|\{\{[^}]+\}\}|\b(TODO|TBD|XXX|FIXME)\b|lorem ipsum/g);
+ if(ph)add('ph','bad','Leftover placeholders','Fill these in before you publish: '+uniq(ph).slice(0,6).join(', ')+'.');
+ var sec=t.match(/(api[_ -]?key|client[_ -]?secret|password|token)\s*[:=]\s*\S{6,}|\bsk-[A-Za-z0-9]{16,}|\beyJ[A-Za-z0-9_-]{20,}|https?:\/\/\S*[?&](sig|token|key|code)=\S{8,}/i);
+ if(sec)add('sec','bad','Looks like a secret','Something that looks like a password, key or secret link is in the text. Remove it: anything in instructions can end up in an answer.');
+ // wording
+ var vague=t.match(/\b(etc\.?|and so on|as appropriate|if needed|when necessary|try to|maybe|somehow|various|stuff|things like that|and more)(?=\W|$)/gi)||[];
+ if(vague.length>=3)add('vague','warn','Vague words','Found '+vague.length+': '+uniq(vague.map(function(v){return'"'+v.toLowerCase()+'"'})).slice(0,6).join(', ')+'. Say exactly what you mean instead.');
+ else add('vague','ok','Specific wording','Few vague words.');
+ var caps=(t.match(/\b[A-Z]{5,}\b/g)||[]).filter(function(w){return!/^(HTTPS?|ADHD|EMAIL)$/.test(w)}),bang=(t.match(/!{2,}/g)||[]).length;
+ if(caps.length>=3||bang)add('shout','warn','Shouting','Capitals and exclamation marks don\'t make a rule stronger. Write it calmly and say why it matters.');
+ var C=[[/be (brief|concise|short)/i,/be (detailed|thorough|comprehensive)/i,'"be brief" and "be detailed"'],[/always ask/i,/never ask/i,'"always ask" and "never ask"'],[/only (use|answer from) (the |your )?(knowledge|documents|sources)/i,/(use|from) (your own|general) knowledge/i,'"only use the knowledge sources" and "use general knowledge"'],[/always use emojis?/i,/(never|don't|do not) use emojis?/i,'"always use emoji" and "never use emoji"']];
+ var con=C.filter(function(c){return c[0].test(t)&&c[1].test(t)});
+ if(con.length)add('con','warn','Rules that contradict','These pull against each other: '+con.map(function(c){return c[2]}).join('; ')+'. Keep one, or say when each applies.');
+ var lines=t.split(/\n/).filter(function(l){return/^\s*(#|[-*•]|\d+[.)])\s/.test(l)}).length;
+ if(n>1500&&lines<3)add('struct','warn','One big block','Break it up with short headings like "Role", "Scope" and "When you don\'t know" so each rule is easy to find.');
+ // score
+ var s=100;R.forEach(function(r){if(r.st==='bad')s-=(r.id==='len'||r.id==='sec')?30:(CORE[r.id]?14:15);else if(r.st==='warn')s-=6});
+ s=Math.max(0,Math.min(100,s));if(n>LIMIT)s=Math.min(s,35);
+ return{n:n,words:words,R:R,score:s};
+}
+function uniq(a){return a.filter(function(v,i){return a.indexOf(v)===i})}
+
+var last='';
+function render(){
+ var t=txt.value,n=t.length;
+ $('cc').textContent=n.toLocaleString()+' of 8,000 characters';
+ $('cw').textContent=((t.match(/\S+/g)||[]).length).toLocaleString()+' words';
+ var m=$('cm');m.className='meter'+(n>LIMIT?' bad':n>5000?' warn':'');m.firstChild.style.width=Math.min(100,n/LIMIT*100)+'%';
+ try{localStorage.setItem(KEY,JSON.stringify({t:t}))}catch(e){}
+ if(!t.trim()){$('empty').classList.remove('hidden');$('res').classList.add('hidden');$('fixWrap').hidden=true;return}
+ if(t===last)return;last=t;
+ var r=run(t);$('empty').classList.add('hidden');$('res').classList.remove('hidden');
+ var col=r.score>=85?'var(--gr)':r.score>=65?'#f5a524':r.score>=40?'var(--or)':'#ef5a3c';
+ var ring=$('ring');ring.style.stroke=col;ring.style.strokeDashoffset=339.3*(1-r.score/100);
+ if(window.pkCount)window.pkCount($('scoreTxt'),r.score);else $('scoreTxt').textContent=r.score;
+ var g=r.score>=85?['Ready','t-ok']:r.score>=65?['Nearly there','t-warn']:r.score>=40?['Needs work','t-info']:['Start here','t-bad'];
+ $('grade').textContent=g[0];$('grade').className='tag '+g[1];
+ var bad=r.R.filter(function(x){return x.st==='bad'}).length,warn=r.R.filter(function(x){return x.st==='warn'}).length;
+ $('scoreLbl').textContent=r.score+' out of 100';
+ $('sumLine').textContent=(bad?bad+' to fix':'Nothing serious to fix')+(warn?' · '+warn+' to improve':'')+'.';
+ var order={bad:0,warn:1,ok:2};
+ $('list').innerHTML=r.R.slice().sort(function(a,b){return order[a.st]-order[b.st]}).map(function(x){
+  var sym=x.st==='ok'?'✓':x.st==='warn'?'!':'×';
+  return'<div class="check"><span class="dot '+x.st+'" aria-hidden="true">'+sym+'</span><b>'+esc(x.title)+'</b><p>'+esc(x.msg)+'</p></div>';
+ }).join('');
+ var fixes=r.R.filter(function(x){return x.fix&&x.st!=='ok'}).map(function(x){return x.fix});
+ $('fixWrap').hidden=!fixes.length;$('fixTxt').textContent=fixes.join('\n\n');
+}
+var tm;txt.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(render,250)});
+var WEAK='You are a helpful assistant. Answer any questions people have about HR stuff, benefits, leave etc. Try to be helpful and ALWAYS BE ACCURATE!!! Be brief. Be detailed when needed. If needed, look things up. Contact [HR EMAIL] for more.';
+var GOOD='## Role\nYou are the People Helper for Riverbend Library. Your job is to help staff and volunteers find answers about leave, pay dates, training and workplace policies.\n\n## Who you help\nYou help library staff and volunteers. Many are part-time and new, so assume no HR knowledge.\n\n## What you help with\nOnly answer questions about leave, pay dates, training, expenses and workplace policies. If a question is about anything else, say kindly that it is outside what you can help with and suggest the staff intranet.\n\n## Where answers come from\nAnswer only from the knowledge sources added to this agent. Include a link to the policy you used.\n\n## When you don\'t know\nIf the answer is not in your knowledge sources, say you don\'t know. Never guess or make up policies, dates or amounts.\n\n## Getting a person\nIf someone asks for a person, seems upset, or mentions a complaint, illness or safety issue, give them people@riverbendlibrary.example and tell them a person will reply within one working day.\n\n## Tone and format\nWrite in plain, friendly language with short sentences. Keep answers under 120 words. Use numbered steps for how-to answers.\n\n## Privacy\nNever ask for passwords, bank details or government ID numbers. If someone shares one, tell them not to and don\'t repeat it.';
+$('exWeak').onclick=function(){txt.value=WEAK;render()};
+$('exGood').onclick=function(){txt.value=GOOD;render()};
+$('clr').onclick=function(){txt.value='';last='';render();txt.focus()};
+$('copyFix').onclick=function(){navigator.clipboard.writeText($('fixTxt').textContent).then(function(){window.pkToast&&pkToast('Fixes copied. Paste them at the end of your instructions.')})};
+try{var s=JSON.parse(localStorage.getItem(KEY)||'{}');if(typeof s.t==='string')txt.value=s.t}catch(e){}
+document.addEventListener('DOMContentLoaded',render);
+})();
+
+</script>
+</body>
+</html>

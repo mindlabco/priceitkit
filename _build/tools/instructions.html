@@ -1,0 +1,68 @@
+<section class="wrap hero">
+ <span class="eyebrow" style="--gc:var(--pk)"><i></i>Break it · Instructions checker</span>
+ <h1>Are your agent's instructions <span class="pk-grad">clear enough?</span></h1>
+ <p class="lede">Paste the instructions from your Copilot Studio agent. You get a score, what's missing, and text you can paste back in to fix it.</p>
+ <ul class="pk-checks"><li>Free</li><li>No sign-up</li><li>Your text never leaves your browser</li></ul>
+</section>
+
+<section class="wrap">
+ <div class="grid2" style="align-items:start">
+  <div class="panel" data-reveal>
+   <label class="lab" for="txt">Your agent's instructions</label>
+   <p class="muted" style="margin:-4px 0 12px;font-size:15px">In Copilot Studio: open your agent, then <b>Overview</b>, then <b>Instructions</b>. Copy all of it.</p>
+   <textarea id="txt" spellcheck="true" placeholder="You are the HR helper for…"></textarea>
+   <div style="margin-top:14px">
+    <div class="row" style="justify-content:space-between;font-size:14px;font-weight:600"><span id="cc">0 of 8,000 characters</span><span id="cw" class="muted">0 words</span></div>
+    <div class="meter" id="cm" style="margin-top:8px"><i style="width:0"></i></div>
+   </div>
+   <div class="row" style="margin-top:18px">
+    <button class="btn ghost" type="button" id="exWeak">Try a weak example</button>
+    <button class="btn ghost" type="button" id="exGood">Try a strong example</button>
+    <button class="btn ghost" type="button" id="clr">Clear</button>
+   </div>
+  </div>
+
+  <div class="panel" data-reveal style="--d:.08s" aria-live="polite">
+   <div id="empty" class="muted" style="text-align:center;padding:40px 10px">
+    <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><path d="M45 60l10 10 22-22" fill="none" stroke="var(--line)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p>Paste instructions on the left, or try an example. The check runs as you type.</p>
+   </div>
+   <div id="res" class="hidden">
+    <div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+     <svg width="132" height="132" viewBox="0 0 132 132" role="img" aria-labelledby="scoreLbl" style="flex:none">
+      <circle cx="66" cy="66" r="54" fill="none" stroke="var(--card)" stroke-width="14"/>
+      <circle id="ring" cx="66" cy="66" r="54" fill="none" stroke="var(--gr)" stroke-width="14" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3" transform="rotate(-90 66 66)" style="transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1),stroke .4s"/>
+      <text x="66" y="74" text-anchor="middle" font-size="34" font-weight="700" fill="currentColor" id="scoreTxt">0</text>
+     </svg>
+     <div>
+      <span class="tag" id="grade">Checking</span>
+      <h2 id="scoreLbl" style="margin:8px 0 4px;font-size:26px">Score</h2>
+      <p class="muted" id="sumLine" style="margin:0"></p>
+     </div>
+    </div>
+    <div id="list" style="margin-top:18px"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap section" id="fixWrap" hidden>
+ <div class="soft" data-reveal>
+  <div class="row" style="justify-content:space-between">
+   <div><h2 style="margin:0">Paste these in to fix it</h2><p class="muted" style="margin:6px 0 0">Add these sections to the end of your instructions. Fill in the <b>[BRACKETS]</b> first.</p></div>
+   <button class="btn primary" type="button" id="copyFix">Copy the fixes</button>
+  </div>
+  <pre class="fix" id="fixTxt" style="margin-top:18px;font-size:14px;max-height:420px;overflow:auto"></pre>
+ </div>
+</section>
+
+<section class="wrap section faq" style="padding-top:0">
+ <h2 data-reveal>What this checks</h2>
+ <details><summary>The 8,000-character limit</summary><p>Copilot Studio allows up to 8,000 characters of instructions for an agent. Longer text won't save. Shorter is usually better: put long reference material, like policies, in knowledge sources instead.</p></details>
+ <details><summary>The four things every agent needs</summary><p>Who the agent is and who it helps, what it will and won't answer, what to do when it doesn't know, and how someone gets a real person. Agents missing these guess, wander off topic or make things up.</p></details>
+ <details><summary>Risky content</summary><p>Leftover placeholders like [NAME], passwords, keys and secret links. Anything in instructions can end up in an answer, so secrets never belong there.</p></details>
+ <details><summary>Wording that confuses the model</summary><p>Vague words ("etc.", "if needed", "try to"), rules that contradict each other, and SHOUTING in capitals. Clear, calm, specific sentences work better.</p></details>
+ <details><summary>Is this the same as testing my agent?</summary><p>No. This reads the text only. To see how the agent really behaves, build a <a href="/testpack/">test pack</a> and run it in Copilot Studio.</p></details>
+</section>
+
+<div class="pk-next"><a href="/testpack/"><span>Now test it for real<small>Get test questions with expected answers that import into Copilot Studio</small></span><span aria-hidden="true">→</span></a></div>

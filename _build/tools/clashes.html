@@ -1,0 +1,52 @@
+<section class="wrap hero">
+ <span class="eyebrow" style="--gc:var(--pk)"><i></i>Break it · Trigger clash finder</span>
+ <h1>Which topics are <span class="pk-grad">fighting</span> over the same questions?</h1>
+ <p class="lede">When two topics have near-identical trigger phrases, your agent can pick the wrong one. Paste your topics or drop an agent export, and see every clash with a fix.</p>
+ <ul class="pk-checks"><li>Free</li><li>Reads Copilot Studio exports</li><li>Nothing leaves your browser</li></ul>
+</section>
+
+<section class="wrap">
+ <div class="grid2" style="align-items:start">
+  <div class="panel" data-reveal>
+   <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a Copilot Studio solution export (.zip)">
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--pk)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+    <p style="margin:8px 0 0"><b>Drop your agent export (.zip)</b><br><span class="muted" style="font-size:15px">In Copilot Studio: <b>Solutions</b>, pick your solution, then <b>Export</b>. Or paste topics below.</span></p>
+    <input type="file" id="file" accept=".zip" hidden>
+   </div>
+   <p id="zipMsg" class="muted" style="font-size:14px;margin:10px 0 0" aria-live="polite"></p>
+   <label class="lab" for="txt" style="margin-top:18px">Or paste topics and their trigger phrases</label>
+   <p class="muted" style="margin:-4px 0 10px;font-size:14px">Topic name on one line, then one phrase per line. Leave a blank line between topics.</p>
+   <textarea id="txt" spellcheck="false" placeholder="Reset password&#10;I forgot my password&#10;reset my password&#10;&#10;Account locked&#10;my account is locked"></textarea>
+   <div class="row" style="margin-top:14px"><button class="btn ghost" type="button" id="ex">Try an example</button><button class="btn ghost" type="button" id="clr">Clear</button></div>
+  </div>
+  <div class="panel" data-reveal style="--d:.08s" aria-live="polite">
+   <div id="empty" class="muted" style="text-align:center;padding:40px 10px">
+    <svg width="140" height="100" viewBox="0 0 140 100" aria-hidden="true"><circle cx="52" cy="50" r="36" fill="var(--or-soft)" stroke="var(--or)" stroke-width="2"/><circle cx="88" cy="50" r="36" fill="var(--pk-soft)" stroke="var(--pk)" stroke-width="2" fill-opacity=".7"/></svg>
+    <p>Your clashes appear here.</p>
+   </div>
+   <div id="res" class="hidden">
+    <div class="grid3" id="stats"></div>
+    <h3 style="margin:22px 0 10px">Overlap map</h3>
+    <p class="muted" style="margin:0 0 10px;font-size:14px">Darker squares mean two topics share more phrases.</p>
+    <div class="scroll"><div id="map"></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap section" id="cardsWrap" hidden>
+ <h2 data-reveal>Clashes to fix</h2>
+ <p class="muted" data-reveal>Worst first. "Same question" means the phrases ask the same thing in nearly the same words.</p>
+ <div id="cards" style="display:grid;gap:16px;margin-top:18px"></div>
+ <div id="notes" style="margin-top:18px"></div>
+</section>
+
+<section class="wrap section faq" style="padding-top:0">
+ <h2 data-reveal>Good to know</h2>
+ <details><summary>How does it spot a clash?</summary><p>It compares every phrase with every phrase in your other topics, by shared words and by spelling, after ignoring small words like "my", "the" and "how". Phrases that score high are flagged. It's a quick check, not the exact model Copilot Studio uses, so test the agent afterwards.</p></details>
+ <details><summary>My agent picks topics automatically. Does this still matter?</summary><p>Yes. With generative orchestration, the agent mostly uses each topic's description, and trigger phrases still help. If you drop an export, descriptions that overlap are flagged too.</p></details>
+ <details><summary>Limits worth knowing</summary><p>Copilot Studio allows up to 200 trigger phrases per topic and 1,000 topics per agent.</p></details>
+ <details><summary>How do I fix a clash?</summary><p>Merge topics that do the same job. Otherwise, add the words that make each one different ("locked" or "forgot"), remove the shared phrases from the weaker topic, or let the agent ask which one they meant.</p></details>
+</section>
+
+<div class="pk-next"><a href="/instructions/"><span>Check your agent's instructions next<small>Get a score and paste-in fixes</small></span><span aria-hidden="true">→</span></a></div>

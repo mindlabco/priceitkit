@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credit Burn Reader: when will your Copilot Credits run out?</title>
+<meta name="description" content="Upload your Copilot Credits usage export and see the burn rate, the top agents and the day your credits run out. Free, runs in your browser.">
+<meta property="og:title" content="Credit Burn Reader: when will your Copilot Credits run out?">
+<meta property="og:description" content="Upload your Copilot Credits usage export and see the burn rate, the top agents and the day your credits run out. Free, runs in your browser.">
+<meta property="og:image" content="https://priceitkit.com/og/burn.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://priceitkit.com/burn/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Cpath d='M9 22l5-5 4 4 6-8' stroke='%233DDC84' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='13' r='3' fill='%23FF7A1A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tool.css">
+<link rel="stylesheet" href="/nav.css">
+<script src="/share.js"></script>
+<script src="/site.js" defer></script>
+</head>
+<body>
+<nav class="pk-nav" aria-label="Site"><a class="pk-home" href="/"><span class="pk-dot"></span>Price It Kit</a><div class="pk-menu" id="pk-menu"><div class="pk-g" style="--gc:#3cc47d"><button class="pk-gb" type="button" aria-expanded="false" aria-controls="pk-p-build"><i></i>Build it</button><div class="pk-panel" id="pk-p-build"><a href="/picker/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h7"/><circle cx="19" cy="17" r="3"/></svg></span><b>Use cases</b><small>Which agent to build first</small></a><a href="/knowledge/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h5"/></svg></span><b>Knowledge picker<span class="pk-new">New</span></b><small>Where your agent should read from</small></a><a href="/charity/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.7-7 10-7 10z"/></svg></span><b>Charity kit</b><small>A free helper agent for a charity</small></a><a href="/agent-card/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="11" r="2"/><path d="M14 10h4M14 14h3"/></svg></span><b>Agent card</b><small>Show who runs your agent</small></a></div></div><div class="pk-g" style="--gc:#f0438a"><button class="pk-gb" type="button" aria-expanded="false" aria-controls="pk-p-break"><i></i>Break it</button><div class="pk-panel" id="pk-p-break"><a href="/health/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 3-7 2 2h3"/></svg></span><b>Health check</b><small>Check an exported agent</small></a><a href="/instructions/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Instructions checker<span class="pk-new">New</span></b><small>Score your agent&#x27;s instructions</small></a><a href="/clashes/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/><circle cx="12" cy="12" r="9"/></svg></span><b>Trigger clashes<span class="pk-new">New</span></b><small>Find topics that compete</small></a><a href="/testpack/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L5 19a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-5-10V3"/></svg></span><b>Test pack</b><small>Test questions with answers</small></a></div></div><div class="pk-g" style="--gc:#ff8a3d"><button class="pk-gb" type="button" aria-expanded="false" aria-controls="pk-p-price"><i></i>Price it</button><div class="pk-panel" id="pk-p-price"><a href="/copilot/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 11l2 2 4-4"/></svg></span><b>Copilot licence</b><small>Free Chat or the paid licence?</small></a><a href="/agent/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.3-1.5L14.3 21 12 19.5 9.7 21l-2.4-1.5L5 21z"/><path d="M9 8h6M9 12h6"/></svg></span><b>Agent cost</b><small>Monthly cost of one agent</small></a><a href="/worth/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12M4 8h16"/><path d="M4 8l-2 5h4zM20 8l-2 5h4z"/></svg></span><b>Worth it?</b><small>Time saved against the cost</small></a><a href="/burn/" aria-current="page"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg></span><b>Credit burn<span class="pk-new">New</span></b><small>When your credits run out</small></a><a href="/tracker/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-5 4 3 7-9"/></svg></span><b>Tracker</b><small>Did it deliver after launch?</small></a></div></div><a class="pk-gb pk-lab" href="/lab/"><i style="background:#3cc47d"></i>Lab</a><div class="pk-disp"><button type="button" data-act="theme" aria-pressed="false">Dark mode</button><button type="button" data-act="contrast" aria-pressed="false">More contrast</button></div></div><div class="pk-tools"><button class="pk-tb" type="button" data-act="share" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="pk-lbl">Share</span></button><button class="pk-tb" type="button" data-act="pdf" aria-label="PDF" title="PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-2"/><path d="M6 14h12v7H6z"/></svg><span class="pk-lbl">PDF</span></button><button class="pk-tb" type="button" data-act="theme" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button><button class="pk-tb" type="button" data-act="contrast" aria-pressed="false" aria-label="More contrast" title="More contrast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><a class="pk-cta" href="/agent/">Price my agent</a><button class="pk-tb pk-burger" type="button" aria-expanded="false" aria-controls="pk-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button></div></nav>
+<main>
+<section class="wrap hero">
+ <span class="eyebrow" style="--gc:var(--or)"><i></i>Price it · Credit burn reader</span>
+ <h1>When will your <span class="pk-grad">Copilot Credits</span> run out?</h1>
+ <p class="lede">Upload the usage export from the Power Platform admin center, or type in two numbers. See your burn rate, which agents use the most, and the day you run out.</p>
+ <ul class="pk-checks"><li>Free</li><li>Works with any CSV export</li><li>Your file never leaves your browser</li></ul>
+</section>
+
+<section class="wrap">
+ <div class="panel" data-reveal>
+  <div class="row" role="tablist" aria-label="How to add your usage" style="margin-bottom:18px">
+   <button class="chip" role="tab" id="tabUp" aria-selected="true" aria-pressed="true" type="button">Upload a usage export</button>
+   <button class="chip" role="tab" id="tabMan" aria-selected="false" aria-pressed="false" type="button">Type in my numbers</button>
+  </div>
+  <div id="upPane">
+   <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a usage export (.csv)">
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--or)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+    <p style="margin:8px 0 0"><b>Drop your usage export (.csv)</b><br><span class="muted" style="font-size:15px">Power Platform admin center → <b>Licensing</b> → <b>Copilot Studio</b> → download the consumption report.</span></p>
+    <input type="file" id="file" accept=".csv,text/csv" hidden>
+   </div>
+   <div class="row" style="margin-top:12px"><button class="btn ghost" type="button" id="sample">Try sample data</button><a class="btn ghost" id="dl" download="sample-copilot-credits.csv" href="#">Download the sample file</a></div>
+   <p id="msg" class="muted" style="font-size:14px" aria-live="polite"></p>
+   <div id="mapWrap" class="hidden" style="margin-top:8px">
+    <p style="font-weight:600;margin:0 0 8px">We matched these columns. Change any that look wrong.</p>
+    <div class="grid3" style="grid-template-columns:repeat(4,minmax(0,1fr))" id="maps"></div>
+   </div>
+  </div>
+  <div id="manPane" class="hidden">
+   <div class="grid3">
+    <div><label class="lab" for="mUsed">Credits used so far this month</label><input type="number" id="mUsed" min="0" step="100" value="14000"></div>
+    <div><label class="lab" for="mDay">Today is day … of the month</label><input type="number" id="mDay" min="1" max="31" value="11"></div>
+    <div><label class="lab" for="mLen">Days in this month</label><input type="number" id="mLen" min="28" max="31" value="31"></div>
+   </div>
+  </div>
+  <div class="grid3" style="margin-top:20px;padding-top:20px;border-top:1px solid var(--line)">
+   <div><label class="lab" for="cap">Credits you have each month</label><input type="number" id="cap" min="0" step="1000" value="25000"><span class="muted" style="font-size:13px">One capacity pack is 25,000 credits a month.</span></div>
+   <div><label class="lab" for="rate">Pay-as-you-go price per credit ($)</label><input type="number" id="rate" min="0" step="0.001" value="0.01"><span class="muted" style="font-size:13px">Microsoft's list price is $0.01.</span></div>
+   <div><label class="lab" for="packPrice">Price of one pack ($ a month)</label><input type="number" id="packPrice" min="0" step="1" value="200"><span class="muted" style="font-size:13px">List price, billed yearly.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap section" id="out" hidden aria-live="polite">
+ <div class="panel" data-reveal style="text-align:center;padding:clamp(28px,5vw,56px)">
+  <span class="tag" id="verdictTag">Forecast</span>
+  <p class="muted" style="margin:16px 0 4px" id="bigLbl"></p>
+  <div class="big" id="big">–</div>
+  <p class="muted" style="margin:10px auto 0;max-width:60ch" id="bigSub"></p>
+  <div class="meter" id="capMeter" style="max-width:560px;margin:22px auto 0;height:16px"><i style="width:0"></i></div>
+  <div class="row" style="justify-content:space-between;max-width:560px;margin:6px auto 0;font-size:13px;color:var(--mute)"><span>0</span><span id="capLbl"></span></div>
+ </div>
+ <div class="grid3" id="tiles" style="margin-top:18px;grid-template-columns:repeat(4,minmax(0,1fr))"></div>
+ <div class="panel" data-reveal style="margin-top:18px" id="chartWrap">
+  <h3>This month, day by day</h3>
+  <p class="muted" style="margin:0 0 12px;font-size:14px">Bars are daily use. The line adds them up. The dashed line is the forecast.</p>
+  <div id="chart"></div>
+ </div>
+ <div class="grid2" style="margin-top:18px;align-items:start">
+  <div class="panel" data-reveal id="agentsWrap"><h3>Who uses the most</h3><div id="agents"></div></div>
+  <div class="panel" data-reveal style="--d:.08s"><h3>What to do</h3><div id="todo"></div></div>
+ </div>
+</section>
+
+<section class="wrap section faq" style="padding-top:0">
+ <h2 data-reveal>Good to know</h2>
+ <details><summary>Where do I get the export?</summary><p>In the Power Platform admin center, open Licensing, then Copilot Studio. The consumption reports there can be downloaded as CSV files. You need an admin role to see them. Any CSV with a date column and a credits column works here.</p></details>
+ <details><summary>What happens when credits run out?</summary><p>Microsoft enforces limits when a tenant reaches 125% of its prepaid capacity: agents can stop responding until more capacity is added or pay-as-you-go is set up. Plan before you get there.</p></details>
+ <details><summary>Do unused credits carry over?</summary><p>No. Capacity pack credits are monthly and don't roll over, so buying far more than you use is wasted money.</p></details>
+ <details><summary>How is the forecast worked out?</summary><p>It takes your average daily use over the last 14 days of data (or this month so far, if you typed numbers) and carries it to the end of the month. Busy and quiet weeks will move it.</p></details>
+</section>
+
+<div class="pk-next"><a href="/agent/"><span>Price a new agent before you build it<small>Agent Bill: one monthly number in a minute</small></span><span aria-hidden="true">→</span></a></div>
+
+</main>
+<footer class="f"><div class="wrap">
+ <p><b style="color:var(--ink)">BUILD IT. <span style="color:var(--or)">BREAK IT.</span> <span style="color:var(--gr)">PRICE IT.</span></b></p>
+ <p>An independent community tool, not affiliated with Microsoft. Limits and prices come from Microsoft's published pages and can change; check them before you rely on them. Made by Paras Dodhia · <a href="https://blog.dodhia.co">The Signal</a>.</p>
+ <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/mindlabco/priceitkit">Source code</a></p>
+ <p class="pk-tm" style="font-size:12px;opacity:.8;margin-top:6px">Microsoft, Copilot and Copilot Studio are trademarks of the Microsoft group of companies. Price It Kit is an independent community project.</p>
+</div></footer>
+<script>
+(function(){
+'use strict';
+var KEY='pk.burn.v1',$=function(id){return document.getElementById(id)},S={mode:'up',cap:25000,rate:.01,pack:200,man:{used:14000,day:new Date().getDate(),len:new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate()},rows:null,map:null};
+var RAW=null;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function fmt(n){return Math.round(n).toLocaleString()}
+function money(n){return'$'+(n>=100?Math.round(n).toLocaleString():n.toFixed(2))}
+function save(){try{var o=JSON.parse(JSON.stringify(S));var j=JSON.stringify(o);if(j.length>150000){o.rows=null;j=JSON.stringify(o)}localStorage.setItem(KEY,j)}catch(e){}}
+
+/* CSV */
+function parseCSV(t){var rows=[],row=[],f='',q=false;t=t.replace(/^﻿/,'');
+ var sep=(t.split('\n')[0].match(/;/g)||[]).length>(t.split('\n')[0].match(/,/g)||[]).length?';':(t.split('\n')[0].indexOf('\t')>=0?'\t':',');
+ for(var i=0;i<t.length;i++){var c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===sep){row.push(f);f=''}else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!=='\r')f+=c}
+ if(f||row.length){row.push(f);rows.push(row)}
+ return rows.filter(function(r){return r.some(function(x){return x.trim()})})}
+function num(v){if(v==null)return NaN;v=String(v).replace(/[\s$€£,]/g,'');return v===''?NaN:+v}
+function date(v){v=String(v||'').trim();if(!v)return null;var m;
+ if((m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)))return new Date(+m[1],m[2]-1,+m[3]);
+ if((m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/))){var a=+m[1],b=+m[2];return a>12?new Date(+m[3],b-1,a):new Date(+m[3],a-1,b)}
+ var d=new Date(v);return isNaN(d)?null:new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function guess(head,body){
+ var H=head.map(function(h){return h.toLowerCase()}),pick=function(test){for(var i=0;i<H.length;i++)if(test(H[i],i))return i;return-1};
+ var sample=body.slice(0,30),isNum=function(i){return sample.filter(function(r){return!isNaN(num(r[i]))}).length>=sample.length*.8},isDate=function(i){return sample.filter(function(r){return date(r[i])}).length>=sample.length*.8&&!isNum(i)};
+ var d=pick(function(h,i){return/date|day|period|time/.test(h)&&isDate(i)});if(d<0)d=pick(function(h,i){return isDate(i)});
+ var c=pick(function(h,i){return/credit/.test(h)&&isNum(i)});if(c<0)c=pick(function(h,i){return/(consum|quantity|usage|billed|units|amount)/.test(h)&&isNum(i)});if(c<0)c=pick(function(h,i){return isNum(i)&&i!==d});
+ var a=pick(function(h,i){return/(agent|bot|copilot name|resource name)/.test(h)&&!isNum(i)});if(a<0)a=pick(function(h,i){return/(name|resource|flow|product|feature)/.test(h)&&!isNum(i)&&i!==d});
+ var e=pick(function(h,i){return/environment|env\b/.test(h)&&!isNum(i)});
+ return{d:d,c:c,a:a,e:e};
+}
+function load(text,name){
+ var rows=parseCSV(text);if(rows.length<2){$('msg').textContent='That file looks empty.';return}
+ var hi=0;for(var i=0;i<Math.min(10,rows.length);i++){if(rows[i].filter(function(x){return x.trim()&&isNaN(num(x))}).length>=2){hi=i;break}}
+ RAW={head:rows[hi],body:rows.slice(hi+1)};S.map=guess(RAW.head,RAW.body);S.mode='up';
+ $('msg').textContent='Read '+RAW.body.length.toLocaleString()+' rows from '+name+'.';buildMaps();aggregate();
+}
+function buildMaps(){
+ $('mapWrap').classList.remove('hidden');
+ var opts=function(sel,none){return(none?'<option value="-1">None</option>':'')+RAW.head.map(function(h,i){return'<option value="'+i+'"'+(i===sel?' selected':'')+'>'+esc(h||('Column '+(i+1)))+'</option>'}).join('')};
+ $('maps').innerHTML=[['d','Date'],['c','Credits'],['a','Agent or item',1],['e','Environment',1]].map(function(x){return'<div><label class="lab" for="map_'+x[0]+'" style="font-size:14px">'+x[1]+'</label><select id="map_'+x[0]+'" data-k="'+x[0]+'">'+opts(S.map[x[0]],x[2])+'</select></div>'}).join('');
+ [].forEach.call($('maps').querySelectorAll('select'),function(s){s.onchange=function(){S.map[s.dataset.k]=+s.value;aggregate()}});
+}
+function aggregate(){
+ var m=S.map,by={};
+ RAW.body.forEach(function(r){var d=date(r[m.d]),c=num(r[m.c]);if(!d||isNaN(c))return;
+  var k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),a=m.a>=0?(r[m.a]||'(blank)').trim().slice(0,80):'All',e=m.e>=0?(r[m.e]||'').trim().slice(0,60):'';
+  var n=a+(e?' · '+e:'');(by[k]=by[k]||{})[n]=(by[k][n]||0)+c});
+ S.rows=by;if(!Object.keys(by).length){$('msg').textContent='No rows had both a date and a number of credits. Check the column choices.';$('out').hidden=true;return}
+ calc();
+}
+
+/* forecast */
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function calc(){
+ save();var cap=Math.max(0,+S.cap||0),rate=+S.rate||0,daily,used,day,len,month,days=[],agents={};
+ if(S.mode==='man'){used=+S.man.used||0;day=Math.max(1,Math.min(31,+S.man.day||1));len=Math.max(day,+S.man.len||30);daily=used/day;var t=new Date();month=new Date(t.getFullYear(),t.getMonth(),1)}
+ else{if(!S.rows)return;var keys=Object.keys(S.rows).sort(),last=keys[keys.length-1].split('-');
+  month=new Date(+last[0],last[1]-1,1);len=new Date(+last[0],+last[1],0).getDate();day=+last[2];
+  var tot=function(k){var s=0,o=S.rows[k]||{};for(var n in o)s+=o[n];return s};
+  used=0;for(var i=1;i<=day;i++){var k=iso(new Date(month.getFullYear(),month.getMonth(),i)),v=tot(k);days.push(v);used+=v}
+  var lastDate=new Date(+last[0],last[1]-1,+last[2]),win=0,cnt=0;for(var j=0;j<14;j++){var dk=iso(new Date(lastDate.getFullYear(),lastDate.getMonth(),lastDate.getDate()-j));if(S.rows[dk]!==undefined||keys[0]<=dk){win+=tot(dk);cnt++}}
+  daily=cnt?win/cnt:used/day;
+  keys.forEach(function(k){var o=S.rows[k];for(var n in o)agents[n]=(agents[n]||{all:0,m:0,r:0,p:0}),agents[n].all+=o[n]});
+  keys.filter(function(k){return k>=iso(month)}).forEach(function(k){var o=S.rows[k];for(var n in o)agents[n].m+=o[n]});
+  for(var q=0;q<14;q++){var a1=iso(new Date(lastDate.getFullYear(),lastDate.getMonth(),lastDate.getDate()-q)),a2=iso(new Date(lastDate.getFullYear(),lastDate.getMonth(),lastDate.getDate()-q-14));
+   for(var n2 in S.rows[a1]||{})agents[n2].r+=S.rows[a1][n2];for(var n3 in S.rows[a2]||{})agents[n3].p+=S.rows[a2][n3]}
+ }
+ var forecast=used+daily*(len-day),left=cap-used,runDay=daily>0&&left>0?day+Math.ceil(left/daily):null,enfDay=daily>0&&cap>0?day+Math.ceil((cap*1.25-used)/daily):null;
+ var md=function(dn){return new Date(month.getFullYear(),month.getMonth(),dn).toLocaleDateString(undefined,{weekday:'short',month:'long',day:'numeric'})};
+ $('out').hidden=false;
+ var tag=$('verdictTag'),big=$('big');
+ if(cap>0&&used>=cap){tag.className='tag t-bad';tag.textContent='Over your credits';$('bigLbl').textContent='You have already used';big.textContent=Math.round(used/cap*100)+'%';$('bigSub').textContent='of this month\'s '+fmt(cap)+' credits. '+(enfDay&&enfDay<=len?'At this pace you reach the 125% enforcement line around '+md(Math.max(day,enfDay))+'.':'')}
+ else if(runDay&&runDay<=len){tag.className='tag t-warn';tag.textContent='Runs out this month';$('bigLbl').textContent='At this pace your credits run out on';big.textContent=new Date(month.getFullYear(),month.getMonth(),runDay).toLocaleDateString(undefined,{month:'short',day:'numeric'});$('bigSub').textContent=fmt(len-runDay+1)+' day'+(len-runDay?'s':'')+' before the month ends. You are using about '+fmt(daily)+' credits a day.'}
+ else{tag.className='tag t-ok';tag.textContent='On track';$('bigLbl').textContent='You will use about';big.textContent=cap?Math.round(forecast/cap*100)+'%':fmt(forecast);$('bigSub').textContent=cap?'of your '+fmt(cap)+' credits this month ('+fmt(forecast)+' credits).':'credits this month.'}
+ var pct=cap?Math.min(100,used/cap*100):0,mt=$('capMeter');mt.className='meter'+(used>=cap&&cap?' bad':forecast>cap&&cap?' warn':'');mt.firstChild.style.width=pct+'%';$('capLbl').textContent=fmt(used)+' of '+fmt(cap)+' used';
+ var over=Math.max(0,forecast-cap),packsNeeded=Math.ceil(forecast/25000);
+ $('tiles').innerHTML=[['Used this month',fmt(used),'by day '+day],['A day, lately',fmt(daily),S.mode==='man'?'average so far':'last 14 days'],['Forecast for the month',fmt(forecast),cap?Math.round(forecast/cap*100)+'% of your credits':''],['Overage at pay-as-you-go',money(over*rate),over?fmt(over)+' credits over':'none forecast']]
+  .map(function(t,i){return'<div class="stat pop" style="animation-delay:'+i*60+'ms"><small>'+t[0]+'</small><b>'+t[1]+'</b><span>'+t[2]+'</span></div>'}).join('');
+ // chart
+ if(S.mode==='up'&&days.length)chart(days,len,cap,daily);else{$('chart').innerHTML='';$('chartWrap').classList.add('hidden')}
+ if(S.mode==='up')$('chartWrap').classList.remove('hidden');
+ // agents
+ var list=Object.keys(agents).map(function(n){return[n,agents[n]]}).sort(function(a,b){return b[1].m-a[1].m||b[1].all-a[1].all});
+ if(S.mode==='up'&&list.length>1){$('agentsWrap').classList.remove('hidden');var top=list[0][1].m||1;
+  $('agents').innerHTML='<div class="scroll"><table class="t"><thead><tr><th>Agent or item</th><th style="text-align:right">This month</th><th style="width:34%">Share</th><th>Trend</th></tr></thead><tbody>'+list.slice(0,10).map(function(x){var a=x[1],tr=a.p?Math.round((a.r-a.p)/a.p*100):null;
+   return'<tr><td>'+esc(x[0])+'</td><td style="text-align:right;font-variant-numeric:tabular-nums">'+fmt(a.m)+'</td><td><div class="meter"><i style="width:'+(a.m/top*100)+'%"></i></div></td><td>'+(tr===null?'<span class="tag t-info">new</span>':tr>20?'<span class="tag t-bad">▲ '+tr+'%</span>':tr<-20?'<span class="tag t-ok">▼ '+Math.abs(tr)+'%</span>':'<span class="tag t-ok">steady</span>')+'</td></tr>'}).join('')+'</tbody></table></div><p class="muted" style="font-size:13px">Trend compares the last 14 days with the 14 before.</p>'}
+ else $('agentsWrap').classList.add('hidden');
+ // to-do
+ var todo=[];
+ if(cap&&forecast>cap){var extra=Math.ceil((forecast-cap)/25000),packCost=extra*(+S.pack||0),payg=(forecast-cap)*rate;
+  todo.push('You are heading for about '+fmt(forecast-cap)+' credits more than you have. Pay-as-you-go for the extra would cost about '+money(payg)+'; '+extra+' more pack'+(extra>1?'s':'')+' would cost '+money(packCost)+' a month. '+(payg<packCost?'Pay-as-you-go is cheaper for a gap this size.':'Another pack is cheaper if this level continues.'));
+  todo.push('Set up pay-as-you-go or add capacity before you reach 125% of your credits, the point where Microsoft enforces limits and agents can stop.')}
+ else if(cap&&forecast<cap*.5&&cap>=25000)todo.push('You are forecast to use under half your credits. Credits don\'t roll over, so you may be able to drop a pack at renewal.');
+ else todo.push('You are on track. Check again in a week, or after launching a new agent.');
+ var hot=list.filter(function(x){var a=x[1];return a.p&&(a.r-a.p)/a.p>.5&&a.r>daily});if(hot.length)todo.push(esc(hot[0][0])+' is growing fast. Check whether it uses tenant graph grounding (10 credits a message) or a premium AI prompt where a cheaper option would do.');
+ if(S.mode==='up'&&days.length>4){var sorted=days.slice().sort(function(a,b){return a-b}),med=sorted[Math.floor(sorted.length/2)];var spikes=days.map(function(v,i){return[i+1,v]}).filter(function(x){return med&&x[1]>med*2.5});if(spikes.length)todo.push('Spike'+(spikes.length>1?'s':'')+' on day '+spikes.slice(0,4).map(function(x){return x[0]}).join(', ')+': more than double a normal day. Look for an autonomous agent or flow that ran more than expected.')}
+ todo.push('Price new agents before you build them with <a href="/agent/">Agent Bill</a>, so they fit your credits.');
+ $('todo').innerHTML='<ol class="steps">'+todo.map(function(t){return'<li><span>'+t+'</span></li>'}).join('')+'</ol>';
+}
+function chart(days,len,cap,daily){
+ var W=760,H=280,pl=48,pr=12,pt=12,pb=28,iw=W-pl-pr,ih=H-pt-pb,cum=[],s=0;days.forEach(function(v){s+=v;cum.push(s)});
+ var fc=s+daily*(len-days.length),top=Math.max(fc,cap*1.05,s)*1.08||1,x=function(i){return pl+iw*(i/len)},y=function(v){return pt+ih*(1-v/top)},bw=iw/len*.62;
+ var maxD=Math.max.apply(null,days)||1,yb=function(v){return pt+ih-(ih*.35)*(v/maxD)};
+ var g='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Daily credits and running total this month"><defs><linearGradient id="ar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".28"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></linearGradient></defs>';
+ for(var k=0;k<=4;k++){var v=top*k/4;g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="currentColor" stroke-opacity=".08"/><text x="'+(pl-8)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="currentColor" opacity=".55">'+(v>=1000?Math.round(v/1000)+'k':Math.round(v))+'</text>'}
+ days.forEach(function(v,i){g+='<rect class="bar" x="'+(x(i+.5)-bw/2)+'" y="'+yb(v)+'" width="'+bw+'" height="'+(pt+ih-yb(v))+'" rx="3" fill="#3cc47d" fill-opacity=".45" style="animation-delay:'+i*18+'ms"/>'});
+ if(cap){g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(cap)+'" y2="'+y(cap)+'" stroke="#ef5a3c" stroke-width="1.5" stroke-dasharray="2 4"/><text x="'+(W-pr)+'" y="'+(y(cap)-6)+'" text-anchor="end" font-size="12" fill="#ef5a3c" font-weight="600">Your credits: '+fmt(cap)+'</text>'}
+ var pts=cum.map(function(v,i){return x(i+1)+','+y(v)}).join(' ');
+ g+='<polygon points="'+x(0)+','+y(0)+' '+pts+' '+x(cum.length)+','+y(0)+'" fill="url(#ar)"/>';
+ g+='<polyline class="line" points="'+x(0)+','+y(0)+' '+pts+'" fill="none" stroke="#ff8a3d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+ if(days.length<len)g+='<line x1="'+x(cum.length)+'" y1="'+y(s)+'" x2="'+x(len)+'" y2="'+y(fc)+'" stroke="#ff8a3d" stroke-width="2.5" stroke-dasharray="6 6"/><circle cx="'+x(len)+'" cy="'+y(fc)+'" r="5" fill="#ff8a3d"/>';
+ [1,Math.ceil(len/2),len].forEach(function(dn){g+='<text x="'+x(dn-.5)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="currentColor" opacity=".55">Day '+dn+'</text>'});
+ $('chart').innerHTML=g+'</svg><style>@media (prefers-reduced-motion:no-preference){#chart .bar{transform-box:fill-box;transform-origin:bottom;animation:grow .6s cubic-bezier(.2,.8,.2,1) both}#chart .line{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 1.4s .2s ease-out forwards}@keyframes grow{from{transform:scaleY(0)}}@keyframes draw{to{stroke-dashoffset:0}}}</style>';
+}
+
+/* sample */
+function sampleCSV(){var t=new Date(),end=new Date(t.getFullYear(),t.getMonth(),Math.max(5,t.getDate()-1)),rows=['Date,Environment,Agent name,Copilot Credits'],seed=7,rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647};
+ var A=[['Production','HR Helper',260,0],['Production','IT Helpdesk',340,0],['Production','Invoice Reader',180,6],['Sandbox','Sales Coach (pilot)',40,0]];
+ for(var i=55;i>=0;i--){var d=new Date(end.getFullYear(),end.getMonth(),end.getDate()-i),wk=d.getDay()%6===0?.35:1;
+  A.forEach(function(a,j){var grow=j===2?1+(55-i)/18:1,v=a[2]*wk*grow*(.75+rnd()*.5);if(j===1&&i===9)v*=3.2;rows.push(iso(d)+','+a[0]+','+a[1]+','+v.toFixed(1))})}
+ return rows.join('\n')}
+$('sample').onclick=function(){load(sampleCSV(),'the sample file')};
+$('dl').onclick=function(){this.href=URL.createObjectURL(new Blob([sampleCSV()],{type:'text/csv'}))};
+var drop=$('drop'),file=$('file');
+drop.onclick=function(){file.click()};drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click()}};
+['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+drop.addEventListener('drop',function(e){if(e.dataTransfer.files[0])readF(e.dataTransfer.files[0])});
+file.onchange=function(){if(file.files[0])readF(file.files[0])};
+function readF(f){if(f.size>30e6){$('msg').textContent='That file is over 30 MB. Export a shorter date range.';return}var r=new FileReader();r.onload=function(){load(r.result,f.name)};r.readAsText(f)}
+function tab(m){S.mode=m;$('tabUp').setAttribute('aria-pressed',m==='up');$('tabUp').setAttribute('aria-selected',m==='up');$('tabMan').setAttribute('aria-pressed',m==='man');$('tabMan').setAttribute('aria-selected',m==='man');
+ $('upPane').classList.toggle('hidden',m!=='up');$('manPane').classList.toggle('hidden',m!=='man');if(m==='man'||S.rows)calc();else $('out').hidden=true}
+$('tabUp').onclick=function(){tab('up')};$('tabMan').onclick=function(){tab('man')};
+[['cap','cap'],['rate','rate'],['packPrice','pack']].forEach(function(x){$(x[0]).oninput=function(){S[x[1]]=+this.value;if(S.mode==='man'||S.rows)calc();else save()}});
+[['mUsed','used'],['mDay','day'],['mLen','len']].forEach(function(x){$(x[0]).oninput=function(){S.man[x[1]]=+this.value;calc()}});
+try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){S.cap=o.cap;S.rate=o.rate;S.pack=o.pack||200;if(o.man)S.man=o.man;S.mode=o.mode||'up';S.rows=o.rows||null}}catch(e){}
+$('cap').value=S.cap;$('rate').value=S.rate;$('packPrice').value=S.pack;$('mUsed').value=S.man.used;$('mDay').value=S.man.day;$('mLen').value=S.man.len;
+document.addEventListener('DOMContentLoaded',function(){tab(S.mode)});
+})();
+
+</script>
+</body>
+</html>

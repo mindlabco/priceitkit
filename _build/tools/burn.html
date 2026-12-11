@@ -1,0 +1,71 @@
+<section class="wrap hero">
+ <span class="eyebrow" style="--gc:var(--or)"><i></i>Price it · Credit burn reader</span>
+ <h1>When will your <span class="pk-grad">Copilot Credits</span> run out?</h1>
+ <p class="lede">Upload the usage export from the Power Platform admin center, or type in two numbers. See your burn rate, which agents use the most, and the day you run out.</p>
+ <ul class="pk-checks"><li>Free</li><li>Works with any CSV export</li><li>Your file never leaves your browser</li></ul>
+</section>
+
+<section class="wrap">
+ <div class="panel" data-reveal>
+  <div class="row" role="tablist" aria-label="How to add your usage" style="margin-bottom:18px">
+   <button class="chip" role="tab" id="tabUp" aria-selected="true" aria-pressed="true" type="button">Upload a usage export</button>
+   <button class="chip" role="tab" id="tabMan" aria-selected="false" aria-pressed="false" type="button">Type in my numbers</button>
+  </div>
+  <div id="upPane">
+   <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a usage export (.csv)">
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--or)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+    <p style="margin:8px 0 0"><b>Drop your usage export (.csv)</b><br><span class="muted" style="font-size:15px">Power Platform admin center → <b>Licensing</b> → <b>Copilot Studio</b> → download the consumption report.</span></p>
+    <input type="file" id="file" accept=".csv,text/csv" hidden>
+   </div>
+   <div class="row" style="margin-top:12px"><button class="btn ghost" type="button" id="sample">Try sample data</button><a class="btn ghost" id="dl" download="sample-copilot-credits.csv" href="#">Download the sample file</a></div>
+   <p id="msg" class="muted" style="font-size:14px" aria-live="polite"></p>
+   <div id="mapWrap" class="hidden" style="margin-top:8px">
+    <p style="font-weight:600;margin:0 0 8px">We matched these columns. Change any that look wrong.</p>
+    <div class="grid3" style="grid-template-columns:repeat(4,minmax(0,1fr))" id="maps"></div>
+   </div>
+  </div>
+  <div id="manPane" class="hidden">
+   <div class="grid3">
+    <div><label class="lab" for="mUsed">Credits used so far this month</label><input type="number" id="mUsed" min="0" step="100" value="14000"></div>
+    <div><label class="lab" for="mDay">Today is day … of the month</label><input type="number" id="mDay" min="1" max="31" value="11"></div>
+    <div><label class="lab" for="mLen">Days in this month</label><input type="number" id="mLen" min="28" max="31" value="31"></div>
+   </div>
+  </div>
+  <div class="grid3" style="margin-top:20px;padding-top:20px;border-top:1px solid var(--line)">
+   <div><label class="lab" for="cap">Credits you have each month</label><input type="number" id="cap" min="0" step="1000" value="25000"><span class="muted" style="font-size:13px">One capacity pack is 25,000 credits a month.</span></div>
+   <div><label class="lab" for="rate">Pay-as-you-go price per credit ($)</label><input type="number" id="rate" min="0" step="0.001" value="0.01"><span class="muted" style="font-size:13px">Microsoft's list price is $0.01.</span></div>
+   <div><label class="lab" for="packPrice">Price of one pack ($ a month)</label><input type="number" id="packPrice" min="0" step="1" value="200"><span class="muted" style="font-size:13px">List price, billed yearly.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap section" id="out" hidden aria-live="polite">
+ <div class="panel" data-reveal style="text-align:center;padding:clamp(28px,5vw,56px)">
+  <span class="tag" id="verdictTag">Forecast</span>
+  <p class="muted" style="margin:16px 0 4px" id="bigLbl"></p>
+  <div class="big" id="big">–</div>
+  <p class="muted" style="margin:10px auto 0;max-width:60ch" id="bigSub"></p>
+  <div class="meter" id="capMeter" style="max-width:560px;margin:22px auto 0;height:16px"><i style="width:0"></i></div>
+  <div class="row" style="justify-content:space-between;max-width:560px;margin:6px auto 0;font-size:13px;color:var(--mute)"><span>0</span><span id="capLbl"></span></div>
+ </div>
+ <div class="grid3" id="tiles" style="margin-top:18px;grid-template-columns:repeat(4,minmax(0,1fr))"></div>
+ <div class="panel" data-reveal style="margin-top:18px" id="chartWrap">
+  <h3>This month, day by day</h3>
+  <p class="muted" style="margin:0 0 12px;font-size:14px">Bars are daily use. The line adds them up. The dashed line is the forecast.</p>
+  <div id="chart"></div>
+ </div>
+ <div class="grid2" style="margin-top:18px;align-items:start">
+  <div class="panel" data-reveal id="agentsWrap"><h3>Who uses the most</h3><div id="agents"></div></div>
+  <div class="panel" data-reveal style="--d:.08s"><h3>What to do</h3><div id="todo"></div></div>
+ </div>
+</section>
+
+<section class="wrap section faq" style="padding-top:0">
+ <h2 data-reveal>Good to know</h2>
+ <details><summary>Where do I get the export?</summary><p>In the Power Platform admin center, open Licensing, then Copilot Studio. The consumption reports there can be downloaded as CSV files. You need an admin role to see them. Any CSV with a date column and a credits column works here.</p></details>
+ <details><summary>What happens when credits run out?</summary><p>Microsoft enforces limits when a tenant reaches 125% of its prepaid capacity: agents can stop responding until more capacity is added or pay-as-you-go is set up. Plan before you get there.</p></details>
+ <details><summary>Do unused credits carry over?</summary><p>No. Capacity pack credits are monthly and don't roll over, so buying far more than you use is wasted money.</p></details>
+ <details><summary>How is the forecast worked out?</summary><p>It takes your average daily use over the last 14 days of data (or this month so far, if you typed numbers) and carries it to the end of the month. Busy and quiet weeks will move it.</p></details>
+</section>
+
+<div class="pk-next"><a href="/agent/"><span>Price a new agent before you build it<small>Agent Bill: one monthly number in a minute</small></span><span aria-hidden="true">→</span></a></div>

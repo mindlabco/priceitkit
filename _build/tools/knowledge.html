@@ -1,0 +1,46 @@
+<section class="wrap hero">
+ <span class="eyebrow" style="--gc:var(--gr)"><i></i>Build it · Knowledge picker</span>
+ <h1>Where should your agent <span class="pk-grad">read its answers</span> from?</h1>
+ <p class="lede">SharePoint, uploaded files, a website, a table or a business system? Answer six short questions and get the best fit, the limits to know, and where to click.</p>
+ <ul class="pk-checks"><li>Free</li><li>About 1 minute</li><li>One question at a time</li></ul>
+</section>
+
+<section class="wrap" style="max-width:860px">
+ <div class="panel" data-reveal id="wiz">
+  <div class="row" style="justify-content:space-between"><span class="muted" style="font-weight:600;font-size:14px" id="qNum">Question 1 of 6</span><span id="dots" class="row" style="gap:6px" aria-hidden="true"></span></div>
+  <h2 id="qTxt" tabindex="-1" style="margin:14px 0 4px"></h2>
+  <p class="muted" id="qHelp" style="margin:0 0 18px"></p>
+  <div id="opts" style="display:grid;gap:10px" role="radiogroup"></div>
+  <div class="row" style="justify-content:space-between;margin-top:20px"><button class="btn ghost" type="button" id="back">← Back</button><span class="muted" style="font-size:14px">Tip: press 1 to 5 to pick</span></div>
+ </div>
+</section>
+
+<section class="wrap section" id="out" hidden style="max-width:980px" aria-live="polite">
+ <div class="panel" data-reveal style="padding:clamp(24px,4vw,44px)">
+  <span class="tag t-ok">Best fit for you</span>
+  <div style="display:flex;gap:18px;align-items:center;margin-top:14px;flex-wrap:wrap">
+   <span id="bestIc" style="width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:var(--gr-soft);color:var(--gr-ink);flex:none"></span>
+   <div><h2 id="bestName" style="margin:0"></h2><p class="muted" id="bestLine" style="margin:4px 0 0"></p></div>
+  </div>
+  <div class="grid2" style="margin-top:24px;align-items:start">
+   <div><h3>Why this one</h3><ul id="why" style="margin:0;padding-left:20px"></ul></div>
+   <div><h3>Watch out for</h3><ul id="watch" style="margin:0;padding-left:20px"></ul></div>
+  </div>
+  <div class="soft" style="margin-top:22px"><h3>Set it up in Copilot Studio</h3><ol class="steps" id="setup"></ol></div>
+  <div class="row" style="margin-top:20px"><button class="btn ghost" type="button" id="again">Start again</button><a class="btn primary" href="/agent/">Price this agent →</a></div>
+ </div>
+ <div class="panel" data-reveal style="margin-top:18px">
+  <h3>How every option scored for your answers</h3>
+  <div id="board" style="display:grid;gap:12px;margin-top:12px"></div>
+ </div>
+</section>
+
+<section class="wrap section faq" style="padding-top:0;max-width:980px">
+ <h2 data-reveal>Limits worth knowing</h2>
+ <details><summary>How many knowledge sources can one agent have?</summary><p>Up to 500 across all types. Agents using generative orchestration can point at up to 25 SharePoint site addresses.</p></details>
+ <details><summary>How big can uploaded files be?</summary><p>Up to 512 MB each and up to 500 uploaded files per agent. The 500-file limit doesn't apply to SharePoint.</p></details>
+ <details><summary>Why does my agent ignore big SharePoint files?</summary><p>If your tenant has no Microsoft 365 Copilot licences, generative answers from SharePoint can only read files up to 7 MB. Split large files, or use tenant graph grounding if you have the licences.</p></details>
+ <details><summary>Do different sources cost different amounts?</summary><p>A generative answer costs 2 Copilot Credits. Tenant graph grounding costs 10 credits a message, so it is worth it only when the better search matters. <a href="/agent/">Agent Bill</a> works out the monthly total.</p></details>
+</section>
+
+<div class="pk-next"><a href="/instructions/"><span>Next: write instructions that use it well<small>Score your instructions and get paste-in fixes</small></span><span aria-hidden="true">→</span></a></div>

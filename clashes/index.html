@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trigger Clash Finder: find Copilot Studio topics that compete</title>
+<meta name="description" content="Paste trigger phrases or drop an agent export and see which topics compete for the same questions. Free, runs in your browser.">
+<meta property="og:title" content="Trigger Clash Finder: find Copilot Studio topics that compete">
+<meta property="og:description" content="Paste trigger phrases or drop an agent export and see which topics compete for the same questions. Free, runs in your browser.">
+<meta property="og:image" content="https://priceitkit.com/og/clashes.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://priceitkit.com/clashes/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Cpath d='M9 22l5-5 4 4 6-8' stroke='%233DDC84' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='13' r='3' fill='%23FF7A1A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tool.css">
+<link rel="stylesheet" href="/nav.css">
+<script src="/share.js"></script>
+<script src="/site.js" defer></script>
+<script src="/health/jszip.min.js" defer></script>
+</head>
+<body>
+<nav class="pk-nav" aria-label="Site"><a class="pk-home" href="/"><span class="pk-dot"></span>Price It Kit</a><div class="pk-menu" id="pk-menu"><div class="pk-g" style="--gc:#3cc47d"><button class="pk-gb" type="button" aria-expanded="false" aria-controls="pk-p-build"><i></i>Build it</button><div class="pk-panel" id="pk-p-build"><a href="/picker/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h7"/><circle cx="19" cy="17" r="3"/></svg></span><b>Use cases</b><small>Which agent to build first</small></a><a href="/knowledge/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h5"/></svg></span><b>Knowledge picker<span class="pk-new">New</span></b><small>Where your agent should read from</small></a><a href="/charity/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.7-7 10-7 10z"/></svg></span><b>Charity kit</b><small>A free helper agent for a charity</small></a><a href="/agent-card/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="11" r="2"/><path d="M14 10h4M14 14h3"/></svg></span><b>Agent card</b><small>Show who runs your agent</small></a></div></div><div class="pk-g" style="--gc:#f0438a"><button class="pk-gb" type="button" aria-expanded="false" aria-controls="pk-p-break"><i></i>Break it</button><div class="pk-panel" id="pk-p-break"><a href="/health/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 3-7 2 2h3"/></svg></span><b>Health check</b><small>Check an exported agent</small></a><a href="/instructions/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Instructions checker<span class="pk-new">New</span></b><small>Score your agent&#x27;s instructions</small></a><a href="/clashes/" aria-current="page"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/><circle cx="12" cy="12" r="9"/></svg></span><b>Trigger clashes<span class="pk-new">New</span></b><small>Find topics that compete</small></a><a href="/testpack/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L5 19a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-5-10V3"/></svg></span><b>Test pack</b><small>Test questions with answers</small></a></div></div><div class="pk-g" style="--gc:#ff8a3d"><button class="pk-gb" type="button" aria-expanded="false" aria-controls="pk-p-price"><i></i>Price it</button><div class="pk-panel" id="pk-p-price"><a href="/copilot/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 11l2 2 4-4"/></svg></span><b>Copilot licence</b><small>Free Chat or the paid licence?</small></a><a href="/agent/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.3-1.5L14.3 21 12 19.5 9.7 21l-2.4-1.5L5 21z"/><path d="M9 8h6M9 12h6"/></svg></span><b>Agent cost</b><small>Monthly cost of one agent</small></a><a href="/worth/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12M4 8h16"/><path d="M4 8l-2 5h4zM20 8l-2 5h4z"/></svg></span><b>Worth it?</b><small>Time saved against the cost</small></a><a href="/burn/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg></span><b>Credit burn<span class="pk-new">New</span></b><small>When your credits run out</small></a><a href="/tracker/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-5 4 3 7-9"/></svg></span><b>Tracker</b><small>Did it deliver after launch?</small></a></div></div><a class="pk-gb pk-lab" href="/lab/"><i style="background:#3cc47d"></i>Lab</a><div class="pk-disp"><button type="button" data-act="theme" aria-pressed="false">Dark mode</button><button type="button" data-act="contrast" aria-pressed="false">More contrast</button></div></div><div class="pk-tools"><button class="pk-tb" type="button" data-act="share" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="pk-lbl">Share</span></button><button class="pk-tb" type="button" data-act="pdf" aria-label="PDF" title="PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-2"/><path d="M6 14h12v7H6z"/></svg><span class="pk-lbl">PDF</span></button><button class="pk-tb" type="button" data-act="theme" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button><button class="pk-tb" type="button" data-act="contrast" aria-pressed="false" aria-label="More contrast" title="More contrast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><a class="pk-cta" href="/agent/">Price my agent</a><button class="pk-tb pk-burger" type="button" aria-expanded="false" aria-controls="pk-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button></div></nav>
+<main>
+<section class="wrap hero">
+ <span class="eyebrow" style="--gc:var(--pk)"><i></i>Break it · Trigger clash finder</span>
+ <h1>Which topics are <span class="pk-grad">fighting</span> over the same questions?</h1>
+ <p class="lede">When two topics have near-identical trigger phrases, your agent can pick the wrong one. Paste your topics or drop an agent export, and see every clash with a fix.</p>
+ <ul class="pk-checks"><li>Free</li><li>Reads Copilot Studio exports</li><li>Nothing leaves your browser</li></ul>
+</section>
+
+<section class="wrap">
+ <div class="grid2" style="align-items:start">
+  <div class="panel" data-reveal>
+   <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a Copilot Studio solution export (.zip)">
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--pk)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+    <p style="margin:8px 0 0"><b>Drop your agent export (.zip)</b><br><span class="muted" style="font-size:15px">In Copilot Studio: <b>Solutions</b>, pick your solution, then <b>Export</b>. Or paste topics below.</span></p>
+    <input type="file" id="file" accept=".zip" hidden>
+   </div>
+   <p id="zipMsg" class="muted" style="font-size:14px;margin:10px 0 0" aria-live="polite"></p>
+   <label class="lab" for="txt" style="margin-top:18px">Or paste topics and their trigger phrases</label>
+   <p class="muted" style="margin:-4px 0 10px;font-size:14px">Topic name on one line, then one phrase per line. Leave a blank line between topics.</p>
+   <textarea id="txt" spellcheck="false" placeholder="Reset password&#10;I forgot my password&#10;reset my password&#10;&#10;Account locked&#10;my account is locked"></textarea>
+   <div class="row" style="margin-top:14px"><button class="btn ghost" type="button" id="ex">Try an example</button><button class="btn ghost" type="button" id="clr">Clear</button></div>
+  </div>
+  <div class="panel" data-reveal style="--d:.08s" aria-live="polite">
+   <div id="empty" class="muted" style="text-align:center;padding:40px 10px">
+    <svg width="140" height="100" viewBox="0 0 140 100" aria-hidden="true"><circle cx="52" cy="50" r="36" fill="var(--or-soft)" stroke="var(--or)" stroke-width="2"/><circle cx="88" cy="50" r="36" fill="var(--pk-soft)" stroke="var(--pk)" stroke-width="2" fill-opacity=".7"/></svg>
+    <p>Your clashes appear here.</p>
+   </div>
+   <div id="res" class="hidden">
+    <div class="grid3" id="stats"></div>
+    <h3 style="margin:22px 0 10px">Overlap map</h3>
+    <p class="muted" style="margin:0 0 10px;font-size:14px">Darker squares mean two topics share more phrases.</p>
+    <div class="scroll"><div id="map"></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap section" id="cardsWrap" hidden>
+ <h2 data-reveal>Clashes to fix</h2>
+ <p class="muted" data-reveal>Worst first. "Same question" means the phrases ask the same thing in nearly the same words.</p>
+ <div id="cards" style="display:grid;gap:16px;margin-top:18px"></div>
+ <div id="notes" style="margin-top:18px"></div>
+</section>
+
+<section class="wrap section faq" style="padding-top:0">
+ <h2 data-reveal>Good to know</h2>
+ <details><summary>How does it spot a clash?</summary><p>It compares every phrase with every phrase in your other topics, by shared words and by spelling, after ignoring small words like "my", "the" and "how". Phrases that score high are flagged. It's a quick check, not the exact model Copilot Studio uses, so test the agent afterwards.</p></details>
+ <details><summary>My agent picks topics automatically. Does this still matter?</summary><p>Yes. With generative orchestration, the agent mostly uses each topic's description, and trigger phrases still help. If you drop an export, descriptions that overlap are flagged too.</p></details>
+ <details><summary>Limits worth knowing</summary><p>Copilot Studio allows up to 200 trigger phrases per topic and 1,000 topics per agent.</p></details>
+ <details><summary>How do I fix a clash?</summary><p>Merge topics that do the same job. Otherwise, add the words that make each one different ("locked" or "forgot"), remove the shared phrases from the weaker topic, or let the agent ask which one they meant.</p></details>
+</section>
+
+<div class="pk-next"><a href="/instructions/"><span>Check your agent's instructions next<small>Get a score and paste-in fixes</small></span><span aria-hidden="true">→</span></a></div>
+
+</main>
+<footer class="f"><div class="wrap">
+ <p><b style="color:var(--ink)">BUILD IT. <span style="color:var(--or)">BREAK IT.</span> <span style="color:var(--gr)">PRICE IT.</span></b></p>
+ <p>An independent community tool, not affiliated with Microsoft. Limits and prices come from Microsoft's published pages and can change; check them before you rely on them. Made by Paras Dodhia · <a href="https://blog.dodhia.co">The Signal</a>.</p>
+ <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/mindlabco/priceitkit">Source code</a></p>
+ <p class="pk-tm" style="font-size:12px;opacity:.8;margin-top:6px">Microsoft, Copilot and Copilot Studio are trademarks of the Microsoft group of companies. Price It Kit is an independent community project.</p>
+</div></footer>
+<script>
+(function(){
+'use strict';
+var KEY='pk.clash.v1',$=function(id){return document.getElementById(id)},txt=$('txt');
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+var STOP={};('i me my mine we our you your it its is are am was be been do does did can could would should will how what where when why who which the a an to of in on for with and or at by from about please hi hey need want get i\'m im there this that just like any some')
+ .split(' ').forEach(function(w){STOP[w]=1});
+function norm(s){return s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
+function stem(w){if(w.length>5&&/ing$/.test(w))return w.slice(0,-3);if(w.length>4&&/ed$/.test(w))return w.slice(0,-2);if(w.length>4&&/es$/.test(w))return w.slice(0,-2);if(w.length>3&&/s$/.test(w)&&!/ss$/.test(w))return w.slice(0,-1);return w}
+function toks(s){var o={};norm(s).split(' ').forEach(function(w){if(w&&!STOP[w])o[stem(w)]=1});return Object.keys(o)}
+function grams(s){var t=' '+norm(s)+' ',o={};for(var i=0;i<t.length-2;i++)o[t.substr(i,3)]=(o[t.substr(i,3)]||0)+1;return o}
+function dice(a,b){var na=0,nb=0,x=0,k;for(k in a)na+=a[k];for(k in b){nb+=b[k];if(a[k])x+=Math.min(a[k],b[k])}return na+nb?2*x/(na+nb):0}
+function jac(a,b){if(!a.length||!b.length)return 0;var s={},x=0;a.forEach(function(w){s[w]=1});b.forEach(function(w){if(s[w])x++});return x/(a.length+b.length-x)}
+function sim(p,q){if(p.n===q.n)return 1;return Math.max(jac(p.t,q.t),dice(p.g,q.g)*.95)}
+
+function parse(t){
+ var topics=[],cur=null;
+ t.replace(/\r/g,'').split('\n').forEach(function(line){
+  var l=line.trim();
+  if(!l){cur=null;return}
+  var desc=l.match(/^description\s*:\s*(.+)$/i);
+  if(!cur){cur={name:l.replace(/^#+\s*|:$/g,'').slice(0,80),ph:[],desc:''};topics.push(cur);return}
+  if(desc){cur.desc=desc[1];return}
+  l=l.replace(/^([-*•]|\d+[.)])\s*/,'');if(l)cur.ph.push(l);
+ });
+ return topics.filter(function(x){return x.ph.length||x.desc});
+}
+function analyse(topics){
+ var P=[];topics.forEach(function(tp,ti){tp.ph.forEach(function(ph){P.push({ti:ti,s:ph,n:norm(ph),t:toks(ph),g:grams(ph)})})});
+ var pairs={},dups=[];
+ for(var i=0;i<P.length;i++)for(var j=i+1;j<P.length;j++){
+  var a=P[i],b=P[j];var v=sim(a,b);
+  if(a.ti===b.ti){if(v>=.9)dups.push([topics[a.ti].name,a.s,b.s]);continue}
+  if(v<.5)continue;
+  var k=Math.min(a.ti,b.ti)+'|'+Math.max(a.ti,b.ti);
+  (pairs[k]=pairs[k]||{a:Math.min(a.ti,b.ti),b:Math.max(a.ti,b.ti),list:[],w:0});
+  var x=a.ti<b.ti?[a.s,b.s,v]:[b.s,a.s,v];pairs[k].list.push(x);pairs[k].w+=v>=.75?1:.5;
+ }
+ var D=[];
+ for(var x=0;x<topics.length;x++)for(var y=x+1;y<topics.length;y++){
+  if(topics[x].desc&&topics[y].desc){var dv=Math.max(jac(toks(topics[x].desc),toks(topics[y].desc)),dice(grams(topics[x].desc),grams(topics[y].desc))*.9);if(dv>=.5)D.push([topics[x].name,topics[y].name,dv])}
+ }
+ var list=Object.keys(pairs).map(function(k){var p=pairs[k];p.list.sort(function(m,n){return n[2]-m[2]});return p}).sort(function(m,n){return n.w-m.w});
+ return{P:P,list:list,dups:dups,D:D};
+}
+function render(){
+ var t=txt.value;try{localStorage.setItem(KEY,JSON.stringify({t:t}))}catch(e){}
+ var topics=parse(t);
+ if(topics.length<2){$('empty').classList.remove('hidden');$('res').classList.add('hidden');$('cardsWrap').hidden=true;return}
+ var r=analyse(topics),same=0;r.list.forEach(function(p){p.list.forEach(function(x){if(x[2]>=.75)same++})});
+ $('empty').classList.add('hidden');$('res').classList.remove('hidden');
+ $('stats').innerHTML=[['Topics',topics.length,''],['Phrases',r.P.length,''],['Clashing pairs',r.list.reduce(function(s,p){return s+p.list.length},0),same+' are the same question']].map(function(s){return'<div class="stat"><small>'+s[0]+'</small><b data-n="'+s[1]+'">0</b><span>'+esc(s[2])+'</span></div>'}).join('');
+ [].forEach.call($('stats').querySelectorAll('b'),function(b){window.pkCount?pkCount(b,+b.dataset.n):b.textContent=b.dataset.n});
+ // overlap map: share of each topic's phrases involved in a clash with the other
+ var show=topics.map(function(_,i){return i});
+ if(topics.length>14){var inv={};r.list.forEach(function(p){inv[p.a]=(inv[p.a]||0)+p.w;inv[p.b]=(inv[p.b]||0)+p.w});show=show.sort(function(a,b){return(inv[b]||0)-(inv[a]||0)}).slice(0,14)}
+ var M={};r.list.forEach(function(p){M[p.a+'|'+p.b]=M[p.b+'|'+p.a]=Math.min(1,p.w/Math.max(2,Math.min(topics[p.a].ph.length,topics[p.b].ph.length)))});
+ var n=show.length,cell=Math.max(26,Math.min(40,Math.floor(320/n)));
+ var h='<div style="display:grid;grid-template-columns:minmax(90px,160px) repeat('+n+','+cell+'px);gap:3px;align-items:center;font-size:12px">';
+ h+='<span></span>'+show.map(function(i){return'<span title="'+esc(topics[i].name)+'" style="writing-mode:vertical-rl;transform:rotate(180deg);height:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute)">'+esc(topics[i].name)+'</span>'}).join('');
+ show.forEach(function(i){h+='<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600" title="'+esc(topics[i].name)+'">'+esc(topics[i].name)+'</span>';
+  show.forEach(function(j){var v=i===j?-1:(M[i+'|'+j]||0);
+   var bg=v<0?'var(--card)':v===0?'var(--gr-soft)':'color-mix(in srgb,var(--pk) '+Math.round(18+v*70)+'%,var(--panel))';
+   h+='<span class="pop" style="animation-delay:'+((i+j)*12)+'ms;height:'+cell+'px;border-radius:7px;background:'+bg+'" title="'+(v<0?'':esc(topics[i].name+' and '+topics[j].name+(v?': clashing':': no clash')))+'"></span>'})});
+ $('map').innerHTML=h+'</div>';
+ // cards
+ $('cardsWrap').hidden=false;
+ if(!r.list.length)$('cards').innerHTML='<div class="soft"><span class="tag t-ok">All clear</span><p style="margin:10px 0 0">No two topics share near-identical phrases. Nice work.</p></div>';
+ else $('cards').innerHTML=r.list.slice(0,25).map(function(p,ix){
+  var A=topics[p.a].name,B=topics[p.b].name,hi=p.list.filter(function(x){return x[2]>=.75}).length;
+  return'<div class="soft pop" style="animation-delay:'+(ix*40)+'ms"><div class="row" style="justify-content:space-between"><h3 style="margin:0">'+esc(A)+' <span class="muted" style="font-weight:400">and</span> '+esc(B)+'</h3><span class="tag '+(hi?'t-bad':'t-warn')+'">'+(hi?hi+' same question'+(hi>1?'s':''):p.list.length+' close')+'</span></div>'+
+  '<div class="scroll" style="margin-top:12px"><table class="t"><thead><tr><th>'+esc(A)+'</th><th>'+esc(B)+'</th><th style="width:120px">Match</th></tr></thead><tbody>'+
+  p.list.slice(0,8).map(function(x){return'<tr><td>'+esc(x[0])+'</td><td>'+esc(x[1])+'</td><td><div class="meter '+(x[2]>=.75?'bad':'warn')+'"><i style="width:'+Math.round(x[2]*100)+'%"></i></div></td></tr>'}).join('')+
+  '</tbody></table></div><p class="muted" style="margin:12px 0 0;font-size:15px"><b style="color:var(--ink)">Fix:</b> '+(hi>=3?'These look like the same job. Consider merging them into one topic.':'Remove the shared phrases from one topic, and add words that make each different, like what makes "'+esc(A)+'" unlike "'+esc(B)+'".')+'</p></div>';
+ }).join('');
+ var notes=[];
+ topics.forEach(function(tp){if(tp.ph.length>200)notes.push(['t-bad',esc(tp.name)+' has '+tp.ph.length+' phrases. Copilot Studio allows up to 200 per topic.']);else if(tp.ph.length&&tp.ph.length<5)notes.push(['t-warn',esc(tp.name)+' has only '+tp.ph.length+' phrase'+(tp.ph.length>1?'s':'')+'. Add a few more ways people really ask.'])});
+ r.dups.slice(0,10).forEach(function(d){notes.push(['t-info','In '+esc(d[0])+', "'+esc(d[1])+'" and "'+esc(d[2])+'" say the same thing. Keep one and use a different wording for the other.'])});
+ r.D.forEach(function(d){notes.push(['t-warn','The descriptions of '+esc(d[0])+' and '+esc(d[1])+' overlap. With generative orchestration the agent chooses topics by description, so make each one say what is different.'])});
+ $('notes').innerHTML=notes.length?'<div class="soft"><h3>Other things we noticed</h3>'+notes.map(function(x){return'<p style="margin:8px 0"><span class="tag '+x[0]+'">'+(x[0]==='t-bad'?'Fix':x[0]==='t-warn'?'Improve':'Tidy')+'</span> '+x[1]+'</p>'}).join('')+'</div>':'';
+}
+var tm;txt.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(render,300)});
+var EX='Reset password\nI forgot my password\nreset my password\nchange my password\nI can\'t log in\npassword not working\n\nAccount locked\nmy account is locked\nI am locked out\nunlock my account\nI can\'t log in\ntoo many password attempts\n\nNew laptop\nI need a new laptop\norder a laptop\nmy laptop is broken\nreplace my computer\nlaptop request\n\nBroken equipment\nmy laptop is broken\nmy monitor is not working\nkeyboard broken\nreport broken equipment\n\nVPN help\nVPN not connecting\nhow do I set up VPN\nVPN keeps dropping\nwork from home access';
+$('ex').onclick=function(){txt.value=EX;render()};
+$('clr').onclick=function(){txt.value='';render();$('zipMsg').textContent=''};
+// agent export
+var drop=$('drop'),file=$('file');
+drop.onclick=function(){file.click()};drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click()}};
+['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+drop.addEventListener('drop',function(e){if(e.dataTransfer.files[0])readZip(e.dataTransfer.files[0])});
+file.onchange=function(){if(file.files[0])readZip(file.files[0])};
+function yamlList(src,key){var lines=src.split(/\r?\n/),out=[],ind=-1;
+ for(var i=0;i<lines.length;i++){var m=lines[i].match(/^(\s*)([A-Za-z]+):\s*(.*)$/);
+  if(ind<0){if(m&&m[2]===key){ind=m[1].length}continue}
+  var it=lines[i].match(/^(\s*)-\s+(.*)$/);
+  if(it&&it[1].length>=ind){out.push(it[2].replace(/^["']|["']$/g,''));continue}
+  if(lines[i].trim()&&lines[i].match(/^\s*/)[0].length<=ind)break}
+ return out}
+function yamlVal(src,key){var m=src.match(new RegExp('^\\s*'+key+':\\s*(.*)$','m'));if(!m)return'';
+ if(/^[|>]-?\s*$/.test(m[1])){var after=src.slice(src.indexOf(m[0])+m[0].length).split(/\r?\n/).slice(1),ind=null,o=[];
+  for(var i=0;i<after.length;i++){var l=after[i];if(!l.trim()){o.push('');continue}var w=l.match(/^\s*/)[0].length;if(ind===null)ind=w;if(w<ind)break;o.push(l.slice(ind))}return o.join(' ').trim()}
+ return m[1].replace(/^["']|["']$/g,'')}
+function readZip(f){
+ $('zipMsg').textContent='Reading '+f.name+'…';
+ if(!window.JSZip){$('zipMsg').textContent='Still loading the zip reader. Try again in a second.';return}
+ JSZip.loadAsync(f).then(function(z){
+  var jobs=[];
+  z.forEach(function(p,entry){if(/botcomponents\/[^/]*\.topic\.[^/]*\/data$/i.test(p))jobs.push(entry.async('string').then(function(s){
+   var folder=p.split('/').slice(-2)[0],name=yamlVal(s,'displayName')||folder.split('.topic.').pop();
+   return{name:name.slice(0,80),ph:yamlList(s,'triggerQueries'),desc:yamlVal(s,'modelDescription')}}))});
+  if(!jobs.length){$('zipMsg').textContent='No topics found. Make sure this is a Copilot Studio solution export.';return}
+  return Promise.all(jobs).then(function(ts){
+   ts=ts.filter(function(t){return t.ph.length||t.desc}).sort(function(a,b){return a.name.localeCompare(b.name)});
+   txt.value=ts.map(function(t){return t.name+'\n'+(t.desc?'Description: '+t.desc.replace(/\n/g,' ')+'\n':'')+t.ph.join('\n')}).join('\n\n');
+   $('zipMsg').textContent='Read '+ts.length+' topics from '+f.name+'. You can edit them below.';render();
+  });
+ }).catch(function(){$('zipMsg').textContent='That file could not be read as a zip.'});
+}
+try{var s=JSON.parse(localStorage.getItem(KEY)||'{}');if(typeof s.t==='string')txt.value=s.t}catch(e){}
+document.addEventListener('DOMContentLoaded',render);
+})();
+
+</script>
+</body>
+</html>

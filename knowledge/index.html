@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knowledge Source Picker: where should your Copilot Studio agent read from?</title>
+<meta name="description" content="Answer six questions and get the best knowledge source for your Copilot Studio agent, with the limits and set-up steps. Free.">
+<meta property="og:title" content="Knowledge Source Picker: where should your Copilot Studio agent read from?">
+<meta property="og:description" content="Answer six questions and get the best knowledge source for your Copilot Studio agent, with the limits and set-up steps. Free.">
+<meta property="og:image" content="https://priceitkit.com/og/knowledge.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://priceitkit.com/knowledge/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Cpath d='M9 22l5-5 4 4 6-8' stroke='%233DDC84' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='13' r='3' fill='%23FF7A1A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tool.css">
+<link rel="stylesheet" href="/nav.css">
+<script src="/share.js"></script>
+<script src="/site.js" defer></script>
+</head>
+<body>
+<nav class="pk-nav" aria-label="Site"><a class="pk-home" href="/"><span class="pk-dot"></span>Price It Kit</a><div class="pk-menu" id="pk-menu"><div class="pk-g" style="--gc:#3cc47d"><button class="pk-gb" type="button" aria-expanded="false" aria-controls="pk-p-build"><i></i>Build it</button><div class="pk-panel" id="pk-p-build"><a href="/picker/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h7"/><circle cx="19" cy="17" r="3"/></svg></span><b>Use cases</b><small>Which agent to build first</small></a><a href="/knowledge/" aria-current="page"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h5"/></svg></span><b>Knowledge picker<span class="pk-new">New</span></b><small>Where your agent should read from</small></a><a href="/charity/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.7-7 10-7 10z"/></svg></span><b>Charity kit</b><small>A free helper agent for a charity</small></a><a href="/agent-card/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="11" r="2"/><path d="M14 10h4M14 14h3"/></svg></span><b>Agent card</b><small>Show who runs your agent</small></a></div></div><div class="pk-g" style="--gc:#f0438a"><button class="pk-gb" type="button" aria-expanded="false" aria-controls="pk-p-break"><i></i>Break it</button><div class="pk-panel" id="pk-p-break"><a href="/health/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 3-7 2 2h3"/></svg></span><b>Health check</b><small>Check an exported agent</small></a><a href="/instructions/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Instructions checker<span class="pk-new">New</span></b><small>Score your agent&#x27;s instructions</small></a><a href="/clashes/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/><circle cx="12" cy="12" r="9"/></svg></span><b>Trigger clashes<span class="pk-new">New</span></b><small>Find topics that compete</small></a><a href="/testpack/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L5 19a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-5-10V3"/></svg></span><b>Test pack</b><small>Test questions with answers</small></a></div></div><div class="pk-g" style="--gc:#ff8a3d"><button class="pk-gb" type="button" aria-expanded="false" aria-controls="pk-p-price"><i></i>Price it</button><div class="pk-panel" id="pk-p-price"><a href="/copilot/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 11l2 2 4-4"/></svg></span><b>Copilot licence</b><small>Free Chat or the paid licence?</small></a><a href="/agent/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.3-1.5L14.3 21 12 19.5 9.7 21l-2.4-1.5L5 21z"/><path d="M9 8h6M9 12h6"/></svg></span><b>Agent cost</b><small>Monthly cost of one agent</small></a><a href="/worth/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12M4 8h16"/><path d="M4 8l-2 5h4zM20 8l-2 5h4z"/></svg></span><b>Worth it?</b><small>Time saved against the cost</small></a><a href="/burn/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg></span><b>Credit burn<span class="pk-new">New</span></b><small>When your credits run out</small></a><a href="/tracker/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-5 4 3 7-9"/></svg></span><b>Tracker</b><small>Did it deliver after launch?</small></a></div></div><a class="pk-gb pk-lab" href="/lab/"><i style="background:#3cc47d"></i>Lab</a><div class="pk-disp"><button type="button" data-act="theme" aria-pressed="false">Dark mode</button><button type="button" data-act="contrast" aria-pressed="false">More contrast</button></div></div><div class="pk-tools"><button class="pk-tb" type="button" data-act="share" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="pk-lbl">Share</span></button><button class="pk-tb" type="button" data-act="pdf" aria-label="PDF" title="PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-2"/><path d="M6 14h12v7H6z"/></svg><span class="pk-lbl">PDF</span></button><button class="pk-tb" type="button" data-act="theme" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button><button class="pk-tb" type="button" data-act="contrast" aria-pressed="false" aria-label="More contrast" title="More contrast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><a class="pk-cta" href="/agent/">Price my agent</a><button class="pk-tb pk-burger" type="button" aria-expanded="false" aria-controls="pk-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button></div></nav>
+<main>
+<section class="wrap hero">
+ <span class="eyebrow" style="--gc:var(--gr)"><i></i>Build it · Knowledge picker</span>
+ <h1>Where should your agent <span class="pk-grad">read its answers</span> from?</h1>
+ <p class="lede">SharePoint, uploaded files, a website, a table or a business system? Answer six short questions and get the best fit, the limits to know, and where to click.</p>
+ <ul class="pk-checks"><li>Free</li><li>About 1 minute</li><li>One question at a time</li></ul>
+</section>
+
+<section class="wrap" style="max-width:860px">
+ <div class="panel" data-reveal id="wiz">
+  <div class="row" style="justify-content:space-between"><span class="muted" style="font-weight:600;font-size:14px" id="qNum">Question 1 of 6</span><span id="dots" class="row" style="gap:6px" aria-hidden="true"></span></div>
+  <h2 id="qTxt" tabindex="-1" style="margin:14px 0 4px"></h2>
+  <p class="muted" id="qHelp" style="margin:0 0 18px"></p>
+  <div id="opts" style="display:grid;gap:10px" role="radiogroup"></div>
+  <div class="row" style="justify-content:space-between;margin-top:20px"><button class="btn ghost" type="button" id="back">← Back</button><span class="muted" style="font-size:14px">Tip: press 1 to 5 to pick</span></div>
+ </div>
+</section>
+
+<section class="wrap section" id="out" hidden style="max-width:980px" aria-live="polite">
+ <div class="panel" data-reveal style="padding:clamp(24px,4vw,44px)">
+  <span class="tag t-ok">Best fit for you</span>
+  <div style="display:flex;gap:18px;align-items:center;margin-top:14px;flex-wrap:wrap">
+   <span id="bestIc" style="width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:var(--gr-soft);color:var(--gr-ink);flex:none"></span>
+   <div><h2 id="bestName" style="margin:0"></h2><p class="muted" id="bestLine" style="margin:4px 0 0"></p></div>
+  </div>
+  <div class="grid2" style="margin-top:24px;align-items:start">
+   <div><h3>Why this one</h3><ul id="why" style="margin:0;padding-left:20px"></ul></div>
+   <div><h3>Watch out for</h3><ul id="watch" style="margin:0;padding-left:20px"></ul></div>
+  </div>
+  <div class="soft" style="margin-top:22px"><h3>Set it up in Copilot Studio</h3><ol class="steps" id="setup"></ol></div>
+  <div class="row" style="margin-top:20px"><button class="btn ghost" type="button" id="again">Start again</button><a class="btn primary" href="/agent/">Price this agent →</a></div>
+ </div>
+ <div class="panel" data-reveal style="margin-top:18px">
+  <h3>How every option scored for your answers</h3>
+  <div id="board" style="display:grid;gap:12px;margin-top:12px"></div>
+ </div>
+</section>
+
+<section class="wrap section faq" style="padding-top:0;max-width:980px">
+ <h2 data-reveal>Limits worth knowing</h2>
+ <details><summary>How many knowledge sources can one agent have?</summary><p>Up to 500 across all types. Agents using generative orchestration can point at up to 25 SharePoint site addresses.</p></details>
+ <details><summary>How big can uploaded files be?</summary><p>Up to 512 MB each and up to 500 uploaded files per agent. The 500-file limit doesn't apply to SharePoint.</p></details>
+ <details><summary>Why does my agent ignore big SharePoint files?</summary><p>If your tenant has no Microsoft 365 Copilot licences, generative answers from SharePoint can only read files up to 7 MB. Split large files, or use tenant graph grounding if you have the licences.</p></details>
+ <details><summary>Do different sources cost different amounts?</summary><p>A generative answer costs 2 Copilot Credits. Tenant graph grounding costs 10 credits a message, so it is worth it only when the better search matters. <a href="/agent/">Agent Bill</a> works out the monthly total.</p></details>
+</section>
+
+<div class="pk-next"><a href="/instructions/"><span>Next: write instructions that use it well<small>Score your instructions and get paste-in fixes</small></span><span aria-hidden="true">→</span></a></div>
+
+</main>
+<footer class="f"><div class="wrap">
+ <p><b style="color:var(--ink)">BUILD IT. <span style="color:var(--or)">BREAK IT.</span> <span style="color:var(--gr)">PRICE IT.</span></b></p>
+ <p>An independent community tool, not affiliated with Microsoft. Limits and prices come from Microsoft's published pages and can change; check them before you rely on them. Made by Paras Dodhia · <a href="https://blog.dodhia.co">The Signal</a>.</p>
+ <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/mindlabco/priceitkit">Source code</a></p>
+ <p class="pk-tm" style="font-size:12px;opacity:.8;margin-top:6px">Microsoft, Copilot and Copilot Studio are trademarks of the Microsoft group of companies. Price It Kit is an independent community project.</p>
+</div></footer>
+<script>
+(function(){
+'use strict';
+var KEY='pk.know.v1',$=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+var Q=[
+ {k:'where',q:'Where does the information live today?',h:'Pick the main place. You can add more sources later.',o:[['sp','SharePoint or OneDrive','Policies, guides, team sites'],['files','Files on someone\'s computer','PDFs, Word or PowerPoint files'],['web','A public website','Pages anyone can visit'],['table','Rows in a table','A list, Dataverse table or spreadsheet of records'],['sys','A business system','Such as ServiceNow, Salesforce or a ticket system']]},
+ {k:'who',q:'Who will ask the agent questions?',h:'This decides whether people sign in.',o:[['staff','Staff who sign in with a work account'],['public','The public, on a website','No sign-in']]},
+ {k:'perm',q:'Should people only get answers from things they\'re allowed to open?',h:'For example, managers see the pay policy and others don\'t.',o:[['yes','Yes, respect who can see what'],['no','No, the same answers for everyone']]},
+ {k:'change',q:'How often does the information change?',o:[['daily','Every day or week'],['monthly','Every month or so'],['rarely','Rarely']]},
+ {k:'size',q:'Roughly how much is there?',o:[['few','A few files or pages','Under 50'],['hundreds','Hundreds'],['thousands','Thousands or more']]},
+ {k:'kind',q:'What do people mostly ask about?',o:[['docs','What a document says','"What is our leave policy?"'],['records','A specific record or number','"What is the status of order 1042?"'],['both','Both']]}
+];
+var IC={sp:'<path d="M4 6h16v12H4z"/><path d="M4 10h16M9 6v12"/>',up:'<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',dv:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',con:'<path d="M9 7H6a4 4 0 0 0 0 8h3M15 7h3a4 4 0 0 1 0 8h-3M8 11h8"/>'};
+var SRC={
+ sp:{name:'SharePoint',line:'Point the agent at your SharePoint sites or folders.',setup:['Open your agent and go to the <b>Knowledge</b> tab.','Select <b>Add knowledge</b>, then <b>SharePoint</b>.','Paste the site or folder address (up to 25 with generative orchestration), then <b>Add</b>.','In <b>Settings</b> → <b>Security</b>, make sure people sign in with Microsoft so answers respect their access.','Test with a question only some people should see.']},
+ up:{name:'Uploaded files',line:'Upload your files straight into the agent.',setup:['Open your agent and go to the <b>Knowledge</b> tab.','Select <b>Add knowledge</b>, then <b>Upload file</b>.','Drag in your files (up to 512 MB each, 500 files in total).','Write down who owns each file and a date to re-upload new versions.','Test with a question from each file.']},
+ web:{name:'Public website',line:'Let the agent answer from your public web pages.',setup:['Open your agent and go to the <b>Knowledge</b> tab.','Select <b>Add knowledge</b>, then <b>Public website</b>.','Enter your site address, as specific as you can (for example a /help section).','Turn off <b>Use information from the Web</b> in Settings so it doesn\'t wander to other sites.','Test with a question whose answer is only on your site.']},
+ dv:{name:'Dataverse table',line:'Answer from rows in a table, always up to date.',setup:['Put the records in a Dataverse table (or connect your list to one).','Open your agent and go to the <b>Knowledge</b> tab.','Select <b>Add knowledge</b>, then <b>Dataverse</b>, and pick the table.','Add a short description of each column so the agent knows what it means.','Test with a question about one specific record.']},
+ con:{name:'Connector to your system',line:'Fetch answers live from the system people already use.',setup:['Open your agent and go to the <b>Knowledge</b> tab.','Select <b>Add knowledge</b> and look for your system in the list.','If it isn\'t listed, add a <b>tool</b> using a Power Platform connector that looks up a record.','Sign in with an account that has only the access the agent needs.','Test with a question about one record, then one it shouldn\'t see.']}
+};
+var A={},step=0;
+function score(){var s={sp:0,up:0,web:0,dv:0,con:0},why={sp:[],up:[],web:[],dv:[],con:[]},watch={sp:[],up:[],web:[],dv:[],con:[]};
+ function add(k,n,w){s[k]+=n;if(w)(n>0?why:watch)[k].push(w)}
+ var W=A.where;
+ add('sp',W==='sp'?4:W==='files'?1:0,W==='sp'?'Your information is already in SharePoint, so there is nothing to move.':W==='files'?'Moving your files to SharePoint keeps one copy that people can update.':'');
+ add('up',W==='files'?4:W==='sp'?1:0,W==='files'?'Your files are ready to upload as they are.':'');
+ add('web',W==='web'?5:0,W==='web'?'Your information is already on a public site.':'');
+ add('dv',W==='table'?5:0,W==='table'?'Your information is already rows in a table.':'');
+ add('con',W==='sys'?5:0,W==='sys'?'Your information lives in a business system, so the agent can read it there.':'');
+ if(A.who==='public'){add('sp',-5,'SharePoint needs people to sign in, so it doesn\'t suit a public website.');add('up',2,'Uploaded files work without sign-in, so they suit a public agent.');add('web',3,'A public site suits a public agent.');add('con',-1,'Public visitors usually shouldn\'t reach a business system.');add('dv',-1,'A public agent would need a service account to read the table.')}
+ else{add('sp',1,'Your staff already sign in, so SharePoint can use their access.')}
+ if(A.perm==='yes'){add('sp',4,'Answers respect each person\'s SharePoint access.');add('up',-4,'Uploaded files are open to everyone who can use the agent: there is no per-person access.');add('web',-3,'Anything on a public site is visible to everyone.');add('con',1,'Most connectors can use each person\'s own sign-in.');add('dv',1,'Dataverse security roles can limit who sees which rows.')}
+ if(A.change==='daily'){add('up',-4,'Daily changes mean re-uploading files all the time.');add('sp',2,'Edits in SharePoint show up without re-uploading.');add('dv',2,'Table changes are read straight away.');add('con',2,'A connector reads the live system.')}
+ else if(A.change==='monthly'){add('up',-1,'Monthly changes mean someone must remember to re-upload.')}
+ else add('up',1,'Rarely-changing files suit uploads well.');
+ if(A.size==='thousands'){add('up',-3,'Uploads stop at 500 files per agent.');add('sp',1,'The 500-file limit doesn\'t apply to SharePoint.')}
+ if(A.kind==='records'){add('dv',4,'Questions about one record are what tables are good at.');add('con',3,'A connector can fetch one record by its number.');add('sp',-2,'Documents are poor at answering "what is the status of order 1042?"');add('up',-2,'');add('web',-2,'')}
+ else if(A.kind==='docs'){add('dv',-2,'Tables are poor at answering what a document says.');add('con',-1,'')}
+ if(A.who==='staff'&&A.where==='sp')watch.sp.push('Without Microsoft 365 Copilot licences in your tenant, generative answers only read SharePoint files up to 7 MB. Split big files.');
+ watch.sp.push('Agents with generative orchestration can point at up to 25 SharePoint site addresses.');
+ watch.up.push('Someone must own each file and re-upload it when it changes, or answers go stale.');
+ watch.web.push('Only public pages work. Pages behind a sign-in are invisible to it.');
+ watch.dv.push('Give the table and its columns clear names and descriptions, or answers get muddled.');
+ watch.con.push('Use an account with only the access the agent needs. Anything it can read, people can ask about.');
+ Object.keys(s).forEach(function(k){if(A.kind!=='records'&&k!=='dv'&&k!=='con')watch[k].push('Each generative answer costs 2 Copilot Credits.')});
+ var rank=Object.keys(s).sort(function(a,b){return s[b]-s[a]});
+ return{s:s,why:why,watch:watch,rank:rank};
+}
+function ico(k,sz){return'<svg width="'+(sz||30)+'" height="'+(sz||30)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>'}
+function show(){
+ if(step>=Q.length)return result();
+ $('out').hidden=true;$('wiz').classList.remove('hidden');
+ var q=Q[step];$('qNum').textContent='Question '+(step+1)+' of '+Q.length;$('qTxt').textContent=q.q;$('qHelp').textContent=q.h||'';$('qHelp').style.display=q.h?'':'none';
+ $('dots').innerHTML=Q.map(function(_,i){return'<i style="width:26px;height:6px;border-radius:9px;background:'+(i<=step?'var(--gr)':'var(--line)')+';transition:background .3s"></i>'}).join('');
+ $('opts').innerHTML=q.o.map(function(o,i){var on=A[q.k]===o[0];return'<button type="button" role="radio" aria-checked="'+on+'" data-v="'+o[0]+'" class="btn pop" style="animation-delay:'+i*40+'ms;justify-content:flex-start;text-align:left;min-height:64px;padding:12px 16px;gap:14px;'+(on?'border-color:var(--gr);background:var(--gr-soft)':'')+'"><span style="width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--card);flex:none;font-size:14px">'+(i+1)+'</span><span><b style="font-weight:650">'+esc(o[1])+'</b>'+(o[2]?'<br><span class="muted" style="font-weight:400;font-size:14px">'+esc(o[2])+'</span>':'')+'</span></button>'}).join('');
+ [].forEach.call($('opts').children,function(b){b.onclick=function(){A[q.k]=b.dataset.v;save();step++;setTimeout(show,140)}});
+ $('back').style.visibility=step?'visible':'hidden';
+ if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#wiz'))$('qTxt').focus();
+}
+function result(){
+ var r=score(),b=r.rank[0],S=SRC[b];$('wiz').classList.add('hidden');$('out').hidden=false;
+ $('bestIc').innerHTML=ico(b==='up'?'up':b,34);$('bestName').textContent=S.name;$('bestLine').textContent=S.line;
+ var li=function(a){return a.filter(Boolean).slice(0,5).map(function(x){return'<li style="margin:6px 0">'+esc(x)+'</li>'}).join('')};
+ $('why').innerHTML=li(r.why[b])||'<li>It fits your answers best overall.</li>';$('watch').innerHTML=li(r.watch[b]);
+ $('setup').innerHTML=S.setup.map(function(x){return'<li><span>'+x+'</span></li>'}).join('');
+ var mx=Math.max.apply(null,r.rank.map(function(k){return r.s[k]})),mn=Math.min.apply(null,r.rank.map(function(k){return r.s[k]}));
+ $('board').innerHTML=r.rank.map(function(k,i){var pct=mx===mn?100:Math.round(15+85*(r.s[k]-mn)/(mx-mn));
+  return'<div style="display:grid;grid-template-columns:40px minmax(120px,200px) 1fr;gap:12px;align-items:center"><span style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:'+(i?'var(--card)':'var(--gr-soft)')+';color:'+(i?'var(--mute)':'var(--gr-ink)')+'">'+ico(k,20)+'</span><b style="font-weight:'+(i?500:700)+'">'+SRC[k].name+'</b><div class="meter'+(i?' warn':'')+'"><i style="width:0" data-w="'+pct+'"></i></div></div>'}).join('');
+ requestAnimationFrame(function(){[].forEach.call($('board').querySelectorAll('i[data-w]'),function(x,i){setTimeout(function(){x.style.width=x.dataset.w+'%'},80+i*90)})});
+ $('out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({a:A,s:step+1}))}catch(e){}}
+$('back').onclick=function(){if(step>0){step--;show()}};
+$('again').onclick=function(){A={};step=0;save();show();window.scrollTo({top:0})};
+document.addEventListener('keydown',function(e){if($('wiz').classList.contains('hidden')||/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;var n=+e.key;if(n>=1&&n<=Q[step].o.length){$('opts').children[n-1].click()}});
+try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.a){A=o.a;step=Math.min(Q.length,o.s||0);Q.forEach(function(q,i){if(!A[q.k]&&i<step)step=i})}}catch(e){}
+document.addEventListener('DOMContentLoaded',show);
+})();
+
+</script>
+</body>
+</html>
