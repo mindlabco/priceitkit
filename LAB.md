@@ -5,7 +5,7 @@ Paras does not need to step in; anything that needs him gets the `needs-paras` l
 
 ## 1. Release schedule (`lab/roadmap.json`)
 
-Each item has `slug`, `name`, `group` (build / break / price), `date` (launch day, 7am Toronto time),
+Each item has `slug`, `name`, `group` (build / break / price), `date` (launch day, 10:00 a.m. Toronto time),
 `status` (planned → building → built → live), `desc`, and a `brief`.
 
 - **Build ahead.** When a planned item's date is 14 days away or less, build it on branch `lab/<slug>`:
@@ -23,7 +23,10 @@ Each item has `slug`, `name`, `group` (build / break / price), `date` (launch da
     microsoft.com, and link the source in the page.
   - Test with Playwright at 390 and 1280 px: no page errors, no sideways scrolling.
   - Set status to `built` on the branch. Leave the release date as it is.
-- **Launch on the day.** On or after the date, merge `lab/<slug>` into `main` (fast-forward or
+- **Launch on the day at 10:00 a.m. Toronto.** The early-morning run gets the branch fully built and tested,
+  prepares the LinkedIn press release (section 7) and books a one-off scheduled task for 10:00 a.m. that day.
+  That 10:00 task does the launch below and then publishes the press release.
+- **Launch steps.** On or after the date (never before 10:00 a.m. Toronto on the day), merge `lab/<slug>` into `main` (fast-forward or
   merge commit), set status `live`, move the `isnew` flag from older tools, rerun
   `python3 _build/nav.py`, push, wait about a minute and check `https://priceitkit.com/<slug>/` loads.
 - If a build can't be finished in time, keep the date, label an issue `needs-paras`, and say why.
@@ -71,3 +74,22 @@ and no claims you can't reasonably accept. Never add a person's name. Comment an
 - Add new pages to `sitemap.xml`. `.github/workflows/indexnow.yml` tells Bing about changes automatically.
 - New pages that should be counted must also be added to `PK_PAGES` in the blog repo's `pk/_common.php`
   (open a pull request there; Paras merges it).
+
+## 7. LinkedIn press release for every launch
+
+Every new tool gets a LinkedIn press release with a custom image, published from Paras's profile (Taplio)
+at 10:00 a.m. Toronto on launch day, right after the tool is live. Paras asked for this on 11 Dec 2026; no approval needed.
+
+- Text: a short press-release-style post in plain English. Hook line naming the problem, "Today: <Tool name>,
+  a free tool on priceitkit.com", what it does in 2-3 lines, 3 short bullets (who it's for / what you get / what it checks),
+  "Free, no sign-up, your numbers stay in your browser.", and "Works alongside Microsoft's own Copilot tools." Link goes in
+  the first comment, not the post: https://priceitkit.com/<slug>/?utm_source=linkedin&utm_medium=organic&utm_campaign=launch&utm_content=<slug>
+  End with one question to invite comments. 3-5 hashtags (#CopilotStudio #MicrosoftCopilot #PowerPlatform ...).
+- Image: 1200x1200 PNG in the site brand (charcoal background, soft orange #ff8a3d and green #3cc47d, Inter):
+  "NEW TOOL" label, the tool name, one-line promise, a real screenshot of the live tool (Playwright, 1280 px), and
+  "priceitkit.com · free". No Microsoft logos, no Copilot brand colours, no Mindlab. Look at it before using it.
+- Never mention Mindlab, any employer, client or bank, that Paras has more than one job, or any non-Microsoft AI vendor.
+  Only state Microsoft facts checked that day on microsoft.com or learn.microsoft.com.
+- Holiday pause: if launch day is 22 Dec 2026 - 2 Jan 2027, launch the tool as normal but schedule the post for
+  Mon 4 Jan 2027 at 10:00 a.m.
+- If the launch fails, do not post. Paid ads are never started from here; Paras approves those himself.

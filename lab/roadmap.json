@@ -1,5 +1,5 @@
 {
- "note": "The Lab release plan. A daily scheduled task builds each planned tool on branch lab/<slug> before its date and launches it on its date (7am Toronto time). status: planned -> building -> built -> live.",
+ "note": "The Lab release plan. A daily scheduled task builds each planned tool on branch lab/<slug> before its date and launches it on its date at 10:00 a.m. Toronto time, with a LinkedIn press release. status: planned -> building -> built -> live.",
  "items": [
   {"slug":"instructions","name":"Instructions Checker","group":"break","date":"2026-12-11","status":"live","desc":"Score your agent's instructions and get paste-in fixes."},
   {"slug":"clashes","name":"Trigger Clash Finder","group":"break","date":"2026-12-11","status":"live","desc":"Find topics that compete for the same questions."},
