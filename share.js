@@ -2,6 +2,7 @@
 window.PK_KEYS=function(p){
  var c=p.match(/^\/copilot\/(fr|es|hi|zh)(\.html)?$/);
  if(c)return['copilot-be-v4-'+c[1]];
+ if(/^\/agent\/(fr|es)(\.html)?$/.test(p))return['agentbill.v1','agentbill.v1.m','agentbill.v1.w'];
  return({'/copilot/':['copilot-be-v4-en'],'/copilot/index.html':['copilot-be-v4-en'],
   '/agent/':['agentbill.v1','agentbill.v1.m','agentbill.v1.w'],
   '/worth/':['worth.v1','worth.v1.m','agentbill.v1.result'],
@@ -14,6 +15,7 @@ window.PK_KEYS=function(p){
    The person's own saved answers are backed up so they can go back to them. */
 (function(){
  var d=document.documentElement;d.classList.add('pk-js');
+ if(/[?&]embed=1\b/.test(location.search)){d.classList.add('pk-embed')}
  try{var t=localStorage.getItem('pk.theme');if(t==='light'||t==='dark')d.dataset.theme=t;
   if(localStorage.getItem('pk.contrast')==='more')d.dataset.contrast='more'}catch(e){}
  var h=location.hash;if(h.indexOf('#pk=')!==0||!window.DecompressionStream)return;

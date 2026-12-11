@@ -1,0 +1,31 @@
+name: Tell search engines about changes
+
+# After each publish, send every page in the sitemap to IndexNow (used by Bing, and so by Copilot's web answers).
+on:
+  push:
+    branches: [main]
+    paths: ["**.html", "sitemap.xml", "feed.xml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the site to publish
+        run: sleep 90
+      - name: Send the sitemap to IndexNow
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request
+          urls = re.findall(r'<loc>(.*?)</loc>', open('sitemap.xml').read())
+          body = json.dumps({"host": "priceitkit.com", "key": "a483d8c7702fe4f13c7c26035d6d7cf4", "keyLocation": "https://priceitkit.com/a483d8c7702fe4f13c7c26035d6d7cf4.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r: print("IndexNow:", r.status, len(urls), "URLs")
+          except urllib.error.HTTPError as e:
+              print("IndexNow answered", e.code, e.read()[:200])
+          PY

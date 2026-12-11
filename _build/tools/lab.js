@@ -20,7 +20,7 @@ fetch('/lab/roadmap.json',{cache:'no-store'}).then(function(r){return r.json()})
  [].forEach.call($('road').querySelectorAll('[data-reveal]'),function(x){x.classList.add('pk-in')});
 }).catch(function(){$('road').innerHTML='<p class="muted">The schedule could not load. Try again in a moment.</p>'});
 // tabs
-function tab(w){var idea=w==='idea';$('tIdea').setAttribute('aria-pressed',idea);$('tIdea').setAttribute('aria-selected',idea);$('tTweak').setAttribute('aria-pressed',!idea);$('tTweak').setAttribute('aria-selected',!idea);
+function tab(w){var idea=w==='idea';$('tIdea').setAttribute('aria-pressed',idea);$('tTweak').setAttribute('aria-pressed',!idea);
  $('fIdea').classList.toggle('hidden',!idea);$('fTweak').classList.toggle('hidden',idea);$('thanks').classList.add('hidden')}
 $('tIdea').onclick=function(){tab('idea')};$('tTweak').onclick=function(){tab('tweak')};
 $('wTool').innerHTML='<option value="">Choose a tool</option>'+TOOLS.map(function(t){return'<option value="'+t[0]+'">'+esc(t[1])+'</option>'}).join('');

@@ -1,0 +1,21 @@
+<section class="wrap hero">
+ <span class="eyebrow" style="--gc:var(--or)"><i></i>Embed</span>
+ <h1>Put these tools <span class="pk-grad">on your own site.</span></h1>
+ <p class="lede">Free for blogs, intranets, community sites and client portals. Copy one line of code, paste it into your page, and the tool works there, with a small credit link back.</p>
+ <ul class="pk-checks"><li>Free to use</li><li>Answers stay in each visitor's browser</li><li>Always the latest version</li></ul>
+</section>
+<section class="wrap" style="padding-bottom:30px">
+ <div class="grid2" style="align-items:start">
+  <div class="panel" data-reveal>
+   <label class="lab" for="tool">Choose a tool</label>
+   <select id="tool"></select>
+   <label class="lab" for="h" style="margin-top:16px">Height</label>
+   <div class="row" id="hs"><button class="chip" type="button" data-h="700" aria-pressed="false">Short</button><button class="chip" type="button" data-h="950" aria-pressed="true">Medium</button><button class="chip" type="button" data-h="1300" aria-pressed="false">Tall</button></div>
+   <label class="lab" for="code" style="margin-top:18px">Your embed code</label>
+   <textarea id="code" readonly style="min-height:150px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px"></textarea>
+   <div class="row" style="margin-top:12px"><button class="btn primary" type="button" id="copy">Copy the code</button><a class="btn" id="open" target="_blank" rel="noopener">Open on its own</a></div>
+   <p class="muted" style="font-size:14px;margin-top:16px">Paste it where your site lets you add HTML: an "Embed" or "Custom HTML" block in WordPress, Squarespace or Wix, or an "Embed" web part on a SharePoint page. Your SharePoint admin may need to allow priceitkit.com in the HTML field security settings first.</p>
+  </div>
+  <div class="panel" data-reveal style="--d:.08s;padding:12px"><p class="muted" style="margin:6px 8px 10px;font-size:14px;font-weight:600">Live preview</p><div id="prev"></div></div>
+ </div>
+</section>

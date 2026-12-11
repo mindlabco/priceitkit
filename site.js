@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 var d=document.documentElement,b=document.body,path=location.pathname.replace(/index\.html$/,'');
-var FR=/^\/copilot\/fr/.test(path),ES=/^\/copilot\/es/.test(path),HI=/^\/copilot\/hi/.test(path),ZH=/^\/copilot\/zh/.test(path);
+var FR=/^\/(copilot|agent)\/fr/.test(path),ES=/^\/(copilot|agent)\/es/.test(path),HI=/^\/copilot\/hi/.test(path),ZH=/^\/copilot\/zh/.test(path);
 var T=FR?{copied:'Lien copié. Toute personne qui l’ouvre voit ces réponses.',plain:'Lien copié.',shared:'Vous voyez un résultat partagé.',back:'Revenir à mes réponses',checked:'Prix vérifiés en décembre 2026'}:
  ES?{copied:'Enlace copiado. Quien lo abra verá estas respuestas.',plain:'Enlace copiado.',shared:'Estás viendo un resultado compartido.',back:'Volver a mis respuestas',checked:'Precios revisados en diciembre de 2026'}:
  HI?{copied:'लिंक कॉपी हो गया। जो भी इसे खोलेगा, उसे ये जवाब दिखेंगे।',plain:'लिंक कॉपी हो गया।',shared:'आप एक साझा किया गया नतीजा देख रहे हैं।',back:'मेरे अपने जवाब पर लौटें',checked:'कीमतें दिसंबर 2026 में जाँची गईं'}:
@@ -89,14 +89,14 @@ var RATES={'/copilot/':'https://www.microsoft.com/en-us/microsoft-365-copilot/pr
  '/burn/':'https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management',
  '/charity/':'https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management',
  '/picker/':'https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management'};
-var rk=/^\/copilot\//.test(path)?'/copilot/':path,h1=[].slice.call(document.querySelectorAll('h1')).filter(function(x){return x.offsetParent&&x.textContent.trim()})[0];
+var rk=/^\/copilot\//.test(path)?'/copilot/':/^\/agent\//.test(path)?'/agent/':path,h1=[].slice.call(document.querySelectorAll('h1')).filter(function(x){return x.offsetParent&&x.textContent.trim()})[0];
 if(RATES[rk]&&h1&&!document.querySelector('.pk-badge')){var bd=document.createElement('a');bd.className='pk-badge pk-noprint';bd.href=RATES[rk];bd.target='_blank';bd.rel='noopener';
  bd.textContent=T.checked+' · Microsoft';bd.title='Open the Microsoft page the prices come from';
  var wrap=document.createElement('div');wrap.appendChild(bd);h1.parentNode.insertBefore(wrap,h1.nextSibling)}
 
 /* ---------- "ask for a tweak" link on every tool ---------- */
 var TOOLP=['/copilot/','/agent/','/worth/','/burn/','/tracker/','/picker/','/knowledge/','/charity/','/agent-card/','/health/','/instructions/','/clashes/','/testpack/'];
-var tp=/^\/copilot\//.test(path)?'/copilot/':path,ft=document.querySelector('footer');
+var tp=/^\/copilot\//.test(path)?'/copilot/':/^\/agent\//.test(path)?'/agent/':path,ft=document.querySelector('footer');
 if(TOOLP.indexOf(tp)>=0&&ft){var tw=document.createElement('p');tw.className='pk-tweak pk-noprint';
  tw.innerHTML='<a href="/lab/?tool='+encodeURIComponent(tp)+'#tweak"></a>';
  tw.firstChild.textContent=(FR?'Une idée pour améliorer cet outil ? Demander un changement':ES?'¿Algo que mejorar en esta herramienta? Pedir un cambio':HI?'इस टूल में कुछ बदलना है? बदलाव माँगें':ZH?'想改进这个工具？提出修改':'Something to change on this tool? Ask for a tweak')+' →';
@@ -110,7 +110,7 @@ document.addEventListener('click',function(e){
  fr.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(f.dataset.yt)+'?autoplay=1&rel=0&playsinline=1';
  fr.title=f.dataset.title||'YouTube video';fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen; web-share';
  fr.setAttribute('allowfullscreen','');fr.referrerPolicy='strict-origin-when-cross-origin';
- w.appendChild(fr);f.replaceWith(w);
+ w.appendChild(fr);f.replaceWith(w);count('play');
 });
 window.pkYT=function(v,big){
  var vert=v.kind!=='episode',src=v.thumb?'/img/yt/'+v.id+'.jpg':'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg';
@@ -151,6 +151,30 @@ window.pkCount=function(el,to,fmt){fmt=fmt||function(v){return Math.round(v).toL
  var from=+el.dataset.v||0,t0=performance.now(),dur=650;el.dataset.v=to;
  (function step(t){var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(step)})(t0)};
 
+/* ---------- embedded on another site ---------- */
+var EMB=d.classList.contains('pk-embed');
+if(EMB){var cr=document.createElement('a');cr.className='pk-credit';cr.href=location.origin+path;cr.target='_blank';cr.rel='noopener';
+ cr.innerHTML='<span class="pk-dot"></span>Made with <b>Price It Kit</b> · free tools for Copilot ↗';b.appendChild(cr)}
+
+/* ---------- newsletter sign-up ---------- */
+var NEWS=['/','/lab/','/whats-new/','/guides/','/videos/','/showcase/'].concat(TOOLP);
+if(!EMB&&!FR&&!ES&&!HI&&!ZH&&(NEWS.indexOf(tp)>=0||/^\/guides\//.test(path))&&ft){
+ var nw=document.createElement('section');nw.className='pk-news pk-noprint';nw.setAttribute('aria-labelledby','pk-news-h');
+ nw.innerHTML='<div><div><b id="pk-news-h">Get new tools by email</b><span>Join The Signal newsletter: new free tools when they launch, plus short Copilot notes. Unsubscribe from any email.</span></div>'+
+  '<form novalidate><label class="pk-vh" for="pk-news-e">Email address</label><input id="pk-news-e" type="email" name="email" autocomplete="email" placeholder="you@work.com" required><button type="submit">Sign me up</button></form><p class="pk-news-m" aria-live="polite"></p></div>';
+ var tw2=document.querySelector('.pk-watch')||document.querySelector('.pk-tweak');ft.parentNode.insertBefore(nw,tw2||ft);
+ nw.querySelector('form').addEventListener('submit',function(e){e.preventDefault();
+  var em=nw.querySelector('input').value.trim(),msg=nw.querySelector('.pk-news-m');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg.textContent='That email doesn\'t look right.';return}
+  var fd=new FormData();fd.append('email',em);msg.textContent='Signing you up…';
+  fetch('https://blog.dodhia.co/subscribe.php',{method:'POST',body:fd}).then(function(r){if(!r.ok)throw 0;msg.textContent='You\'re in. Check your inbox for a welcome email.';nw.querySelector('form').reset()})
+   .catch(function(){msg.innerHTML='That didn\'t work. You can sign up on <a href="https://blog.dodhia.co">The Signal</a> instead.'});
+ });
+}
+
+/* ---------- installable app and offline use ---------- */
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!EMB){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
+
 /* ---------- anonymous visit counter ---------- */
 function count(ev){
  if(location.hostname!=='priceitkit.com'&&location.hostname!=='www.priceitkit.com')return;
@@ -158,5 +182,5 @@ function count(ev){
  try{fetch('https://blog.dodhia.co/pk/hit.php',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({p:path,e:ev||'view'})})}catch(e){}
 }
 window.pkCount.track=count;
-count();
+count();if(EMB)count('embed');
 })();

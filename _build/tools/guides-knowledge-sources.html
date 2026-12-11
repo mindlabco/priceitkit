@@ -1,0 +1,36 @@
+<article class="wrap" style="max-width:900px">
+ <section class="hero" style="text-align:left;padding-bottom:20px">
+  <a href="/guides/" class="muted" style="font-size:14px">← All guides</a><br>
+  <span class="eyebrow" style="--gc:var(--gr);margin-top:14px"><i></i>Guide · 5-minute read</span>
+  <h1 style="margin-left:0">Knowledge sources compared</h1>
+  <p class="lede" style="margin-left:0">Where your agent reads its answers from decides who sees what, how fresh answers are, and what breaks. Here's the side-by-side.</p>
+ </section>
+ <div class="prose">
+ <div class="scroll"><table class="t">
+  <thead><tr><th></th><th>SharePoint</th><th>Uploaded files</th><th>Public website</th><th>Dataverse table</th><th>Connector</th></tr></thead>
+  <tbody>
+   <tr><td><b>Respects who can see what</b></td><td>Yes, each person's own access</td><td>No, everyone who can use the agent</td><td>No, it's public</td><td>With security roles</td><td>Often, with each person's sign-in</td></tr>
+   <tr><td><b>Stays up to date</b></td><td>Yes, edits flow through</td><td>No, re-upload to update</td><td>Yes, as the site changes</td><td>Yes, read directly</td><td>Yes, live</td></tr>
+   <tr><td><b>Works for public visitors</b></td><td>No, needs sign-in</td><td>Yes</td><td>Yes</td><td>With a service account</td><td>Rarely a good idea</td></tr>
+   <tr><td><b>Best for</b></td><td>Policies and guides staff already use</td><td>A small set of files that rarely change</td><td>Public FAQs and help pages</td><td>Records: orders, cases, stock</td><td>Records in another system</td></tr>
+  </tbody></table></div>
+ <h2>Limits to know</h2>
+ <ul>
+  <li><b>500 knowledge sources</b> per agent, across all types.</li>
+  <li><b>Uploaded files:</b> up to 512 MB each, and up to 500 files per agent. The 500-file limit doesn't apply to SharePoint.</li>
+  <li><b>SharePoint addresses:</b> up to 25 site addresses for agents that use generative orchestration.</li>
+  <li><b>Big SharePoint files:</b> without Microsoft 365 Copilot licences in your tenant, generative answers only read SharePoint files up to 7 MB.</li>
+ </ul>
+ <p class="muted" style="font-size:14px">Sources: <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas">Copilot Studio quotas and limits</a> and <a href="https://learn.microsoft.com/en-us/troubleshoot/power-platform/copilot-studio/knowledge/sharepoint-no-response">SharePoint knowledge troubleshooting</a>, Microsoft Learn.</p>
+ <h2>The mistakes we see most</h2>
+ <ul>
+  <li><b>Uploading confidential files to a staff agent.</b> Anyone who can use the agent can get answers from them. Use SharePoint so people's own access applies.</li>
+  <li><b>Uploading files that change every week.</b> The agent keeps answering from the old copy. Point at SharePoint instead.</li>
+  <li><b>Asking documents for record data.</b> "What's the status of order 1042?" needs a table or a connector, not a PDF.</li>
+ </ul>
+ <h2>What it costs</h2>
+ <p>A generative answer from any of these sources is 2 Copilot Credits. Tenant graph grounding, a better search across Microsoft 365, is 10 credits a message. <a href="/guides/copilot-credits/">Copilot Credits explained</a> covers the rest.</p>
+ <div class="soft" style="margin:28px 0"><h3>Get a recommendation</h3><p class="muted" style="margin:0 0 14px">Answer six questions and the Knowledge Picker tells you the best fit and where to click.</p><a class="btn green" href="/knowledge/">Open the Knowledge Picker</a></div>
+ </div>
+</article>
+<style>.prose{font-size:18px;line-height:1.7;padding-bottom:40px}.prose h2{margin:36px 0 10px;font-size:28px}.prose ul{padding-left:22px}.prose li{margin:8px 0}.prose a{color:var(--or-ink)}.prose table{font-size:15px}</style>

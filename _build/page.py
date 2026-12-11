@@ -11,20 +11,29 @@ META = {
  'lab': ('The Lab: new Price It Kit tools and your ideas', 'See which free Copilot tools launch next, suggest a new tool, or ask for a change to one you use.'),
  'impact': ('Impact: how many people Price It Kit has helped', 'Live, anonymous counts of visits, shared results, saved PDFs and ideas sent for the free Price It Kit tools.'),
  'videos': ('Videos: Copilot Studio builds, broken and priced', 'Watch real Copilot Studio builds tested until they break and priced to the cent, plus a daily Microsoft 365 Copilot tip.'),
+ 'guides': ('Guides: Copilot Studio costs and knowledge, in plain English', 'Short, plain-English guides to Copilot Credits, what a Copilot Studio agent costs, and which knowledge source to use. Every number linked to Microsoft.'),
+ 'guides/copilot-credits': ('Copilot Credits explained: what each agent action costs', 'What Copilot Credits are, what each Copilot Studio feature costs, how to pay, and who is not charged. Plain English, with links to Microsoft.'),
+ 'guides/agent-cost': ('What a Copilot Studio agent really costs: three worked examples', 'Three worked examples of monthly Copilot Studio agent costs, from a website helper to an autonomous invoice reader, with the arithmetic shown.'),
+ 'guides/knowledge-sources': ('SharePoint, files, website or Dataverse? Copilot Studio knowledge sources compared', 'Compare Copilot Studio knowledge sources side by side: who sees what, file limits, freshness and cost, with links to Microsoft.'),
+ 'whats-new': ("What's new on Price It Kit", 'Every new free Copilot tool and change on Price It Kit, as it ships. Follow by email or RSS.'),
+ 'embed': ('Embed free Copilot tools on your site', 'Copy one line of code to put Agent Bill, the Copilot licence calculator or any Price It Kit tool on your blog, intranet or SharePoint page. Free.'),
+ 'showcase': ('Showcase: agents built with Price It Kit', 'Real Copilot Studio agents people priced, tested or launched with the free Price It Kit tools. Add yours.'),
+ 'accessibility': ('Accessibility statement', 'How Price It Kit is built to be easy for everyone to use, what we have checked against WCAG 2.1 AA, and how to tell us about a problem.'),
  'knowledge': ('Knowledge Source Picker: where should your Copilot Studio agent read from?', 'Answer six questions and get the best knowledge source for your Copilot Studio agent, with the limits and set-up steps. Free.'),
 }
 FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Cpath d='M9 22l5-5 4 4 6-8' stroke='%233DDC84' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='13' r='3' fill='%23FF7A1A'/%3E%3C/svg%3E"
 FOOT = '''<footer class="f"><div class="wrap">
  <p><b style="color:var(--ink)">BUILD IT. <span style="color:var(--or)">BREAK IT.</span> <span style="color:var(--gr)">PRICE IT.</span></b></p>
  <p>An independent community tool, not affiliated with Microsoft. Limits and prices come from Microsoft's published pages and can change; check them before you rely on them. Made by Paras Dodhia · <a href="https://blog.dodhia.co">The Signal</a>.</p>
- <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/mindlabco/priceitkit">Source code</a></p>
+ <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/mindlabco/priceitkit">Source code</a></p>
  <p class="pk-tm" style="font-size:12px;opacity:.8;margin-top:6px">Microsoft, Copilot and Copilot Studio are trademarks of the Microsoft group of companies. YouTube is a trademark of Google LLC. Price It Kit is an independent community project.</p>
 </div></footer>'''
 
 def build(slug):
     title, desc = META[slug]
-    body = open(f'_build/tools/{slug}.html', encoding='utf-8').read()
-    js = open(f'_build/tools/{slug}.js', encoding='utf-8').read()
+    key = slug.replace('/', '-')
+    body = open(f'_build/tools/{key}.html', encoding='utf-8').read()
+    js = open(f'_build/tools/{key}.js', encoding='utf-8').read() if __import__('os').path.exists(f'_build/tools/{key}.js') else ''
     extra = '<script src="/health/jszip.min.js" defer></script>\n' if slug == 'clashes' else ''
     page = f'''<!DOCTYPE html>
 <html lang="en">
@@ -35,7 +44,7 @@ def build(slug):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://priceitkit.com/og/{slug}.png">
+<meta property="og:image" content="https://priceitkit.com/og/{key if __import__("os").path.exists(f"og/{key}.png") else "launch"}.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://priceitkit.com/{slug}/">
 <link rel="icon" href="{FAV}">

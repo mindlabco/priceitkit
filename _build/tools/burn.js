@@ -129,7 +129,7 @@ drop.onclick=function(){file.click()};drop.onkeydown=function(e){if(e.key==='Ent
 drop.addEventListener('drop',function(e){if(e.dataTransfer.files[0])readF(e.dataTransfer.files[0])});
 file.onchange=function(){if(file.files[0])readF(file.files[0])};
 function readF(f){if(f.size>30e6){$('msg').textContent='That file is over 30 MB. Export a shorter date range.';return}var r=new FileReader();r.onload=function(){load(r.result,f.name)};r.readAsText(f)}
-function tab(m){S.mode=m;$('tabUp').setAttribute('aria-pressed',m==='up');$('tabUp').setAttribute('aria-selected',m==='up');$('tabMan').setAttribute('aria-pressed',m==='man');$('tabMan').setAttribute('aria-selected',m==='man');
+function tab(m){S.mode=m;$('tabUp').setAttribute('aria-pressed',m==='up');$('tabMan').setAttribute('aria-pressed',m==='man');
  $('upPane').classList.toggle('hidden',m!=='up');$('manPane').classList.toggle('hidden',m!=='man');if(m==='man'||S.rows)calc();else $('out').hidden=true}
 $('tabUp').onclick=function(){tab('up')};$('tabMan').onclick=function(){tab('man')};
 [['cap','cap'],['rate','rate'],['packPrice','pack']].forEach(function(x){$(x[0]).oninput=function(){S[x[1]]=+this.value;if(S.mode==='man'||S.rows)calc();else save()}});

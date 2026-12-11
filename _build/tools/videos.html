@@ -11,11 +11,11 @@
 <section class="wrap section" id="all" style="padding-top:clamp(32px,5vw,56px)">
  <div class="row" style="justify-content:space-between;align-items:end" data-reveal>
   <h2 style="margin:0">All videos</h2>
-  <div class="row" role="tablist" aria-label="Filter videos" id="tabs">
-   <button class="chip" type="button" role="tab" data-k="all" aria-pressed="true" aria-selected="true">All</button>
-   <button class="chip" type="button" role="tab" data-k="episode" aria-pressed="false" aria-selected="false">Episodes</button>
-   <button class="chip" type="button" role="tab" data-k="short" aria-pressed="false" aria-selected="false">Shorts</button>
-   <button class="chip" type="button" role="tab" data-k="tip" aria-pressed="false" aria-selected="false">Copilot tips</button>
+  <div class="row" role="group" aria-label="Filter videos" id="tabs">
+   <button class="chip" type="button" data-k="all" aria-pressed="true">All</button>
+   <button class="chip" type="button" data-k="episode" aria-pressed="false">Episodes</button>
+   <button class="chip" type="button" data-k="short" aria-pressed="false">Shorts</button>
+   <button class="chip" type="button" data-k="tip" aria-pressed="false">Copilot tips</button>
   </div>
  </div>
  <div id="eps" class="vgrid" style="margin-top:22px"></div>

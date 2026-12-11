@@ -1,0 +1,23 @@
+<section class="wrap hero">
+ <span class="eyebrow" style="--gc:var(--gr)"><i></i>Showcase</span>
+ <h1>Agents built <span class="pk-grad">with Price It Kit.</span></h1>
+ <p class="lede">Real agents people priced, tested or launched with these tools. Add yours, and help the next person see what's possible.</p>
+ <div class="row" style="justify-content:center;margin-top:22px"><a class="btn primary" href="#add">Add my agent</a></div>
+</section>
+<section class="wrap"><div id="wall" class="grid3"></div><div id="empty" class="soft hidden" style="text-align:center;padding:40px"><h3>Be the first on the wall</h3><p class="muted" style="margin:0 auto;max-width:46ch">Built a charity helper, an HR agent or an invoice reader with these tools? Tell us below and it could be the first one here.</p></div></section>
+<section class="wrap section" id="add">
+ <div class="panel" data-reveal style="max-width:760px;margin:0 auto">
+  <h2 style="font-size:28px">Add your agent</h2>
+  <p class="muted" style="margin-top:0">We check every entry before it goes on the wall. Please don't include anything confidential.</p>
+  <form id="f" novalidate>
+   <label class="lab" for="sTitle">Agent name</label><input type="text" id="sTitle" maxlength="140" required placeholder="For example: Food Bank Helper">
+   <label class="lab" for="sWhat" style="margin-top:14px">What does it do, and which tools helped?</label><textarea id="sWhat" maxlength="1500" style="min-height:120px" required placeholder="It answers hamper questions for volunteers. We priced it with Agent Bill and tested it with the Test Pack."></textarea>
+   <label class="lab" for="sWho" style="margin-top:14px">Organisation or team to show <span class="muted" style="font-weight:400">(optional)</span></label><input type="text" id="sWho" maxlength="140" placeholder="Leave empty to stay anonymous">
+   <label class="lab" for="sLink" style="margin-top:14px">Link <span class="muted" style="font-weight:400">(optional, https only)</span></label><input type="text" id="sLink" maxlength="300" placeholder="https://">
+   <div class="grid2" style="margin-top:14px;gap:14px"><div><label class="lab" for="sName">Your name <span class="muted" style="font-weight:400">(optional, never shown)</span></label><input type="text" id="sName" maxlength="80" autocomplete="name"></div><div><label class="lab" for="sEmail">Email <span class="muted" style="font-weight:400">(optional, never shown)</span></label><input type="email" id="sEmail" maxlength="200" autocomplete="email"></div></div>
+   <label style="display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:15px"><input type="checkbox" id="sOk" style="width:22px;height:22px;margin-top:2px;flex:none"> <span>I'm allowed to share this, and I agree it can be shown on this page and on the public GitHub tracker.</span></label>
+   <div aria-hidden="true" style="position:absolute;left:-9999px"><input type="text" id="sHp" tabindex="-1" autocomplete="off"></div>
+   <div class="row" style="margin-top:16px"><button class="btn green" type="submit">Send my agent</button><span id="msg" aria-live="polite"></span></div>
+  </form>
+ </div>
+</section>

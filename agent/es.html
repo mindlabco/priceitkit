@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Bill: ¿cuánto costará tu agente de Copilot Studio?</title>
+<meta name="claude:search" content="A free calculator that estimates the monthly Copilot Credits bill for a Microsoft Copilot Studio agent before you build it. A simple mode asks a few plain questions one at a time with big buttons and gives one number; a detailed mode has sliders and an itemized receipt with the cheapest way to pay. Calm pale green page with white cards. Also called a Copilot Studio cost estimator or pricing calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a sharp, friendly money tool — plain words, no jargon without a hint.
+   IDEA: an itemized utility bill that prints itself as you describe your agent.
+   PICTURE: the live receipt — big monthly total, line items, cheapest way to pay.
+   COLOUR and TYPE: Price It Kit series brand — charcoal, orange #FF7A1A, green #3DDC84; Inter.
+   LAYOUT: controls left, receipt right (sticky); stacks on phones with a total bar pinned to the bottom. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f3,#111318);--paper:light-dark(#ffffff,#1b1e26);--ink:light-dark(#16181d,#eceef2);--soft:light-dark(#5b6170,#a8afbe);--line:light-dark(#dfe1e6,#2d3240);--pink:light-dark(#fff0e4,#33241a);--em:light-dark(#1f9d5b,#3DDC84);--emd:light-dark(#1f9d5b,#3DDC84);--or:#FF7A1A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://priceitkit.com/agent/es">
+<meta name="description" content="Responde unas preguntas sencillas y obtén el coste mensual de tu agente de Copilot Studio y la forma más barata de pagarlo. Gratis.">
+<link rel="stylesheet" href="/nav.css">
+<script src="/share.js"></script>
+<script src="/site.js" defer></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fafafb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/img/app/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="Price It Kit: what's new" href="/feed.xml">
+<link rel="alternate" hreflang="en" href="https://priceitkit.com/agent/">
+<link rel="alternate" hreflang="fr" href="https://priceitkit.com/agent/fr">
+<link rel="alternate" hreflang="es" href="https://priceitkit.com/agent/es">
+<link rel="alternate" hreflang="x-default" href="https://priceitkit.com/agent/">
+<script type="application/ld+json" data-pk="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Agent Bill", "url": "https://priceitkit.com/agent/es", "description": "Responde unas preguntas sencillas y obtén el coste mensual de tu agente de Copilot Studio y la forma más barata de pagarlo. Gratis.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Paras Dodhia", "url": "https://blog.dodhia.co"}}</script>
+</head>
+<body>
+<nav class="pk-nav" aria-label="Site"><a class="pk-home" href="/"><span class="pk-dot"></span>Price It Kit</a><div class="pk-menu" id="pk-menu"><div class="pk-g" style="--gc:#3cc47d"><button class="pk-gb" type="button" aria-expanded="false" aria-controls="pk-p-build"><i></i>Crear</button><div class="pk-panel" id="pk-p-build"><a href="/picker/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h7"/><circle cx="19" cy="17" r="3"/></svg></span><b>Casos de uso</b></a><a href="/knowledge/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h5"/></svg></span><b>Fuentes de conocimiento<span class="pk-new">Nuevo</span></b></a><a href="/charity/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.7-7 10-7 10z"/></svg></span><b>Kit para ONG</b></a><a href="/agent-card/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="11" r="2"/><path d="M14 10h4M14 14h3"/></svg></span><b>Ficha del agente</b></a></div></div><div class="pk-g" style="--gc:#f0438a"><button class="pk-gb" type="button" aria-expanded="false" aria-controls="pk-p-break"><i></i>Probar</button><div class="pk-panel" id="pk-p-break"><a href="/health/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 3-7 2 2h3"/></svg></span><b>Chequeo</b></a><a href="/instructions/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Revisar instrucciones<span class="pk-new">Nuevo</span></b></a><a href="/clashes/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/><circle cx="12" cy="12" r="9"/></svg></span><b>Choques de frases<span class="pk-new">Nuevo</span></b></a><a href="/testpack/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L5 19a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-5-10V3"/></svg></span><b>Pack de pruebas</b></a></div></div><div class="pk-g" style="--gc:#ff8a3d"><button class="pk-gb" type="button" aria-expanded="false" aria-controls="pk-p-price"><i></i>Calcular</button><div class="pk-panel" id="pk-p-price"><a href="/copilot/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 11l2 2 4-4"/></svg></span><b>Licencia de Copilot</b></a><a href="/agent/" aria-current="page"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.3-1.5L14.3 21 12 19.5 9.7 21l-2.4-1.5L5 21z"/><path d="M9 8h6M9 12h6"/></svg></span><b>Costo de un agente</b></a><a href="/worth/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12M4 8h16"/><path d="M4 8l-2 5h4zM20 8l-2 5h4z"/></svg></span><b>¿Vale la pena?</b></a><a href="/burn/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg></span><b>Consumo de créditos<span class="pk-new">Nuevo</span></b></a><a href="/tracker/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-5 4 3 7-9"/></svg></span><b>Seguimiento</b></a><a href="/copilot/report.html"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12M4 8h16"/><path d="M4 8l-2 5h4zM20 8l-2 5h4z"/></svg></span><b>Spend report</b></a></div></div><a class="pk-gb pk-lab" href="/videos/"><i style="background:#ff8a3d"></i>Vídeos</a><a class="pk-gb pk-lab" href="/guides/"><i style="background:#f0438a"></i>Guías</a><a class="pk-gb pk-lab" href="/lab/"><i style="background:#3cc47d"></i>Lab</a><div class="pk-disp"><button type="button" data-act="theme" aria-pressed="false">Modo oscuro</button><button type="button" data-act="contrast" aria-pressed="false">Más contraste</button></div></div><div class="pk-tools"><button class="pk-tb" type="button" data-act="share" aria-label="Compartir" title="Compartir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="pk-lbl">Compartir</span></button><button class="pk-tb" type="button" data-act="pdf" aria-label="PDF" title="PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-2"/><path d="M6 14h12v7H6z"/></svg><span class="pk-lbl">PDF</span></button><button class="pk-tb" type="button" data-act="theme" aria-pressed="false" aria-label="Modo oscuro" title="Modo oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button><button class="pk-tb" type="button" data-act="contrast" aria-pressed="false" aria-label="Más contraste" title="Más contraste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><a class="pk-cta" href="/agent/">Calcular mi agente</a><button class="pk-tb pk-burger" type="button" aria-expanded="false" aria-controls="pk-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menú</span></button></div></nav>
+
+<style>
+header{padding:20px 0 18px;color:var(--ink)}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo{width:34px;height:34px;flex:none}
+header h1{font-size:clamp(32px,5vw,52px);font-weight:800;margin-top:14px;max-width:16ch}
+header p{margin:10px 0 0;max-width:60ch;font-size:17px;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;font-weight:700;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.mode{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}.mode button{min-height:44px;padding:8px 18px;border:0;background:transparent;font-weight:800;cursor:pointer}.mode button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+body.simple footer .card,body.simple main,body.simple #presets,body.simple .dock{display:none!important}body:not(.simple) #wiz{display:none}
+</style>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div class="brand">
+    <svg class="logo" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="2" width="24" height="30" rx="3" fill="#fff" stroke="#FF7A1A" stroke-width="2"/><path d="M5 28l4 4 4-4 4 4 4-4 4 4 4-4v4H5z" fill="#FF7A1A"/><rect x="9" y="8" width="16" height="3" rx="1.5" fill="#111318"/><rect x="9" y="14" width="11" height="2" rx="1" fill="#9aa"/><rect x="9" y="19" width="13" height="2" rx="1" fill="#9aa"/><circle cx="24" cy="21" r="5" fill="#3DDC84"/></svg>
+    Agent Bill
+   </div>
+   <div class="mode" role="group" aria-label="View"><button id="mSimple" aria-pressed="true">Sencillo</button><button id="mDetail" aria-pressed="false">Detallado</button></div>
+  </div>
+  <h1>¿Cuánto costará tu agente de Copilot Studio?</h1><p class="pk-langs" style="margin:8px 0 0;font-size:14px"><a href="/agent/" hreflang="en" lang="en">English</a> · <a href="/agent/fr" hreflang="fr" lang="fr">Français</a> · <b>Español</b></p>
+  <p>Responde unas pocas preguntas cortas. Al final obtienes un solo número.</p>
+  <div class="chips" id="presets" role="group" aria-label="Start from an example"></div>
+ </div>
+</header>
+
+<style>
+#wiz{padding-bottom:48px}
+.wcard{background:var(--paper);border-radius:20px;padding:clamp(22px,4vw,44px);max-width:760px;margin:0 auto;border:2px solid var(--line)}
+.prog{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:var(--soft);font-weight:700}
+.dots{display:flex;gap:6px}.dots i{width:28px;height:8px;border-radius:4px;background:var(--line)}.dots i.on{background:var(--em)}
+.wq{font-size:clamp(26px,4vw,36px);font-weight:800;margin:22px 0 6px;line-height:1.15}
+.wh{color:var(--soft);margin:0 0 20px;font-size:17px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 18px;border:2px solid var(--line);border-radius:14px;background:transparent;text-align:left;cursor:pointer;font-size:18px;font-weight:700}
+.opt:hover{border-color:var(--or)}
+.opt[aria-pressed=true]{border-color:var(--or);background:var(--pink)}
+.opt .ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-size:15px;font-weight:800}
+.opt small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.nav .btn{min-width:120px;min-height:52px;font-size:17px}
+.btn:disabled{opacity:.35;cursor:default}
+.big{font-size:clamp(56px,11vw,96px);font-weight:800;line-height:1;margin:16px 0 6px;letter-spacing:-.02em}
+.say{font-size:20px;margin:0}
+.why{margin:22px 0 0;padding:0;list-style:none}
+.why li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:17px}
+.box{margin-top:18px;background:var(--pink);border-radius:14px;padding:16px 18px;font-size:17px}
+.box b{display:block;margin-bottom:2px}
+</style>
+<section id="wiz" aria-live="polite"><div class="wrap"><div class="wcard" id="wbody"></div></div></section>
+<div class="wrap"><figure class="pk-demo" style="max-width:760px;margin:28px auto 0"><video controls preload="none" playsinline poster="demo-poster.jpg" width="1280" height="720" style="display:block;width:100%;height:auto;border-radius:16px;border:2px solid rgba(17,19,24,.14);background:#111318"><source src="demo.mp4" type="video/mp4"></video><figcaption style="color:#6b7280;font-size:14px;margin-top:8px">Mira la demo de 1 minuto (en inglés): crearlo, probarlo, calcular su precio.</figcaption></figure></div>
+<style>
+main{padding-bottom:64px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.card{background:var(--paper);border-radius:18px;padding:clamp(18px,2.4vw,28px)}
+.step{border-top:1px solid var(--line);padding-top:20px;margin-top:20px}
+.step:first-child{border:0;margin:0;padding:0}
+.step h2{font-size:22px;font-weight:800;display:flex;gap:10px;align-items:center}
+.step h2 span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--or);color:#fff;font-size:15px;flex:none}
+.hint{color:var(--soft);font-size:14px;margin:6px 0 0}
+.f{margin-top:16px}
+.f label{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15px}
+.f small{display:block;color:var(--soft);font-weight:400;font-size:13px;margin-top:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:12px;align-items:center;margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--emd);height:44px}
+input[type=number]{width:100%;height:44px;padding:0 10px;border:2px solid var(--line);border-radius:10px;background:transparent;text-align:right;font-size:16px;font-variant-numeric:tabular-nums}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.seg button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:transparent;cursor:pointer;font-weight:700;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.more{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.more summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44px;display:flex;align-items:center}
+</style>
+<main>
+ <div class="wrap grid">
+  <section class="card" aria-label="Describe your agent">
+   <div class="step">
+    <h2><span>1</span>¿Quién lo usa?</h2>
+    <div class="seg" id="aud" role="group" aria-label="Audience">
+     <button data-v="emp" aria-pressed="true">Empleados</button>
+     <button data-v="cust" aria-pressed="false">Clientes / público</button>
+    </div>
+    <div id="fields1"></div>
+   </div>
+   <div class="step">
+    <h2><span>2</span>¿Qué pasa en una conversación?</h2>
+    <p class="hint">Promedios por conversación. ¿No estás seguro? Empieza con un ejemplo de arriba y ajusta.</p>
+    <div id="fields2"></div>
+    <div class="f"><label>Nivel del modelo de indicaciones de IA</label>
+     <div class="seg" id="tier" role="group" aria-label="Prompt model tier">
+      <button data-v="basic" aria-pressed="false">Básico</button>
+      <button data-v="standard" aria-pressed="true">Standard</button>
+      <button data-v="premium" aria-pressed="false">Premium / razonamiento</button>
+     </div>
+    </div>
+    <div id="fields2b"></div>
+   </div>
+   <details class="more" id="more">
+    <summary>3 · Trabajo en segundo plano, documentos y voz</summary>
+    <div id="fields3"></div>
+    <div class="f"><label>Nivel de voz</label>
+     <div class="seg" id="vtier" role="group" aria-label="Nivel de voz">
+      <button data-v="10" aria-pressed="true">Clásico</button>
+      <button data-v="35" aria-pressed="false">GenAI</button>
+      <button data-v="75" aria-pressed="false">IA generativa premium</button>
+     </div>
+    </div>
+   </details>
+  </section>
+
+<style>
+.rcpt{position:sticky;top:16px;background:var(--paper);border-radius:18px 18px 0 0;padding:clamp(18px,2.4vw,28px);padding-bottom:36px;-webkit-mask:radial-gradient(10px at 50% 100%,#0000 98%,#000) 50% 0/20px 100% repeat-x;mask:radial-gradient(10px at 50% 100%,#0000 98%,#000) 50% 0/20px 100% repeat-x;margin-bottom:12px}
+.rh{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--soft);border-bottom:2px dashed var(--line);padding-bottom:12px}
+.total{margin:18px 0 4px;font-size:clamp(44px,7vw,68px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.total small{font-size:18px;font-weight:700;color:var(--soft);letter-spacing:0}
+.sub{color:var(--soft);font-size:15px}
+.sub b{color:var(--ink)}
+.items{margin:18px 0 0;padding:0;list-style:none;font-size:15px}
+.items li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0;border-bottom:1px dotted var(--line)}
+.items .bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.items .bar i{display:block;height:100%;background:var(--em);transition:width .35s}
+.items .free{color:var(--soft)}
+.items .meta{font-size:12px;color:var(--soft);display:block}
+.pay{margin-top:18px;background:var(--pink);border-radius:12px;padding:14px 16px}
+.pay h3{font-size:17px;font-weight:800}
+.pay table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+.pay td{padding:5px 0}.pay td:last-child{text-align:right}
+.pay tr.best td{font-weight:800}
+.tips{margin-top:16px}
+.tips h3{font-size:17px;font-weight:800}
+.tips ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+.tips li{margin:6px 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:800;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.note{font-size:12px;color:var(--soft);margin-top:12px}
+.dock{display:none}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}#receipt{order:-1}.rcpt{position:static}
+ .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:12px;padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom));background:var(--ink);color:var(--paper);font-weight:800;transform:translateY(110%);transition:transform .25s}
+ .dock.on{transform:none}.dock a{color:inherit}}
+</style>
+  <aside id="receipt" aria-live="polite">
+   <div class="rcpt">
+    <div class="rh"><span>FACTURA MENSUAL ESTIMADA</span><span id="rdate"></span></div>
+    <div class="total num" id="tot">$0<small> /mes</small></div>
+    <div class="sub" id="totsub"></div>
+    <ul class="items" id="items"></ul>
+    <div class="pay"><h3 id="payh">La forma más barata de pagar</h3><table id="paytbl"></table></div>
+    <div class="tips"><h3>Cómo reducir esta factura</h3><ul id="tips"></ul></div>
+    <div class="acts"><button class="btn" id="copy">Copiar resumen</button><button class="btn ghost" id="reset">Empezar de nuevo</button></div>
+    <p class="note" id="copied" hidden>Copiado. Pégalo en un correo, en Teams o en tu caso de negocio.</p>
+   </div>
+  </aside>
+ </div>
+</main>
+<div class="dock" id="dock"><span id="dtot" class="num"></span><a href="#receipt">Ver la factura ↑</a></div>
+
+<style>
+footer{color:var(--soft);padding:8px 0 80px;font-size:14px}
+footer h2{font-size:24px;font-weight:800;margin-bottom:10px}
+footer .card{color:var(--ink)}
+.rates{width:100%;border-collapse:collapse;font-size:14px}
+.rates th,.rates td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.rates td:nth-child(2){text-align:right;white-space:nowrap}
+footer a{color:inherit}
+.fine{margin-top:18px;max-width:80ch;opacity:.9}
+</style>
+<div class="pk-next"><a href="/copilot/es.html"><span>¿Decidiendo sobre licencias de Copilot?<small>Comprueba si la licencia de pago de Microsoft 365 Copilot se paga sola</small></span><span aria-hidden="true">→</span></a></div>
+<footer>
+ <div class="wrap">
+  <div class="card">
+   <h2>Las tarifas detrás de la factura</h2>
+   <p class="hint" style="margin:0 0 10px">Según la página de tarifas de facturación de Copilot Studio de Microsoft (actualizada el 24 de nov. de 2026) y la guía de licencias. 1 crédito de Copilot = 0,01 USD con pago por uso.</p>
+   <table class="rates stack">
+    <thead><tr><th>Lo que hace el agente</th><th>Créditos</th><th>¿Gratis para usuarios de Microsoft 365 Copilot?</th></tr></thead>
+    <tbody>
+     <tr><td>Respuesta clásica (respuesta escrita de un tema)</td><td>1</td><td>Sí</td></tr>
+     <tr><td>Respuesta generativa</td><td>2</td><td>Sí</td></tr>
+     <tr><td>Acción del agente (herramienta, conector, llamada a tema)</td><td>5</td><td>Sí</td></tr>
+     <tr><td>Fundamentación en el grafo del inquilino (datos de Microsoft 365)</td><td>10</td><td>Sí</td></tr>
+     <tr><td>Acciones de flujo del agente, por cada 100</td><td>13</td><td>Solo cuando el agente llama al flujo durante una conversación</td></tr>
+     <tr><td>Indicación de IA, básica, por 10 respuestas</td><td>1</td><td>Sí</td></tr>
+     <tr><td>Indicación de IA, estándar, por 10 respuestas</td><td>15</td><td>Sí</td></tr>
+     <tr><td>Indicación de IA, premium / razonamiento, por 1.000 tokens</td><td>10</td><td>Sí</td></tr>
+     <tr><td>Procesamiento de contenido, por página</td><td>8</td><td>Sí</td></tr>
+     <tr><td>Voz, por minuto (clásica / IA generativa / premium)</td><td>10 / 35 / 75</td><td>No cubierto aquí</td></tr>
+     <tr><td>Paquete de créditos: 25.000 créditos al mes</td><td>$200</td><td>Facturado anualmente, sin acumulación</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="fine">Una estimación comunitaria independiente, no un presupuesto, sin relación con Microsoft. Las facturas reales dependen de tu contrato, región y límites de uso razonable; las ejecuciones autónomas y los agentes en el arnés de Microsoft Copilot siempre se facturan. Consulta las <a href="https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management">tarifas oficiales</a> y la <a href="https://www.microsoft.com/licensing/guidance/microsoft-copilot-studio">guía de licencias</a> antes de comprar. Creado por Paras Dodhia · <a href="https://blog.dodhia.co">The Signal</a>.</p>
+  <p><a href="/about/">Acerca de</a> · <a href="/privacy/">Privacidad</a> · <a href="/accessibility/">Accesibilidad</a> · <a href="https://github.com/mindlabco/priceitkit">Código fuente</a></p><p class="pk-tm" style="font-size:12px;opacity:.8;margin-top:6px">Microsoft, Copilot y Copilot Studio son marcas comerciales del grupo de empresas Microsoft. YouTube es una marca comercial de Google LLC. Price It Kit es un proyecto comunitario independiente.</p>
+</div>
+</footer>
+
+<script>
+{
+const F={
+ users:{l:'Personas que lo usan',h:'Usuarios activos al mes',min:1,max:20000,step:1,g:1},
+ cpu:{l:'Conversaciones por persona, al mes',min:0,max:100,step:1,g:1},
+ lic:{l:'Porcentaje con licencia de Microsoft 365 Copilot',h:'Sus conversaciones con agentes para empleados no se facturan',min:0,max:100,step:5,g:1,u:'%',emp:1},
+ cls:{l:'Respuestas escritas (clásicas)',h:'Respuestas fijas de temas',min:0,max:20,step:.5,g:2},
+ gen:{l:'Generative answers',h:'Respuestas escritas por IA a partir del conocimiento',min:0,max:20,step:.5,g:2},
+ graph:{l:'…de ellas fundamentadas en datos de Microsoft 365',h:'SharePoint, correo, Teams mediante el grafo del inquilino',min:0,max:100,step:5,g:2,u:'%'},
+ act:{l:'Agent actions',h:'Herramientas, conectores, llamadas a temas',min:0,max:20,step:.5,g:2},
+ flow:{l:'Agent flow steps',h:'Pasos tipo Power Automate que ejecuta el agente',min:0,max:200,step:1,g:2},
+ pr:{l:'AI prompts',h:'Llamadas a herramientas de indicaciones personalizadas',min:0,max:20,step:.5,g:'2b'},
+ tok:{l:'Tokens por indicación',h:'Solo premium / razonamiento. 1.000 tokens ≈ 750 palabras',min:200,max:20000,step:100,g:'2b'},
+ runs:{l:'Ejecuciones autónomas al mes',h:'Trabajo activado por eventos, sin nadie conversando. Siempre se factura',min:0,max:50000,step:10,g:3},
+ rgen:{l:'Respuestas generativas por ejecución',min:0,max:20,step:.5,g:3},
+ ract:{l:'Acciones del agente por ejecución',min:0,max:20,step:.5,g:3},
+ pages:{l:'Páginas de documentos procesadas al mes',h:'Facturas, formularios, escaneos',min:0,max:100000,step:50,g:3},
+ vmin:{l:'Minutos de voz al mes',h:'Teléfono o canal de voz',min:0,max:100000,step:50,g:3}
+};
+const P={
+ 'Ayuda de RR. HH.':{aud:'emp',tier:'standard',users:800,cpu:3,lic:20,cls:1,gen:2,graph:50,act:0,flow:0,pr:0,tok:1500,runs:0,rgen:0,ract:0,pages:0,vmin:0,vt:10},
+ 'Soporte de TI':{aud:'emp',tier:'standard',users:1500,cpu:2,lic:10,cls:1,gen:2,graph:0,act:2,flow:20,pr:1,tok:1500,runs:0,rgen:0,ract:0,pages:0,vmin:0,vt:10},
+ 'Soporte del sitio web':{aud:'cust',tier:'standard',users:5000,cpu:1,lic:0,cls:2,gen:3,graph:0,act:1,flow:10,pr:0,tok:1500,runs:0,rgen:0,ract:0,pages:0,vmin:0,vt:10},
+ 'Procesador de facturas':{aud:'emp',tier:'standard',users:20,cpu:2,lic:0,cls:0,gen:1,graph:0,act:1,flow:0,pr:0,tok:1500,runs:2000,rgen:1,ract:3,pages:4000,vmin:0,vt:10},
+ 'Línea telefónica':{aud:'cust',tier:'standard',users:3000,cpu:1,lic:0,cls:0,gen:0,graph:0,act:0,flow:0,pr:0,tok:1500,runs:0,rgen:0,ract:0,pages:0,vmin:9000,vt:35}
+};
+const KEY='agentbill.v1',$=id=>document.getElementById(id);
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||typeof S!=='object')S={...P['Ayuda de RR. HH.'],preset:'Ayuda de RR. HH.'};
+const fmt=n=>Math.round(n).toLocaleString('es'),usd=n=>(n<100?n.toFixed(2).replace('.',','):Math.round(n).toLocaleString('es'))+' USD';
+
+function field(k){const f=F[k];return `<div class="f" data-k="${k}" ${f.emp?'data-emp':''}><label for="n_${k}">${f.l}${f.h?`<small>${f.h}</small>`:''}</label><div class="row"><input type="range" id="r_${k}" min="${f.min}" max="${f.max}" step="${f.step}" aria-label="${f.l}"><input type="number" id="n_${k}" min="${f.min}" step="${f.step}" inputmode="decimal"></div></div>`}
+for(const g of ['1','2','2b','3'])$('fields'+g).innerHTML=Object.keys(F).filter(k=>String(F[k].g)===g).map(field).join('');
+$('presets').innerHTML=Object.keys(P).map(n=>`<button class="chip" aria-pressed="false" data-p="${n}">${n}</button>`).join('');
+
+function sync(){
+ for(const k in F){$('r_'+k).value=Math.min(S[k]??0,F[k].max);$('n_'+k).value=S[k]??0}
+ for(const [id,key] of [['aud','aud'],['tier','tier'],['vtier','vt']])for(const b of $(id).children)b.setAttribute('aria-pressed',String(b.dataset.v==String(S[key])));
+ for(const b of $('presets').children)b.setAttribute('aria-pressed',String(b.dataset.p===S.preset));
+ document.querySelector('[data-k=lic]').hidden=S.aud!=='emp';
+ document.querySelector('[data-k=tok]').hidden=S.tier!=='premium';
+ if(S.runs||S.pages||S.vmin)$('more').open=true;
+ calc();
+}
+function calc(){
+ const C=S.users*S.cpu,b=S.aud==='emp'?1-S.lic/100:1;
+ const pr=S.tier==='basic'?C*S.pr/10*1:S.tier==='standard'?C*S.pr/10*15:C*S.pr*S.tok/1000*10;
+ const L=[
+  ['Respuestas escritas',C*S.cls*1,`${fmt(C*S.cls)} × 1 crédito`,1],
+  ['Respuestas generativas',C*S.gen*2,`${fmt(C*S.gen)} × 2 créditos`,1],
+  ['Fundamentación en Microsoft 365',C*S.gen*S.graph/100*10,`${fmt(C*S.gen*S.graph/100)} × 10 créditos`,1],
+  ['Acciones del agente',C*S.act*5,`${fmt(C*S.act)} × 5 créditos`,1],
+  ['Pasos de flujo del agente',C*S.flow/100*13,`${fmt(C*S.flow)} pasos × 13 por cada 100`,1],
+  ['Indicaciones de IA ('+S.tier+')',pr,S.tier==='premium'?`${fmt(C*S.pr*S.tok/1000)}k tokens × 10`:`${fmt(C*S.pr)} indicaciones`,1],
+  ['Ejecuciones autónomas',S.runs*(S.rgen*2+S.ract*5),`${fmt(S.runs)} ejecuciones`,0],
+  ['Páginas de documentos',S.pages*8,`${fmt(S.pages)} × 8 créditos`,0],
+  ['Minutos de voz',S.vmin*S.vt,`${fmt(S.vmin)} × ${S.vt} créditos`,0]
+ ].map(([n,raw,m,cov])=>({n,m,raw,c:cov?raw*b:raw,saved:cov?raw*(1-b):0}));
+ const cr=L.reduce((a,x)=>a+x.c,0),saved=L.reduce((a,x)=>a+x.saved,0),payg=cr*.01;
+ const k=Math.floor(cr/25000),mix=k*200+(cr-k*25000)*.01,all=Math.ceil(cr/25000)*200;
+ const opts=[['Pago por uso',payg,'0,01 USD por crédito, facturado mensualmente'],[`${k} paquete${k===1?'':'s'} + pago por uso para el resto`,mix,'paquetes facturados anualmente'],[`${Math.ceil(cr/25000)} paquete${Math.ceil(cr/25000)===1?'':'s'} de créditos`,all,`${fmt(Math.ceil(cr/25000)*25000)} créditos al mes`]].filter((o,i)=>!(i===1&&k===0)&&!(i===2&&cr===0));
+ const best=opts.reduce((a,o)=>o[1]<a[1]?o:a,opts[0]);
+ const mx=Math.max(1,...L.map(x=>x.c));
+ $('tot').innerHTML=`${usd(best[1])}<small> /mes</small>`;
+ $('dtot').textContent=`${usd(best[1])}/mes · ${fmt(cr)} créditos`;
+ $('totsub').innerHTML=`<b class="num">${fmt(cr)}</b> créditos al mes · <b class="num">${usd(best[1]*12)}</b> al año · <b class="num">${C+S.runs?usd(best[1]/(C+S.runs)):'$0'}</b> por conversación o ejecución`;
+ $('items').innerHTML=L.filter(x=>x.raw>0).map(x=>`<li><span>${x.n}<span class="meta">${x.m}${x.saved>0?` · ${fmt(x.saved)} gratis para usuarios con licencia`:''}</span></span><span class="num">${fmt(x.c)}</span><span class="bar"><i style="width:${(x.c/mx*100).toFixed(1)}%"></i></span></li>`).join('')||'<li class="free"><span>Todavía nada facturable. Añade algo de actividad a la izquierda.</span><span></span></li>';
+ $('paytbl').innerHTML=opts.map(o=>`<tr class="${o===best?'best':''}"><td>${o===best?'✓ ':''}${o[0]}<br><small style="font-weight:400">${o[2]}</small></td><td class="num">${usd(o[1])}</td></tr>`).join('');
+ const top=[...L].sort((a,b)=>b.c-a.c)[0],t=[];
+ if(saved>0)t.push(`Los usuarios con licencia de Microsoft 365 Copilot ya te ahorran ${fmt(saved)} créditos (${usd(saved*.01)}) al mes en este agente.`);
+ if(S.aud==='emp'&&S.lic<100&&cr>0)t.push(`Cada 10 % más de usuarios con licencia de Microsoft 365 Copilot quita unos ${usd(L.slice(0,6).reduce((a,x)=>a+x.raw,0)*.001)} al mes de esta factura.`);
+ if(top&&top.n.startsWith('Fundamentación'))t.push('Fundamentar en datos de Microsoft 365 cuesta 10 créditos cada vez. Dirige las preguntas comunes a una fuente de SharePoint o a un tema escrito.');
+ if(top&&top.n.startsWith('Respuestas generativas'))t.push('Convierte tus diez preguntas más frecuentes en temas escritos: 1 crédito en lugar de 2.');
+ if(top&&top.n.startsWith('Indicaciones de IA'))t.push(S.tier==='premium'?'Los modelos premium y de razonamiento se facturan por token. Prueba un modelo estándar para lo rutinario y deja el razonamiento para lo difícil.':'Comprueba si un modelo básico basta para tus indicaciones: 1 crédito por 10 respuestas en lugar de 15.');
+ if(top&&top.n.startsWith('Acciones del agente'))t.push('Combina varias llamadas a conectores en un flujo del agente: 100 pasos cuestan 13 créditos, una acción cuesta 5.');
+ if(top&&top.n.startsWith('Minutos de voz'))t.push('La voz es el canal más caro. Envía las solicitudes simples al chat o a una respuesta por mensaje de texto cuando puedas.');
+ if(top&&top.n.startsWith('Páginas de documentos'))t.push('Envía solo las páginas que importan: separa portadas y páginas de condiciones antes de procesar.');
+ if(best===opts[0]&&cr>15000)t.push(`Estás cerca de un paquete. Los paquetes cuestan 0,008 USD por crédito; uno compensa a partir de 20.000 créditos al mes.`);
+ if(best!==opts[0])t.push('Los paquetes se reinician cada mes, sin acumulación. Dimensiónalos para un mes normal y deja que el pago por uso absorba los picos.');
+ t.push('Pon un límite de gasto en el plan de facturación de pago por uso en el centro de administración de Power Platform para evitar sorpresas.');
+ $('tips').innerHTML=t.slice(0,4).map(x=>`<li>${x}</li>`).join('');
+ try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(KEY+'.result',JSON.stringify({mo:best[1],cr,t:Date.now()}))}catch(e){}
+ calc.last={cr,best,L,C};
+}
+function set(k,v){const f=F[k];v=parseFloat(v);if(isNaN(v))v=0;S[k]=Math.max(f.min,v);S.preset=null;
+ for(const b of $('presets').children)b.setAttribute('aria-pressed','false');
+ if($('r_'+k)!==document.activeElement)$('r_'+k).value=Math.min(S[k],f.max);if($('n_'+k)!==document.activeElement)$('n_'+k).value=S[k];calc()}
+document.addEventListener('input',e=>{const m=e.target.id.match(/^[rn]_(\w+)$/);if(m)set(m[1],e.target.value)});
+for(const [id,key] of [['aud','aud'],['tier','tier'],['vtier','vt']])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[key]=key==='vt'?+b.dataset.v:b.dataset.v;S.preset=null;sync()});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S={...P[b.dataset.p],preset:b.dataset.p};sync()});
+$('reset').addEventListener('click',()=>{S={...P['Ayuda de RR. HH.'],preset:'Ayuda de RR. HH.'};sync();scrollTo({top:0,behavior:'smooth'})});
+$('copy').addEventListener('click',async()=>{const {cr,best,L,C}=calc.last;
+ const txt=`Estimación de agente de Copilot Studio (Agent Bill)\n${fmt(S.users)} usuarios · ${fmt(C)} conversaciones/mes · ${S.aud==='emp'?'empleados':'clientes'}\n\n`+L.filter(x=>x.raw>0).map(x=>`${x.n}: ${fmt(x.c)} créditos`).join('\n')+`\n\nTotal: ${fmt(cr)} créditos/mes\nLo más barato: ${best[0]} — ${usd(best[1])}/mes (${usd(best[1]*12)}/año)\n\nTarifas: tarifas de facturación de Microsoft Copilot Studio, actualizadas el 24 de nov. de 2026. Solo una estimación.`;
+ try{await navigator.clipboard.writeText(txt);$('copied').hidden=false;setTimeout(()=>$('copied').hidden=true,4000)}catch(err){$('copied').textContent='Tu navegador bloqueó la copia.';$('copied').hidden=false}});
+const d=new Date();$('rdate').textContent=d.toLocaleDateString('es',{year:'numeric',month:'short',day:'numeric'});
+const io=new IntersectionObserver(es=>{for(const x of es)$('dock').classList.toggle('on',!x.isIntersecting)},{threshold:0});io.observe($('tot'));
+sync();
+const Q=[
+ {k:'who',q:'¿Quién usará tu agente?',h:'Elige una.',o:[['staff','El personal de mi organización'],['cust','Clientes o el público'],['auto','Nadie. Trabaja solo','Como ordenar correos o leer facturas']]},
+ {k:'n',q:'¿Cuántas personas lo usarán, más o menos?',h:'Una idea aproximada basta.',if:w=>w.who!=='auto',o:[[25,'Unas 25'],[100,'Unas 100'],[1000,'Unas 1.000'],[10000,'Unas 10.000']]},
+ {k:'often',q:'¿Con qué frecuencia lo usará cada persona?',if:w=>w.who!=='auto',o:[[1,'Más o menos una vez al mes'],[4,'Más o menos una vez por semana'],[20,'Casi todos los días laborables']]},
+ {k:'does',q:'¿Qué hará sobre todo?',h:'Elige la más parecida.',if:w=>w.who!=='auto',o:[['set','Dar respuestas fijas','Respuestas que escribes de antemano'],['docs','Responder con documentos o sitios web','La IA escribe la respuesta'],['m365','Responder con Microsoft 365','Correo, Teams, archivos de SharePoint'],['tasks','Hacer tareas para las personas','Como reservar, actualizar o crear cosas'],['mix','Una mezcla de todo']]},
+ {k:'lic',q:'¿Cuántos tienen Microsoft 365 Copilot?',h:'Sus conversaciones son gratis. Si no lo sabes, elige «Ninguno o no sé» y supondremos que ninguno.',if:w=>w.who==='staff',o:[[0,'Ninguno o no sé'],[25,'Algunos (como una cuarta parte)'],[70,'La mayoría'],[100,'Todos']]},
+ {k:'runs',q:'¿Cuántas veces al mes se ejecutará?',h:'Una ejecución es un trabajo, como un correo o una factura.',if:w=>w.who==='auto',o:[[100,'Unas 100'],[1000,'Unas 1.000'],[10000,'Unas 10.000'],[50000,'Unas 50.000']]},
+ {k:'docs',q:'¿Lee documentos?',if:w=>w.who==='auto',o:[[0,'No'],[1,'Sí, como 1 página cada vez'],[5,'Sí, como 5 páginas cada vez']]}
+];
+const DOES={set:{cls:3,gen:.5,graph:0,act:0,flow:0},docs:{cls:1,gen:3,graph:0,act:0,flow:0},m365:{cls:1,gen:3,graph:100,act:0,flow:0},tasks:{cls:1,gen:1,graph:0,act:2,flow:20},mix:{cls:1,gen:2,graph:30,act:1,flow:10}};
+let W={},wi=0;try{W=JSON.parse(localStorage.getItem(KEY+'.w'))||{}}catch(e){}
+const steps=()=>Q.filter(s=>!s.if||s.if(W));
+function apply(){const z={users:0,cpu:0,lic:0,cls:0,gen:0,graph:0,act:0,flow:0,pr:0,tok:1500,runs:0,rgen:0,ract:0,pages:0,vmin:0,vt:10,tier:'standard'};
+ if(W.who==='auto'){Object.assign(z,{aud:'emp',runs:W.runs||0,rgen:1,ract:2,pages:(W.runs||0)*(W.docs||0)})}
+ else Object.assign(z,{aud:W.who==='cust'?'cust':'emp',users:W.n||0,cpu:W.often||0,lic:W.who==='staff'?(W.lic||0):0},DOES[W.does]||{});
+ S={...z,preset:null};sync()}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function wdraw(){const st=steps();try{localStorage.setItem(KEY+'.w',JSON.stringify(W))}catch(e){}
+ if(wi>=st.length)return wresult(st.length);
+ const s=st[wi];
+ $('wbody').innerHTML=`<div class="prog"><span>Pregunta ${wi+1} de ${st.length}</span><span class="dots">${st.map((x,i)=>`<i class="${i<=wi?'on':''}"></i>`).join('')}</span></div>
+ <h2 class="wq" id="wq" tabindex="-1">${esc(s.q)}</h2>${s.h?`<p class="wh">${esc(s.h)}</p>`:'<p class="wh"></p>'}
+ <div class="opts" role="group" aria-labelledby="wq">${s.o.map((o,i)=>`<button class="opt" data-i="${i}" aria-pressed="${W[s.k]===o[0]}"><span class="ic">${i+1}</span><span>${esc(o[1])}${o[2]?`<small>${esc(o[2])}</small>`:''}</span></button>`).join('')}</div>
+ <div class="nav"><button class="btn ghost" id="wb" ${wi?'':'disabled'}>← Atrás</button><button class="btn" id="wn" ${W[s.k]===undefined?'disabled':''}>Siguiente →</button></div>`;
+ $('wq').focus({preventScroll:true})}
+function wresult(n){apply();const {cr,best,L,C}=calc.last;const top=[...L].filter(x=>x.c>0).sort((a,b)=>b.c-a.c).slice(0,3);
+ $('wbody').innerHTML=`<div class="prog"><span>Tu estimación</span><span class="dots">${Array.from({length:n},()=>'<i class="on"></i>').join('')}</span></div>
+ <h2 class="wq" id="wq" tabindex="-1">Tu agente costará unos</h2>
+ <div class="big num">${usd(best[1])}</div><p class="say">al mes. Son unos <b class="num">${usd(best[1]*12)}</b> al año.</p>
+ ${top.length?`<p class="wh" style="margin-top:22px;margin-bottom:0">A dónde va el dinero:</p><ul class="why">${top.map(x=>`<li><span>${esc(x.n)}</span><b class="num">${usd(x.c*.01)}</b></li>`).join('')}</ul>`:'<p class="wh" style="margin-top:18px">Nada que pagar. Los usuarios con licencia lo cubren todo.</p>'}
+ <div class="box"><b>La forma más barata de pagar</b>${esc(best[0])}.</div>
+ ${$('tips').firstElementChild?`<div class="box" style="background:var(--bg)"><b>Una forma de pagar menos</b>${$('tips').firstElementChild.textContent}</div>`:''}
+ <div class="nav"><button class="btn ghost" id="wb">← Cambiar respuestas</button><button class="btn" id="wcopy">Copiar resultado</button></div>
+ <a class="btn ghost" href="/worth/" style="display:flex;justify-content:center;text-decoration:none;margin-top:12px">¿Vale la pena? Compara este coste con el tiempo que ahorra →</a>
+ <p class="note" style="text-align:center">Una estimación, no un presupuesto. ¿Quieres ajustar cada número? Cambia a <button class="chip" id="wd" style="min-height:36px;padding:2px 12px;border-width:1px">Detallado</button></p>`;
+ $('wq').focus({preventScroll:true})}
+$('wbody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const st=steps();
+ if(b.dataset.i!==undefined){const s=st[wi];W[s.k]=s.o[+b.dataset.i][0];wi++;wdraw();return}
+ if(b.id==='wn'){wi++;wdraw()}else if(b.id==='wb'){wi=Math.max(0,Math.min(wi,st.length)-1);wdraw()}
+ else if(b.id==='wd')mode(false);else if(b.id==='wcopy')$('copy').click()});
+document.addEventListener('keydown',e=>{if(!document.body.classList.contains('simple')||e.target.tagName==='INPUT')return;const n=+e.key;const o=$('wbody').querySelectorAll('.opt');if(n>=1&&n<=o.length)o[n-1].click()});
+function mode(simple){document.body.classList.toggle('simple',simple);$('mSimple').setAttribute('aria-pressed',simple);$('mDetail').setAttribute('aria-pressed',!simple);try{localStorage.setItem(KEY+'.m',simple?'s':'d')}catch(e){}if(simple){wi=0;wdraw()}}
+$('mSimple').onclick=()=>mode(true);$('mDetail').onclick=()=>mode(false);
+let m0='s';try{m0=localStorage.getItem(KEY+'.m')||'s'}catch(e){}
+mode(m0==='s');
+}
+</script>
+</body>
+</html>

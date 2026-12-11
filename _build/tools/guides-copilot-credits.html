@@ -1,0 +1,42 @@
+<article class="wrap" style="max-width:820px">
+ <section class="hero" style="text-align:left;padding-bottom:20px">
+  <a href="/guides/" class="muted" style="font-size:14px">← All guides</a><br>
+  <span class="eyebrow" style="--gc:var(--or);margin-top:14px"><i></i>Guide · 5-minute read</span>
+  <h1 style="margin-left:0">Copilot Credits explained</h1>
+  <p class="lede" style="margin-left:0">Everything a Copilot Studio agent does is counted in Copilot Credits. Here's what each action costs, how you pay, and when nobody pays at all.</p>
+ </section>
+ <div class="prose">
+ <h2>What is a Copilot Credit?</h2>
+ <p>It's the unit Microsoft uses to bill Copilot Studio agents. Each answer, action or tool your agent uses adds a set number of credits. At the end of the month, those credits are what you pay for.</p>
+ <h2>What each thing costs</h2>
+ <div class="scroll"><table class="t">
+  <thead><tr><th>What the agent does</th><th style="text-align:right">Copilot Credits</th></tr></thead>
+  <tbody>
+   <tr><td>Classic answer (a written topic)</td><td style="text-align:right">1</td></tr>
+   <tr><td>Generative answer (written by AI from your knowledge)</td><td style="text-align:right">2</td></tr>
+   <tr><td>Agent action (for example, calling a tool or connector)</td><td style="text-align:right">5</td></tr>
+   <tr><td>Tenant graph grounding (searching Microsoft 365 for a message)</td><td style="text-align:right">10</td></tr>
+   <tr><td>Agent flow actions</td><td style="text-align:right">13 per 100 actions</td></tr>
+   <tr><td>AI tools, basic</td><td style="text-align:right">1 per 10 responses</td></tr>
+   <tr><td>AI tools, standard</td><td style="text-align:right">15 per 10 responses</td></tr>
+   <tr><td>AI tools, premium</td><td style="text-align:right">10 per 1,000 tokens</td></tr>
+   <tr><td>Content processing (reading documents)</td><td style="text-align:right">8 per page</td></tr>
+  </tbody></table></div>
+ <p class="muted" style="font-size:14px">Source: <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management">Copilot Studio billing rates and management</a>, Microsoft Learn (last updated 24 November 2026).</p>
+ <h2>How you pay</h2>
+ <ul>
+  <li><b>Pay-as-you-go:</b> $0.01 per credit, billed at the end of the month for what you used. Good when use is low or unpredictable.</li>
+  <li><b>Credit packs:</b> $200 a month for 25,000 credits, paid up front. Worth it once you reliably use most of a pack.</li>
+ </ul>
+ <p class="muted" style="font-size:14px">Sources: <a href="https://www.microsoft.com/licensing/guidance/Microsoft-Copilot-Studio">Copilot Studio licensing guide</a> and <a href="https://www.microsoft.com/en-us/microsoft-365-copilot/pricing/copilot-studio">Copilot Studio pricing</a>. Prices are US list prices and can change.</p>
+ <h2>When nobody is charged</h2>
+ <p>If someone with a Microsoft 365 Copilot licence signs in and uses your agent, their answers, actions and tools are <b>not charged</b>, within Microsoft's fair-use limits. Agent flows are covered too, but only when the agent calls the flow while that person is talking to it.</p>
+ <p>Still charged, whoever is involved: <b>autonomous agents</b> that run on their own, flows started by other triggers, and agents on the Microsoft Copilot harness.</p>
+ <h2>What happens if you run out</h2>
+ <p>If your tenant uses <b>125%</b> of its prepaid credits, Microsoft blocks the agents in those environments. Environments set up for pay-as-you-go keep running and the extra is billed.</p>
+ <h2>Where to see what you've used</h2>
+ <p>In the Power Platform admin center, go to <b>Licensing</b>, then <b>Copilot Studio</b>. You need an admin role. You can download the usage reports as CSV files.</p>
+ <div class="soft" style="margin:28px 0"><h3>Do the maths for you</h3><p class="muted" style="margin:0 0 14px">Price a new agent in a minute, or upload your usage export to see when your credits run out.</p><div class="row"><a class="btn primary" href="/agent/">Price an agent</a><a class="btn" href="/burn/">Read my usage</a></div></div>
+ </div>
+</article>
+<style>.prose{font-size:18px;line-height:1.7;padding-bottom:40px}.prose h2{margin:36px 0 10px;font-size:28px}.prose ul{padding-left:22px}.prose li{margin:8px 0}.prose a{color:var(--or-ink)}</style>

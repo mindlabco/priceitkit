@@ -177,7 +177,7 @@ body.cx-s h1{font-size:clamp(28px,4vw,40px)}
 .cx-sm-prog{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
 .cx-sm-prog span{height:8px;border-radius:999px;background:var(--line)}.cx-sm-prog span.on{background:var(--or)}
 .cx-sm-step{margin:0 0 18px;font-size:14px;font-weight:700;color:var(--mute)}
-.cx-sm-badge{display:inline-block;margin:0 0 12px;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700;background:color-mix(in srgb,var(--gr) 16%,transparent);color:var(--gr)}
+.cx-sm-badge{display:inline-block;margin:0 0 12px;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700;background:color-mix(in srgb,var(--gr) 16%,transparent);color:light-dark(#146c3f,#7fe0aa)}
 .cx-sm-q{font-size:clamp(24px,3.4vw,34px)!important;line-height:1.2;margin:0 0 6px!important;display:block!important;outline:none}
 .cx-sm-q::before{display:none!important}
 .cx-sm-hint{color:var(--mute);margin:0 0 22px;font-size:17px}
@@ -223,3 +223,6 @@ body.cx-s h1{font-size:clamp(28px,4vw,40px)}
 .cx-askf{flex:1;background:#fff}.cx-askf iframe{width:100%;height:100%;border:0;display:block}
 @media(max-width:600px){.cx-ask{right:12px;bottom:12px;padding:10px 16px;font-size:15px}.cx-askp{right:0;bottom:0;width:100vw;height:88vh;border-radius:20px 20px 0 0}}
 @media print{.cx-ask,.cx-askp{display:none!important}}
+
+/* Readable text on the orange "Next" button */
+.cx-sm-nav button.p{color:#1b1208!important}

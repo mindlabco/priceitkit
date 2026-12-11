@@ -35,7 +35,8 @@ TOOLS = {
           ('/agent/','agent','Agent cost','Monthly cost of one agent',0),
           ('/worth/','worth','Worth it?','Time saved against the cost',0),
           ('/burn/','burn','Credit burn','When your credits run out',1),
-          ('/tracker/','tracker','Tracker','Did it deliver after launch?',0)],
+          ('/tracker/','tracker','Tracker','Did it deliver after launch?',0),
+          ('/copilot/report.html','worth','Spend report','What teams like yours spend',0)],
 }
 NAMES = {
  'fr':{'/copilot/':'Licence Copilot','/agent/':"Coût d'un agent",'/health/':'Bilan de santé','/charity/':'Kit caritatif','/agent-card/':'Fiche agent','/picker/':'Cas d’usage','/worth/':'Rentable ?','/tracker/':'Suivi','/testpack/':'Pack de tests','/knowledge/':'Choix des sources','/instructions/':'Vérif. des instructions','/clashes/':'Conflits de déclencheurs','/burn/':'Consommation de crédits'},
@@ -72,6 +73,8 @@ def nav(current, lang='en'):
     lab = {'en':'Lab','fr':'Labo','es':'Lab','hi':'लैब','zh':'实验室'}[lang]
     vids = {'en':'Videos','fr':'Vidéos','es':'Vídeos','hi':'वीडियो','zh':'视频'}[lang]
     out.append('<a class="pk-gb pk-lab" href="/videos/"' + (' aria-current="page"' if current == '/videos/' else '') + '><i style="background:#ff8a3d"></i>' + vids + '</a>')
+    gd = {'en':'Guides','fr':'Guides','es':'Guías','hi':'गाइड','zh':'指南'}[lang]
+    out.append('<a class="pk-gb pk-lab" href="/guides/"' + (' aria-current="page"' if current.startswith('/guides/') else '') + '><i style="background:#f0438a"></i>' + gd + '</a>')
     out.append('<a class="pk-gb pk-lab" href="/lab/"' + (' aria-current="page"' if current == '/lab/' else '') + '><i style="background:#3cc47d"></i>' + lab + '</a>')
     out.append(f'<div class="pk-disp"><button type="button" data-act="theme" aria-pressed="false">{dark}</button><button type="button" data-act="contrast" aria-pressed="false">{con}</button></div>')
     out.append('</div>')
@@ -85,14 +88,14 @@ def nav(current, lang='en'):
     return ''.join(out)
 
 if __name__ == '__main__':
-    pages = sorted(set(glob.glob('*/index.html') + ['index.html'] + glob.glob('copilot/??.html')))
+    pages = sorted(set(glob.glob('*/index.html') + ['index.html'] + glob.glob('copilot/??.html') + glob.glob('agent/??.html')))
     for f in pages:
         if f.startswith('_'): continue
         s = open(f, encoding='utf-8').read()
         if '<nav class="pk-nav"' not in s:
             print('skip (no nav)', f); continue
         lang = 'en'
-        m = re.match(r'copilot/(fr|es|hi|zh)\.html', f)
+        m = re.match(r'(?:copilot|agent)/(fr|es|hi|zh)\.html', f)
         if m: lang = m.group(1)
         cur = '/' if f == 'index.html' else '/' + f.split('/')[0] + '/'
         s = re.sub(r'<nav class="pk-nav".*?</nav>', lambda _: nav(cur, lang), s, count=1, flags=re.S)

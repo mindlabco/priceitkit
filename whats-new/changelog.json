@@ -1,0 +1,8 @@
+{"items":[
+ {"date":"2026-12-11","title":"Guides, What's new, install as an app, embed codes and the showcase","text":"Three plain-English guides with every number sourced, this page and its feed, Price It Kit as an app on your phone, embed codes for every tool, and a showcase of agents built with the kit.","link":"/guides/"},
+ {"date":"2026-12-11","title":"Videos","text":"Watch every Build It. Break It. Price It. episode and the daily Copilot tips. Nothing loads from YouTube until you press play.","link":"/videos/"},
+ {"date":"2026-12-11","title":"Four new tools and the Lab","text":"Instructions Checker, Trigger Clash Finder, Credit Burn Reader and Knowledge Picker. Plus the Lab: see what's launching next and suggest a tool.","link":"/lab/"},
+ {"date":"2026-12-11","title":"A softer look, share links and PDF","text":"New menu grouped into Build it, Break it and Price it. Share any result as a link, save it as a PDF, and switch on dark mode or more contrast.","link":"/"},
+ {"date":"2026-12-09","title":"Break-It Test Pack","text":"Up to 100 test questions with expected answers for your agent, ready to import into Copilot Studio.","link":"/testpack/"},
+ {"date":"2026-12-08","title":"Agent Health Check and Charity Agent Kit","text":"Check an exported agent for sign-in, connectors, safety and cost, and give a charity a free helper agent.","link":"/health/"}
+]}

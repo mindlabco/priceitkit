@@ -54,3 +54,20 @@ add links, scripts or tracking from other sites. Close those with a polite note.
 ## 4. Videos
 
 `.github/workflows/videos-sync.yml` runs twice a day and adds new public videos from the YouTube channel to `videos/videos.json`, with YouTube's own thumbnails saved unaltered in `img/yt/`. To hide a video (for example one showing company branding), add its id to `HIDE` in `_build/videos_sync.py`. Never alter thumbnails or titles, never put anything over the player except the play button, and keep players at least 200×200 px (YouTube's rules).
+
+## 5. Showcase entries (label `showcase`)
+
+Entries come from priceitkit.com/showcase and the sender has ticked permission to publish. Add an entry to
+`showcase/showcase.json` (`name`, `text` (max ~200 chars, your tidy summary), `org` (only if they gave one),
+`tools` (e.g. "Agent Bill + Test Pack"), `link` (https only, optional)) when it is a real Copilot / Copilot Studio
+agent, on topic, and contains no personal data, nothing confidential, nothing promotional beyond a single link,
+and no claims you can't reasonably accept. Never add a person's name. Comment and close. Otherwise thank them and close.
+
+## 6. After every change
+
+- Run `python3 _build/nav.py`, `python3 _build/page.py` (for the newer pages) and `python3 _build/seo.py`.
+- Add a line to `whats-new/changelog.json` for anything people would notice (launches, real fixes), newest first,
+  then `python3 _build/feed.py`.
+- Add new pages to `sitemap.xml`. `.github/workflows/indexnow.yml` tells Bing about changes automatically.
+- New pages that should be counted must also be added to `PK_PAGES` in the blog repo's `pk/_common.php`
+  (open a pull request there; Paras merges it).
