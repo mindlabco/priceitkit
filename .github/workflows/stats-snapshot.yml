@@ -1,9 +1,9 @@
 name: Save usage numbers
-# Once a day, copy the public totals from blog.dodhia.co/pk/stats.php into the "stats" branch,
+# Every hour, copy the public totals from blog.dodhia.co/pk/stats.php into the "stats" branch,
 # so the monthly MVP report always has a saved copy. Uses a separate branch so the site isn't rebuilt.
 on:
   schedule:
-    - cron: '23 6 * * *'
+    - cron: '23 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
