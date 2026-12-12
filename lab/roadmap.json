@@ -1,15 +1,118 @@
 {
  "note": "The Lab release plan. A daily scheduled task builds each planned tool on branch lab/<slug> before its date and launches it on its date at 10:00 a.m. Toronto time, with a LinkedIn press release. status: planned -> building -> built -> live.",
  "items": [
-  {"slug":"instructions","name":"Instructions Checker","group":"break","date":"2026-12-11","status":"live","desc":"Score your agent's instructions and get paste-in fixes."},
-  {"slug":"clashes","name":"Trigger Clash Finder","group":"break","date":"2026-12-11","status":"live","desc":"Find topics that compete for the same questions."},
-  {"slug":"burn","name":"Credit Burn Reader","group":"price","date":"2026-12-11","status":"live","desc":"See when your Copilot Credits run out."},
-  {"slug":"knowledge","name":"Knowledge Picker","group":"build","date":"2026-12-11","status":"live","desc":"Find where your agent should read its answers from."},
-  {"slug":"go-live","name":"Go-Live Checklist","group":"break","date":"2026-12-21","status":"planned","desc":"A guided, printable launch check: sign-in, owner, tests, support contact and cost alerts, each with a pass or fail.","brief":"Guided checklist (one section at a time) covering: authentication set, named owner and backup owner, content moderation level, test pack run with pass rate, escalation/contact path, knowledge sources reviewed, cost estimate and credit alerts, channels and who can access, data/privacy notes, monitoring plan. Each item pass/fail/not applicable with a short why and where to click in Copilot Studio. Score + printable one-page sign-off sheet with names and date. Links to Health check, Test pack, Agent Bill, Agent card."},
-  {"slug":"topic-writer","name":"Topic Description Writer","group":"build","date":"2027-01-04","status":"planned","desc":"Write clear topic descriptions that don't overlap, for agents that choose topics on their own.","brief":"User lists topics (name + what it does, optional example questions). Tool drafts a clear, specific description for each using rules-based templates (what it handles, what it does not, key words), flags overlaps between descriptions using the same similarity approach as /clashes/, and suggests distinguishing words. Copy each or all. Explain generative orchestration uses descriptions. No AI calls; runs in the browser."},
-  {"slug":"business-case","name":"Business Case Builder","group":"price","date":"2027-01-18","status":"planned","desc":"Turn your Agent Bill, Worth It and Tracker numbers into one page for leadership.","brief":"Reads saved results from localStorage keys agentbill.v1.result, worth.v1 and pik.tracker.v1 when present (or lets the user type numbers). Produces a one-page business case: problem, proposal, monthly cost, hours saved, payback, risks and controls, recommendation, next step. Editable fields, clean print/PDF layout, copy as text for email."},
-  {"slug":"prompt-pack","name":"Team Prompt Pack","group":"build","date":"2027-02-01","status":"planned","desc":"Pick a role and get 20 tested Copilot Chat prompts to share with that team.","brief":"Roles: HR, finance, sales, operations, IT, project management, communications, customer service. For each, 20 well-written Microsoft 365 Copilot / Copilot Chat prompts written in-house (original wording), grouped by task, each with when to use it and what to check in the answer. Filter by app (Word, Excel, Outlook, Teams, Chat), copy one or all, print as a one-page handout."},
-  {"slug":"licence-mix","name":"Licence Mix Planner","group":"price","date":"2027-02-15","status":"planned","desc":"Upload the Microsoft 365 Copilot usage report and see who gets the most from a paid seat.","brief":"Upload a CSV export of the Microsoft 365 Copilot usage report (Microsoft 365 admin center). Flexible column matching like /burn/. Rank users by active days and apps used, suggest who should keep or get a paid licence and who is fine on Copilot Chat, estimate the cost change using editable prices ($30 enterprise, $21 Business list price). Names stay in the browser; offer to hide names on screen."},
-  {"slug":"dlp-planner","name":"Connector Safety Planner","group":"break","date":"2027-03-01","status":"planned","desc":"Tick the connectors your agents use and get a data loss prevention policy plan.","brief":"User picks connectors from a curated list of common Power Platform connectors, marks which hold business data. Tool sorts them into Business, Non-business and Blocked groups with plain reasons, warns about risky combinations (for example business data + personal email or social connectors), and produces a copyable plan and the click path in the Power Platform admin center to create the policy. Clearly says it is a planning aid, not the policy itself."}
+  {
+   "slug": "instructions",
+   "name": "Instructions Checker",
+   "group": "break",
+   "date": "2026-12-11",
+   "status": "live",
+   "desc": "Score your agent's instructions and get paste-in fixes."
+  },
+  {
+   "slug": "clashes",
+   "name": "Trigger Clash Finder",
+   "group": "break",
+   "date": "2026-12-11",
+   "status": "live",
+   "desc": "Find topics that compete for the same questions."
+  },
+  {
+   "slug": "burn",
+   "name": "Credit Burn Reader",
+   "group": "price",
+   "date": "2026-12-11",
+   "status": "live",
+   "desc": "See when your Copilot Credits run out."
+  },
+  {
+   "slug": "knowledge",
+   "name": "Knowledge Picker",
+   "group": "build",
+   "date": "2026-12-11",
+   "status": "live",
+   "desc": "Find where your agent should read its answers from."
+  },
+  {
+   "slug": "business-case",
+   "name": "Business Case Builder",
+   "group": "price",
+   "date": "2026-12-11",
+   "status": "live",
+   "desc": "Turn your Agent Bill, Worth It and Tracker numbers into one page for leadership.",
+   "brief": "Reads saved results from localStorage keys agentbill.v1.result, worth.v1 and pik.tracker.v1 when present (or lets the user type numbers). Produces a one-page business case: problem, proposal, monthly cost, hours saved, payback, risks and controls, recommendation, next step. Editable fields, clean print/PDF layout, copy as text for email."
+  },
+  {
+   "slug": "go-live",
+   "name": "Go-Live Checklist",
+   "group": "break",
+   "date": "2026-12-21",
+   "status": "planned",
+   "desc": "A guided, printable launch check: sign-in, owner, tests, support contact and cost alerts, each with a pass or fail.",
+   "brief": "Guided checklist (one section at a time) covering: authentication set, named owner and backup owner, content moderation level, test pack run with pass rate, escalation/contact path, knowledge sources reviewed, cost estimate and credit alerts, channels and who can access, data/privacy notes, monitoring plan. Each item pass/fail/not applicable with a short why and where to click in Copilot Studio. Score + printable one-page sign-off sheet with names and date. Links to Health check, Test pack, Agent Bill, Agent card."
+  },
+  {
+   "slug": "topic-writer",
+   "name": "Topic Description Writer",
+   "group": "build",
+   "date": "2027-01-04",
+   "status": "planned",
+   "desc": "Write clear topic descriptions that don't overlap, for agents that choose topics on their own.",
+   "brief": "User lists topics (name + what it does, optional example questions). Tool drafts a clear, specific description for each using rules-based templates (what it handles, what it does not, key words), flags overlaps between descriptions using the same similarity approach as /clashes/, and suggests distinguishing words. Copy each or all. Explain generative orchestration uses descriptions. No AI calls; runs in the browser."
+  },
+  {
+   "slug": "agent-tool-picker",
+   "name": "Which Agent Tool?",
+   "group": "build",
+   "date": "2027-01-18",
+   "status": "planned",
+   "desc": "Copilot Studio, Agent Builder or a SharePoint agent? Answer a few questions and get the right one.",
+   "brief": "For people new to Copilot. One question at a time (who will use it, where the knowledge lives, does it need to take actions or call other systems, does it need its own channel like a website or Teams, licences they already have). Recommends one of: a SharePoint agent, Agent Builder in Microsoft 365 Copilot, or Copilot Studio, with a plain 'why', what it costs to start (link to /copilot/ and /agent/), the first three set-up steps, and when to move up to the next option. Verify every capability and licence statement on learn.microsoft.com today and link each source. Add it to the 'New to Copilot' path in the home page Start here section (after Worth it?) and to the tool finder map for the 'new' answers."
+  },
+  {
+   "slug": "prompt-pack",
+   "name": "Team Prompt Pack",
+   "group": "build",
+   "date": "2027-02-01",
+   "status": "planned",
+   "desc": "Pick a role and get 20 tested Copilot Chat prompts to share with that team.",
+   "brief": "Roles: HR, finance, sales, operations, IT, project management, communications, customer service. For each, 20 well-written Microsoft 365 Copilot / Copilot Chat prompts written in-house (original wording), grouped by task, each with when to use it and what to check in the answer. Filter by app (Word, Excel, Outlook, Teams, Chat), copy one or all, print as a one-page handout."
+  },
+  {
+   "slug": "licence-mix",
+   "name": "Licence Mix Planner",
+   "group": "price",
+   "date": "2027-02-15",
+   "status": "planned",
+   "desc": "Upload the Microsoft 365 Copilot usage report and see who gets the most from a paid seat.",
+   "brief": "Upload a CSV export of the Microsoft 365 Copilot usage report (Microsoft 365 admin center). Flexible column matching like /burn/. Rank users by active days and apps used, suggest who should keep or get a paid licence and who is fine on Copilot Chat, estimate the cost change using editable prices ($30 enterprise, $21 Business list price). Names stay in the browser; offer to hide names on screen."
+  },
+  {
+   "slug": "dlp-planner",
+   "name": "Connector Safety Planner",
+   "group": "break",
+   "date": "2027-03-01",
+   "status": "planned",
+   "desc": "Tick the connectors your agents use and get a data loss prevention policy plan.",
+   "brief": "User picks connectors from a curated list of common Power Platform connectors, marks which hold business data. Tool sorts them into Business, Non-business and Blocked groups with plain reasons, warns about risky combinations (for example business data + personal email or social connectors), and produces a copyable plan and the click path in the Power Platform admin center to create the policy. Clearly says it is a planning aid, not the policy itself."
+  },
+  {
+   "slug": "oversharing-check",
+   "name": "Oversharing Check",
+   "group": "break",
+   "date": "2027-03-15",
+   "status": "planned",
+   "desc": "Before you switch on Microsoft 365 Copilot: a plain checklist of what to lock down in SharePoint first.",
+   "brief": "Guided checklist for IT and site owners: sites shared with Everyone or Everyone except external users, sharing links set to Anyone or whole organization, sensitive libraries without labels, broken permission inheritance, stale sites, owners who left. For each item: why it matters for Copilot (Copilot only shows what a user can already open), how to check (the exact admin center click path or report, e.g. SharePoint Advanced Management data access governance reports where licensed), and how to fix. Score at the end (Ready / Nearly / Not yet) and a printable PDF action list. Verify every feature name, licence requirement and click path on learn.microsoft.com today and link it. No tenant connection: runs entirely in the browser from the user's answers."
+  },
+  {
+   "slug": "rollout-planner",
+   "name": "Copilot Rollout Planner",
+   "group": "price",
+   "date": "2027-03-29",
+   "status": "planned",
+   "desc": "Pick your team size and get a 30/60/90-day Copilot rollout plan with training and check-ins.",
+   "brief": "Inputs: number of people, how many paid Copilot licences vs free Copilot Chat, departments, champions available. Output: a 30/60/90-day plan (pilot group, champions, training sessions, prompt sharing, feedback check-ins, usage review using the Microsoft 365 Copilot usage report, decision point on adding or moving licences), with weekly tasks, owners as roles (not names), and links to the Team Prompt Pack (/prompts/ once live), Licence Mix Planner and Tracker. Export to PDF and copy as text. Verify any report names or admin steps on learn.microsoft.com today and link them."
+  }
  ]
 }
