@@ -42,7 +42,7 @@ if(nav){
 }
 
 /* ---------- display settings ---------- */
-function isDark(){return d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
+function isDark(){return d.dataset.theme!=='light'}
 function syncDisplay(){document.querySelectorAll('[data-act=theme]').forEach(function(x){x.setAttribute('aria-pressed',isDark())});
  document.querySelectorAll('[data-act=contrast]').forEach(function(x){x.setAttribute('aria-pressed',d.dataset.contrast==='more')})}
 function store(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}

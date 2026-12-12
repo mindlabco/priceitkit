@@ -1,5 +1,7 @@
 /* Shared chrome for every Price It Kit page: top bar, grouped menu, tools,
    display settings, motion, print. Series brand: charcoal, orange #FF7A1A, green #3DDC84, Inter. */
+/* Dark by default; light only when the visitor picks it (Display: Light mode). */
+:root:not([data-theme=light]){color-scheme:dark}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 /* "More contrast": grey text becomes full ink, hairlines get stronger. */
