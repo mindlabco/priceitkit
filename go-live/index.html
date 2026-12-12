@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go-Live Checklist: is your Copilot Studio agent ready to launch?</title>
+<meta name="description" content="Ten guided checks before you launch a Copilot Studio agent: sign-in, owners, tests, escalation, cost alerts and data policies. Print a one-page sign-off sheet. Free.">
+<meta property="og:title" content="Go-Live Checklist: is your Copilot Studio agent ready to launch?">
+<meta property="og:description" content="Ten guided checks before you launch a Copilot Studio agent: sign-in, owners, tests, escalation, cost alerts and data policies. Print a one-page sign-off sheet. Free.">
+<meta property="og:image" content="https://priceitkit.com/og/go-live.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://priceitkit.com/go-live/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Cpath d='M9 22l5-5 4 4 6-8' stroke='%233DDC84' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='13' r='3' fill='%23FF7A1A'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/inter.css">
+<link rel="stylesheet" href="/tool.css">
+<link rel="stylesheet" href="/nav.css">
+<script src="/share.js"></script>
+<script src="/site.js" defer></script>
+<link rel="alternate" type="application/rss+xml" title="Price It Kit: what's new" href="/feed.xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Price It Kit: what's new" href="/feed.xml">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/img/app/icon-180.png">
+<script type="application/ld+json" data-pk="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Go-Live Checklist", "url": "https://priceitkit.com/go-live/", "description": "Ten guided checks before you launch a Copilot Studio agent: sign-in, owners, tests, escalation, cost alerts and data policies. Print a one-page sign-off sheet. Free.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Paras Dodhia", "url": "https://blog.dodhia.co"}}</script>
+<script type="application/ld+json" data-pk="ld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do changes go live as soon as I save them?", "acceptedAnswer": {"@type": "Answer", "text": "No. Changes, including sign-in settings, only reach users after you publish the agent again. Users already in a conversation get the new version when a new session starts."}}, {"@type": "Question", "name": "Why don't my test chats show on the Monitor page?", "acceptedAnswer": {"@type": "Answer", "text": "Conversations in the test panel are not counted. Real sessions can take up to an hour to appear, and active-user numbers need the agent to require sign-in."}}, {"@type": "Question", "name": "Can I share an agent with a security group?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the agent uses Authenticate manually with Microsoft Entra ID and Require users to sign in is on. Otherwise you can share it with everyone in your organization."}}, {"@type": "Question", "name": "Is this checklist official?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an independent planning aid. Every Copilot Studio step links to Microsoft's own page so you can check it, and your organization may have its own rules too."}}]}</script>
+</head>
+<body>
+<nav class="pk-nav" aria-label="Site"><a class="pk-home" href="/"><span class="pk-dot"></span>Price It Kit</a><div class="pk-menu" id="pk-menu"><div class="pk-g" style="--gc:#3cc47d"><button class="pk-gb" type="button" aria-expanded="false" aria-controls="pk-p-build"><i></i>Build it</button><div class="pk-panel" id="pk-p-build"><a href="/picker/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h7"/><circle cx="19" cy="17" r="3"/></svg></span><b>Use cases</b><small>Which agent to build first</small></a><a href="/knowledge/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h5"/></svg></span><b>Knowledge picker<span class="pk-new">New</span></b><small>Where your agent should read from</small></a><a href="/charity/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.7-7 10-7 10z"/></svg></span><b>Charity kit</b><small>A free helper agent for a charity</small></a><a href="/agent-card/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="11" r="2"/><path d="M14 10h4M14 14h3"/></svg></span><b>Agent card</b><small>Show who runs your agent</small></a></div></div><div class="pk-g" style="--gc:#f0438a"><button class="pk-gb" type="button" aria-expanded="false" aria-controls="pk-p-break"><i></i>Break it</button><div class="pk-panel" id="pk-p-break"><a href="/health/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 3-7 2 2h3"/></svg></span><b>Health check</b><small>Check an exported agent</small></a><a href="/instructions/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Instructions checker<span class="pk-new">New</span></b><small>Score your agent&#x27;s instructions</small></a><a href="/clashes/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/><circle cx="12" cy="12" r="9"/></svg></span><b>Trigger clashes<span class="pk-new">New</span></b><small>Find topics that compete</small></a><a href="/testpack/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L5 19a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-5-10V3"/></svg></span><b>Test pack</b><small>Test questions with answers</small></a><a href="/go-live/" aria-current="page"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><b>Go-live checklist<span class="pk-new">New</span></b><small>Ready to launch? Sign it off</small></a></div></div><div class="pk-g" style="--gc:#ff8a3d"><button class="pk-gb" type="button" aria-expanded="false" aria-controls="pk-p-price"><i></i>Price it</button><div class="pk-panel" id="pk-p-price"><a href="/copilot/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 11l2 2 4-4"/></svg></span><b>Copilot licence</b><small>Free Chat or the paid licence?</small></a><a href="/agent/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.3-1.5L14.3 21 12 19.5 9.7 21l-2.4-1.5L5 21z"/><path d="M9 8h6M9 12h6"/></svg></span><b>Agent cost</b><small>Monthly cost of one agent</small></a><a href="/worth/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12M4 8h16"/><path d="M4 8l-2 5h4zM20 8l-2 5h4z"/></svg></span><b>Worth it?</b><small>Time saved against the cost</small></a><a href="/burn/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg></span><b>Credit burn<span class="pk-new">New</span></b><small>When your credits run out</small></a><a href="/case/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><b>Business case<span class="pk-new">New</span></b><small>A short case to get it approved</small></a><a href="/tracker/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-5 4 3 7-9"/></svg></span><b>Tracker</b><small>Did it deliver after launch?</small></a><a href="/copilot/report.html"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12M4 8h16"/><path d="M4 8l-2 5h4zM20 8l-2 5h4z"/></svg></span><b>Spend report</b><small>What teams like yours spend</small></a></div></div><a class="pk-gb pk-lab" href="/videos/"><i style="background:#ff8a3d"></i>Videos</a><a class="pk-gb pk-lab" href="/guides/"><i style="background:#f0438a"></i>Guides</a><a class="pk-gb pk-lab" href="/lab/"><i style="background:#3cc47d"></i>Lab</a><a class="pk-gb pk-lab pk-blog" href="https://blog.dodhia.co/?utm_source=priceitkit&amp;utm_medium=nav" title="The Signal blog (opens blog.dodhia.co)"><i style="background:#3cc47d"></i>Blog <span aria-hidden="true">↗</span></a><div class="pk-disp"><button type="button" data-act="theme" aria-pressed="false">Dark mode</button><button type="button" data-act="contrast" aria-pressed="false">More contrast</button></div></div><div class="pk-tools"><button class="pk-tb" type="button" data-act="share" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="pk-lbl">Share</span></button><button class="pk-tb" type="button" data-act="pdf" aria-label="PDF" title="PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-2"/><path d="M6 14h12v7H6z"/></svg><span class="pk-lbl">PDF</span></button><button class="pk-tb" type="button" data-act="theme" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button><button class="pk-tb" type="button" data-act="contrast" aria-pressed="false" aria-label="More contrast" title="More contrast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><a class="pk-cta" href="/agent/">Price my agent</a><button class="pk-tb pk-burger" type="button" aria-expanded="false" aria-controls="pk-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button></div></nav>
+<main>
+<section class="wrap hero">
+ <span class="eyebrow" style="--gc:var(--pk)"><i></i>Break it · Go-live checklist</span>
+ <h1>Is your agent <span class="pk-grad">ready to go live</span>?</h1>
+ <p class="lede">Ten checks, one at a time: sign-in, owners, tests, a way to reach a person, cost alerts and more. Mark each pass or fail, then print a one-page sign-off sheet.</p>
+ <ul class="pk-checks"><li>Free</li><li>About 5 minutes</li><li>Stays in your browser</li></ul>
+</section>
+
+<section class="wrap" style="max-width:860px">
+ <div class="panel" data-reveal id="wiz">
+  <div class="row" style="justify-content:space-between"><span class="muted" style="font-weight:600;font-size:14px" id="qNum">Check 1 of 10</span><span id="dots" class="row" style="gap:5px" aria-hidden="true"></span></div>
+  <p class="muted" id="qSec" style="margin:14px 0 0;font-size:14px;font-weight:650;text-transform:uppercase;letter-spacing:.05em"></p>
+  <h2 id="qTxt" tabindex="-1" style="margin:4px 0 8px"></h2>
+  <p id="qWhy" style="margin:0 0 14px"></p>
+  <details class="soft gl-how" id="qHowBox" style="padding:14px 18px"><summary style="cursor:pointer;font-weight:650;min-height:28px">Where to check in Copilot Studio</summary><ol class="steps" id="qHow" style="margin:10px 0 0"></ol><p class="muted" id="qSrc" style="font-size:14px;margin:10px 0 0"></p></details>
+  <div id="qExtra" style="margin-top:16px"></div>
+  <div id="opts" class="gl-opts" role="radiogroup" aria-labelledby="qTxt" style="margin-top:18px"></div>
+  <label class="lab" for="qNote" style="margin-top:16px;font-weight:600;font-size:15px">Note <span class="muted" style="font-weight:400">(optional, goes on the sign-off sheet)</span></label>
+  <input type="text" id="qNote" maxlength="140" placeholder="For example: tested with 40 questions on 18 Dec">
+  <div class="row" style="justify-content:space-between;margin-top:20px"><button class="btn ghost" type="button" id="back">← Back</button><button class="btn ghost" type="button" id="skip">Skip to results</button></div>
+ </div>
+</section>
+
+<section class="wrap section" id="out" hidden style="max-width:980px" aria-live="polite">
+ <div class="panel" data-reveal style="padding:clamp(24px,4vw,44px)">
+  <div class="row" style="gap:22px;align-items:center">
+   <div class="big" id="score">0%</div>
+   <div style="flex:1 1 260px"><span class="tag" id="verdictTag">Not yet</span><h2 id="verdict" style="margin:8px 0 4px"></h2><p class="muted" id="verdictLine" style="margin:0"></p></div>
+  </div>
+  <div class="meter" style="margin-top:20px"><i id="bar" style="width:0"></i></div>
+  <div class="grid3" style="margin-top:20px">
+   <div class="stat"><small>Pass</small><b id="nPass">0</b></div>
+   <div class="stat"><small>Fail</small><b id="nFail">0</b></div>
+   <div class="stat"><small>Not checked</small><b id="nOpen">0</b><span id="nNa"></span></div>
+  </div>
+  <div id="fixWrap" style="margin-top:26px"><h3>Fix these first</h3><div id="fixes"></div></div>
+  <div class="row pk-noprint" style="margin-top:22px"><button class="btn ghost" type="button" id="again">Start again</button><button class="btn ghost" type="button" id="edit">Change an answer</button><a class="btn primary" href="#sheet">Fill in the sign-off sheet ↓</a></div>
+ </div>
+
+ <div class="panel" data-reveal id="sheet" style="margin-top:18px">
+  <h2 style="margin-bottom:4px">Go-live sign-off</h2>
+  <p class="muted pk-noprint" style="margin:0 0 16px">Fill in the names and print it, or save it as a PDF. Nothing you type leaves your browser.</p>
+  <div class="grid2 gl-fields">
+   <div><label class="lab" for="fAgent">Agent name</label><input type="text" id="fAgent" maxlength="80" placeholder="HR helper"></div>
+   <div><label class="lab" for="fDate">Go-live date</label><input type="date" id="fDate"></div>
+   <div><label class="lab" for="fOwner">Owner</label><input type="text" id="fOwner" maxlength="80" placeholder="Name or role"></div>
+   <div><label class="lab" for="fBackup">Backup owner</label><input type="text" id="fBackup" maxlength="80" placeholder="Name or role"></div>
+   <div><label class="lab" for="fApprover">Approved by</label><input type="text" id="fApprover" maxlength="80" placeholder="Name or role"></div>
+   <div><label class="lab" for="fSupport">Support contact for users</label><input type="text" id="fSupport" maxlength="80" placeholder="Team, inbox or channel"></div>
+  </div>
+  <div class="gl-tablewrap" style="margin-top:20px"><table class="gl-table" id="tbl"><thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Note</th></tr></thead><tbody></tbody></table></div>
+  <div class="gl-sign"><div><span></span>Owner signature</div><div><span></span>Approver signature</div><div><span></span>Date</div></div>
+  <div class="row pk-noprint" style="margin-top:20px"><button class="btn primary" type="button" id="print">Print or save as PDF</button><button class="btn ghost" type="button" id="copy">Copy as text</button></div>
+  <p class="muted pk-noprint" id="msg" role="status" style="font-size:14px;margin:10px 0 0;min-height:1em"></p>
+ </div>
+</section>
+
+<section class="wrap section pk-noprint" style="max-width:980px;padding-top:0">
+ <h2 data-reveal>Tools that help with each check</h2>
+ <div class="grid2" style="margin-top:14px">
+  <a class="soft gl-link" href="/health/"><b>Health check</b><span class="muted">Drop in your agent export and catch problems before launch.</span></a>
+  <a class="soft gl-link" href="/testpack/"><b>Test pack</b><span class="muted">Test questions with expected answers, ready to run.</span></a>
+  <a class="soft gl-link" href="/agent/"><b>Agent Bill</b><span class="muted">Work out what the agent costs each month.</span></a>
+  <a class="soft gl-link" href="/agent-card/"><b>Agent card</b><span class="muted">Show users who runs the agent and how to reach them.</span></a>
+ </div>
+</section>
+
+<section class="wrap section faq" style="padding-top:0;max-width:980px">
+ <h2 data-reveal>Good to know</h2>
+ <details><summary>Do changes go live as soon as I save them?</summary><p>No. Changes, including sign-in settings, only reach users after you publish the agent again. Users already in a conversation get the new version when a new session starts.</p></details>
+ <details><summary>Why don't my test chats show on the Monitor page?</summary><p>Conversations in the test panel are not counted. Real sessions can take up to an hour to appear, and active-user numbers need the agent to require sign-in.</p></details>
+ <details><summary>Can I share an agent with a security group?</summary><p>Yes, if the agent uses Authenticate manually with Microsoft Entra ID and Require users to sign in is on. Otherwise you can share it with everyone in your organization.</p></details>
+ <details><summary>Is this checklist official?</summary><p>No. It is an independent planning aid. Every Copilot Studio step links to Microsoft's own page so you can check it, and your organization may have its own rules too.</p></details>
+</section>
+
+<div class="pk-next"><a href="/tracker/"><span>Next: check it delivered after launch<small>Track real use against your business case</small></span><span aria-hidden="true">→</span></a></div>
+
+<style>
+.gl-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gl-opts .btn{min-height:56px;flex-direction:column;gap:0;line-height:1.2}
+.gl-opts .btn small{font-weight:500;font-size:13px;color:var(--mute)}
+.gl-opts .btn[aria-checked=true][data-v=pass]{border-color:var(--gr);background:var(--gr-soft);color:var(--gr-ink)}
+.gl-opts .btn[aria-checked=true][data-v=fail]{border-color:#ef5a3c;background:var(--rd-soft);color:var(--rd-ink)}
+.gl-opts .btn[aria-checked=true][data-v=na]{border-color:var(--mute);background:var(--card)}
+@media(max-width:520px){.gl-opts{grid-template-columns:minmax(0,1fr)}.gl-opts .btn{flex-direction:row;gap:10px;justify-content:flex-start;padding:0 16px}}
+.gl-how summary::marker{color:var(--or)}
+.gl-link{display:flex;flex-direction:column;gap:4px;text-decoration:none;min-height:44px;transition:border-color .2s}
+.gl-link:hover{border-color:var(--or)}
+.gl-tablewrap{overflow-x:auto}
+.gl-table{width:100%;border-collapse:collapse;font-size:15px}
+.gl-table th,.gl-table td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.gl-table th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.gl-table td:nth-child(2){white-space:nowrap}
+.gl-sign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:34px;font-size:14px;color:var(--mute)}
+.gl-sign span{display:block;border-bottom:1px solid var(--ink);height:34px;margin-bottom:6px}
+@media(max-width:600px){.gl-sign{grid-template-columns:minmax(0,1fr)}}
+.gl-fix{display:grid;grid-template-columns:34px 1fr;gap:4px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.gl-fix:first-child{border-top:0}
+.gl-fix i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-weight:800;background:var(--rd-soft);color:var(--rd-ink);grid-row:span 2}
+.gl-fix i.o{background:var(--am-soft);color:var(--am-ink)}
+@media print{
+ #out>.panel:first-child,.faq,.pk-deeper{display:none!important}
+ #out{display:block!important;padding:0}
+ main,#out,#sheet{break-inside:auto!important}
+ #out>.panel:first-child{display:none!important}
+ #out.section{padding:0!important;margin:0!important}
+ #sheet{border:0;padding:0;margin:0;background:#fff!important;color:#000!important;box-shadow:none}
+ #sheet h2{font-size:22px;margin:0 0 8px}
+ .gl-fields{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px 16px!important}
+ .gl-fields .lab{font-size:10px;margin:0;text-transform:uppercase;letter-spacing:.04em;color:#555}
+ .gl-fields input{border:0;border-bottom:1px solid #999;border-radius:0;padding:2px 0;min-height:0;font-size:13px;background:#fff!important;color:#000!important}
+ .gl-fields input::placeholder{color:transparent}
+ .gl-tablewrap{margin-top:12px!important;overflow:visible}
+ .gl-table{font-size:11px;color:#000}.gl-table th,.gl-table td{padding:4px 6px;border-color:#ccc}
+ .gl-table .muted{color:#444!important;font-size:10.5px!important}
+ .gl-table tr{break-inside:avoid}
+ .gl-table .tag{background:none!important;color:#000!important;padding:0;font-size:11px}
+ .gl-sign{margin-top:26px;color:#333}.gl-sign span{border-color:#000;height:26px}
+ body.gl-printing #wiz,body.gl-printing .hero{display:none!important}
+ body.gl-printing footer.f{padding:6px 0 0!important;margin:0!important;font-size:9px!important;line-height:1.35;break-inside:avoid}
+ body.gl-printing footer.f p{margin:2px 0!important;font-size:9px!important}
+ body.gl-printing footer.f .wrap{padding:0}
+}
+@media(prefers-reduced-motion:reduce){.meter>i{transition:none}}
+</style>
+
+</main>
+<footer class="f"><div class="wrap">
+ <p><b style="color:var(--ink)">BUILD IT. <span style="color:var(--or)">BREAK IT.</span> <span style="color:var(--gr)">PRICE IT.</span></b></p>
+ <p>An independent community tool, not affiliated with or endorsed by Microsoft. Limits and prices come from Microsoft's published pages and can change; check them before you rely on them. Made by Paras Dodhia · <a href="https://blog.dodhia.co">The Signal</a>.</p>
+ <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/mindlabco/priceitkit">Source code</a></p>
+ <p class="pk-tm" style="font-size:12px;opacity:.8;margin-top:6px">Microsoft, Copilot and Copilot Studio are trademarks of the Microsoft group of companies. YouTube is a trademark of Google LLC. Price It Kit is an independent community project, not affiliated with or endorsed by Microsoft.</p>
+</div></footer>
+<script>
+(function(){
+'use strict';
+var KEY='pk.golive.v1',$=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+var L='https://learn.microsoft.com/microsoft-copilot-studio/';
+/* Every Copilot Studio step below was checked on learn.microsoft.com on 12 Dec 2026. */
+var C=[
+ {k:'auth',sec:'Sign-in',must:1,q:'Is sign-in set for the people who will use it?',
+  why:'Staff agents should make people sign in, so answers respect who can see what. Only a public website helper should run without sign-in, because then anyone with the link can chat.',
+  how:['Open your agent, select <b>Settings</b>, then <b>Security</b>, then <b>Authentication</b>.','Pick <b>Authenticate with Microsoft</b> for Teams and Microsoft 365, <b>Authenticate manually</b> for other channels, or <b>No authentication</b> only for a public agent.','For sensitive information, use <b>Authenticate manually</b> and turn on <b>Require users to sign in</b>.','Select <b>Save</b>, then publish. The change only reaches users after you publish.'],
+  src:[['Configure user authentication',L+'configuration-end-user-authentication']],
+  fix:'Set Settings → Security → Authentication to fit your users, save, then publish again.'},
+ {k:'owner',sec:'Ownership',must:1,q:'Does the agent have a named owner and a backup owner?',
+  why:'Someone has to answer questions, fix wrong answers and pay attention to the bill. A backup means the agent isn\'t stuck when the owner is away or leaves.',
+  how:['Agree an owner and a backup by name or role, and write them on the sign-off sheet below.','Open the agent, select the three dots (<b>…</b>) on the top menu bar, then <b>Share</b>.','Add the backup owner as a co-author, so they can edit and publish. Co-authors must be individual people, not groups.','Tell users who runs the agent, for example with an <a href="/agent-card/">Agent card</a>.'],
+  src:[['Share agents with other users',L+'admin-share-bots']],
+  fix:'Name an owner and a backup, and share the agent with the backup as a co-author (… → Share).'},
+ {k:'mod',sec:'Safe answers',must:0,q:'Have you reviewed the content moderation setting?',
+  why:'Moderation decides how strictly generated answers are filtered. Check it is a deliberate choice for your audience, not just whatever it was when you started.',
+  how:['Open your agent and go to <b>Settings</b>, then <b>Generative AI</b>.','Find the <b>Moderation</b> setting and choose the level that suits who will use the agent.','Ask a few awkward or off-topic questions in the test panel and check the replies.'],
+  src:[['Knowledge sources summary (Moderation)',L+'knowledge-copilot-studio']],
+  fix:'Open Settings → Generative AI, choose a moderation level on purpose, and test a few awkward questions.'},
+ {k:'tests',sec:'Testing',must:1,q:'Have you run a set of test questions and recorded the pass rate?',
+  why:'A written set of questions with expected answers shows the agent works, and lets you check nothing broke after each change.',
+  how:['Write 20 or more real questions with the answer you expect. The <a href="/testpack/">Test pack</a> builds them for you.','Ask each one in the test panel and mark it pass or fail.','Fix the failures, publish, and run the set again before launch.','Note: test panel chats don\'t show on the Monitor page, so keep your own record.'],
+  src:[['Monitor overview',L+'analytics-overview']],
+  extra:'rate',
+  fix:'Run your test questions (the Test pack can write them), fix what fails, and record the pass rate.'},
+ {k:'esc',sec:'Getting help',must:1,q:'Can users reach a real person when the agent can\'t help?',
+  why:'People will ask things the agent can\'t answer. The built-in Escalate topic runs when someone asks to talk to a person, so it should say exactly who to contact and how.',
+  how:['Open the <b>Topics</b> list and find the system topics <b>Escalate</b> and <b>Fallback</b>.','Edit <b>Escalate</b> so it gives a real contact: a team, inbox, phone number or a hand-off to live agents.','Edit <b>Fallback</b> so it tells people what to try next, not just "try again".','Ask "talk to a person" in the test panel and check the reply.'],
+  src:[['Use system topics',L+'authoring-system-topics']],
+  fix:'Edit the Escalate system topic so it gives a real contact, and make Fallback say what to try next.'},
+ {k:'know',sec:'Knowledge',must:0,q:'Has someone reviewed every knowledge source?',
+  why:'The agent repeats whatever its sources say. Old drafts, out-of-date policies or files only some people should see will turn up in answers.',
+  how:['Open the <b>Knowledge</b> tab and list every source.','For each one, check it is current, has an owner, and is meant for everyone who can use the agent.','Remove drafts and duplicates. With generative orchestration you can add up to 25 SharePoint addresses and 25 public websites.','Not sure which source to use? Try the <a href="/knowledge/">Knowledge picker</a>.'],
+  src:[['Knowledge sources summary',L+'knowledge-copilot-studio']],
+  fix:'Go through the Knowledge tab: remove old or private sources and give each one an owner.'},
+ {k:'cost',sec:'Cost',must:0,q:'Do you know the monthly cost, and will someone be told before credits run out?',
+  why:'Agents use Copilot Credits with every answer and action. An estimate and an alert stop a surprise bill or an agent that suddenly stops working.',
+  how:['Estimate the monthly cost with <a href="/agent/">Agent Bill</a> and agree a budget.','In the Power Platform admin center, use <b>Manage Agents</b> to set a monthly limit and a notification threshold where it is offered for your agent.','For a hard ceiling, give the environment a prepaid allocation and turn off <b>Draw from the available capacity in my tenant</b>.','After launch, watch real use with the <a href="/burn/">Credit burn reader</a>.'],
+  src:[['Govern Copilot Credit consumption',L+'guidance/govern-credit-consumption']],
+  fix:'Estimate the monthly cost with Agent Bill and set a limit and alert in the Power Platform admin center.'},
+ {k:'chan',sec:'Channels and access',must:0,q:'Is it published only where it should be, to the right people?',
+  why:'Each channel is a new door into the agent. Add only the ones you need, and share it with the people it is for.',
+  how:['Select <b>Publish</b> and confirm. You must publish once before adding channels.','Select <b>Channels</b> on the top menu bar and connect only the channels you need.','To choose who can chat, use <b>…</b> → <b>Share</b>: pick security groups or <b>Everyone in</b> your organization. Sharing with groups needs <b>Authenticate manually</b> with Microsoft Entra ID and <b>Require users to sign in</b> on.','Remember to publish again after every change.'],
+  src:[['Publish and deploy your agent',L+'publication-fundamentals-publish-channels'],['Share agents with other users',L+'admin-share-bots']],
+  fix:'Remove channels you don\'t need, share with the right security groups, and publish again.'},
+ {k:'data',sec:'Data and privacy',must:1,q:'Does the agent pass your data policies, and do users know what happens to their data?',
+  why:'Data policies decide which connectors and features agents can use. If the agent breaks one, the Publish button is turned off, so it is better to find out now.',
+  how:['Ask your admin which data policy covers your environment. It lives in the Power Platform admin center under <b>Security</b> → <b>Data and privacy</b> → <b>Data policy</b>.','Check the agent publishes without a policy error. If there is one, the <b>Channels</b> page lets you download the details.','Say in the greeting what the agent is for and what not to share with it.'],
+  src:[['Configure data policies for agents',L+'admin-data-loss-prevention'],['Security and governance',L+'security-and-governance']],
+  fix:'Check the agent publishes without a data policy error and add a short privacy line to the greeting.'},
+ {k:'mon',sec:'After launch',must:0,q:'Is someone booked to check how it is doing after launch?',
+  why:'The first weeks show which questions fail and where people give up. Without a named person and a date, nobody looks.',
+  how:['Pick who checks the <b>Monitor</b> page (on the agent\'s top menu bar) and how often, for example every Friday for a month.','Look at sessions that were escalated or abandoned, and at user comments.','Session details are kept for 28 days, so review them before they go.','Compare results with your business case in the <a href="/tracker/">Tracker</a>.'],
+  src:[['Monitor overview',L+'analytics-overview']],
+  fix:'Book someone to review the Monitor page weekly for the first month.'}
+];
+var LBL={pass:'Pass',fail:'Fail',na:'Not applicable'};
+var S={a:{},n:{},rate:'',f:{}},step=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify({a:S.a,n:S.n,rate:S.rate,f:S.f,s:step}))}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){S.a=o.a||{};S.n=o.n||{};S.rate=o.rate||'';S.f=o.f||{};step=Math.max(0,Math.min(C.length,o.s|0))}}catch(e){}}
+function srcHtml(c){return 'Source: '+c.src.map(function(s){return '<a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+' <span aria-hidden="true">↗</span><span class="pk-sr"> (opens Microsoft’s site)</span></a>'}).join(' · ')}
+function show(){
+ if(step>=C.length)return result();
+ $('out').hidden=true;$('wiz').classList.remove('hidden');
+ var c=C[step];
+ $('qNum').textContent='Check '+(step+1)+' of '+C.length;
+ $('qSec').textContent=c.sec;$('qTxt').textContent=c.q;$('qWhy').textContent=c.why;
+ $('qHow').innerHTML=c.how.map(function(x){return'<li><span>'+x+'</span></li>'}).join('');
+ $('qSrc').innerHTML=srcHtml(c);
+ $('dots').innerHTML=C.map(function(x,i){var v=S.a[x.k];var bg=v==='pass'?'var(--gr)':v==='fail'?'#ef5a3c':v==='na'?'var(--mute)':i===step?'var(--or)':'var(--line)';return'<i style="width:18px;height:6px;border-radius:9px;background:'+bg+';transition:background .3s"></i>'}).join('');
+ $('qExtra').innerHTML=c.extra==='rate'?'<label class="lab" for="qRate" style="font-size:15px">Pass rate, if you have one</label><div class="row" style="flex-wrap:nowrap"><input type="number" id="qRate" min="0" max="100" step="1" inputmode="numeric" placeholder="e.g. 92" style="max-width:140px"><span class="muted">%</span><span class="muted" id="rateHint" style="font-size:14px"></span></div>':'';
+ if(c.extra==='rate'){var r=$('qRate');r.value=S.rate;var hint=function(){var v=parseFloat(r.value);$('rateHint').textContent=isNaN(v)?'':v>=90?'Good: most questions pass.':v>=75?'Close: fix the failures first.':'Too many failures to launch yet.'};hint();r.oninput=function(){S.rate=r.value;hint();save()}}
+ var opts=[['pass','Pass','Done and checked'],['fail','Fail','Not done yet'],['na','Not applicable','Doesn\'t apply to this agent']];
+ $('opts').innerHTML=opts.map(function(o,i){var on=S.a[c.k]===o[0];return'<button type="button" role="radio" aria-checked="'+on+'" data-v="'+o[0]+'" class="btn"><b>'+(i+1)+'. '+o[1]+'</b><small>'+o[2]+'</small></button>'}).join('');
+ [].forEach.call($('opts').children,function(b){b.onclick=function(){S.a[c.k]=b.dataset.v;S.n[c.k]=$('qNote').value.trim();step++;save();setTimeout(show,140)}});
+ $('qNote').value=S.n[c.k]||'';$('qNote').oninput=function(){S.n[c.k]=this.value.trim();save()};
+ $('back').style.visibility=step?'visible':'hidden';
+ if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#wiz'))$('qTxt').focus();
+}
+function tally(){var p=0,f=0,na=0,o=0;C.forEach(function(c){var v=S.a[c.k];if(v==='pass')p++;else if(v==='fail')f++;else if(v==='na')na++;else o++});return{p:p,f:f,na:na,o:o}}
+function verdict(t){
+ var mustFail=C.filter(function(c){return c.must&&S.a[c.k]==='fail'}).length,mustOpen=C.filter(function(c){return c.must&&!S.a[c.k]}).length;
+ if(mustFail||mustOpen)return['Not yet','t-bad','Not ready to go live yet','Fix the must-have checks first: sign-in, owners, testing, getting help and data policies.'];
+ if(t.f||t.o)return['Nearly','t-warn','Nearly ready','The must-haves pass. Close the remaining gaps or note why you are launching without them.'];
+ return['Ready','t-ok','Ready to go live','Every check passes or doesn\'t apply. Fill in the sheet, get it signed, and launch.'];
+}
+function result(){
+ $('wiz').classList.add('hidden');$('out').hidden=false;
+ var t=tally(),den=t.p+t.f+t.o,pc=den?Math.round(100*t.p/den):0,v=verdict(t);
+ $('score').textContent=pc+'%';$('verdictTag').textContent=v[0];$('verdictTag').className='tag '+v[1];$('verdict').textContent=v[2];$('verdictLine').textContent=v[3];
+ $('nPass').textContent=t.p;$('nFail').textContent=t.f;$('nOpen').textContent=t.o;$('nNa').textContent=t.na?t.na+' not applicable':'';
+ var bar=$('bar');bar.parentNode.className='meter'+(v[0]==='Ready'?'':v[0]==='Nearly'?' warn':' bad');bar.style.width='0';requestAnimationFrame(function(){setTimeout(function(){bar.style.width=pc+'%'},60)});
+ var todo=C.filter(function(c){return S.a[c.k]==='fail'||!S.a[c.k]}).sort(function(a,b){return(b.must-a.must)||((S.a[a.k]==='fail'?0:1)-(S.a[b.k]==='fail'?0:1))});
+ $('fixWrap').hidden=!todo.length;
+ $('fixes').innerHTML=todo.map(function(c){var f=S.a[c.k]==='fail';return'<div class="gl-fix"><i class="'+(f?'':'o')+'" aria-hidden="true">'+(f?'!':'?')+'</i><b>'+esc(c.sec)+(c.must?' <span class="tag t-info" style="font-size:12px">Must-have</span>':'')+(f?'':' <span class="muted" style="font-weight:400">(not checked)</span>')+'</b><span>'+esc(c.fix)+' <a href="'+c.src[0][1]+'" target="_blank" rel="noopener" style="font-size:14px">How <span aria-hidden="true">↗</span><span class="pk-sr"> (opens Microsoft’s site)</span></a></span></div>'}).join('');
+ table();
+ $('out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+}
+function table(){
+ $('tbl').tBodies[0].innerHTML=C.map(function(c){var v=S.a[c.k],cls=v==='pass'?'t-ok':v==='fail'?'t-bad':v==='na'?'':'t-warn';var note=S.n[c.k]||'';if(c.k==='tests'&&S.rate!=='')note=(note?note+' · ':'')+'Pass rate '+S.rate+'%';
+  return'<tr><td><b>'+esc(c.sec)+'</b><br><span class="muted" style="font-size:13px">'+esc(c.q)+'</span></td><td><span class="tag '+cls+'">'+(LBL[v]||'Not checked')+'</span></td><td>'+esc(note)+'</td></tr>'}).join('');
+}
+var F=['fAgent','fDate','fOwner','fBackup','fApprover','fSupport'];
+F.forEach(function(id){var el=$(id);el.addEventListener('input',function(){S.f[id]=el.value;save()})});
+function fillFields(){F.forEach(function(id){$(id).value=S.f[id]||''})}
+function asText(){
+ var t=tally(),v=verdict(t),den=t.p+t.f+t.o,lines=['GO-LIVE SIGN-OFF'+(S.f.fAgent?': '+S.f.fAgent:''),''];
+ [['Go-live date','fDate'],['Owner','fOwner'],['Backup owner','fBackup'],['Approved by','fApprover'],['Support contact','fSupport']].forEach(function(p){lines.push(p[0]+': '+(S.f[p[1]]||'________'))});
+ lines.push('','Result: '+v[2]+' ('+(den?Math.round(100*t.p/den):0)+'% of checks pass)','');
+ C.forEach(function(c){var note=S.n[c.k]||'';if(c.k==='tests'&&S.rate!=='')note=(note?note+'; ':'')+'pass rate '+S.rate+'%';lines.push('['+(LBL[S.a[c.k]]||'Not checked')+'] '+c.sec+': '+c.q+(note?' ('+note+')':''))});
+ lines.push('','Made with the free Go-Live Checklist: https://priceitkit.com/go-live/');
+ return lines.join('\n');
+}
+$('copy').onclick=function(){var txt=asText(),done=function(){$('msg').textContent='Copied. Paste it into an email or Teams.'};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,function(){$('msg').textContent='Copy blocked by the browser. Use Print instead.'});else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}};
+$('print').onclick=function(){document.body.classList.add('gl-printing');try{if(window.pkCount&&pkCount.track)pkCount.track('pdf')}catch(e){}setTimeout(function(){window.print()},60)};
+window.addEventListener('afterprint',function(){document.body.classList.remove('gl-printing')});
+$('back').onclick=function(){if(step>0){step--;save();show()}};
+$('skip').onclick=function(){step=C.length;save();result()};
+$('again').onclick=function(){S={a:{},n:{},rate:'',f:S.f};step=0;save();show();window.scrollTo({top:0})};
+$('edit').onclick=function(){step=0;save();show();$('wiz').scrollIntoView({block:'start'})};
+document.addEventListener('keydown',function(e){if($('wiz').classList.contains('hidden')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||'')||e.ctrlKey||e.metaKey||e.altKey)return;var n=+e.key;if(n>=1&&n<=3){$('opts').children[n-1].click()}});
+load();fillFields();
+document.addEventListener('DOMContentLoaded',show);
+})();
+
+</script>
+</body>
+</html>

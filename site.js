@@ -95,7 +95,7 @@ if(RATES[rk]&&h1&&!document.querySelector('.pk-badge')){var bd=document.createEl
  var wrap=document.createElement('div');wrap.appendChild(bd);h1.parentNode.insertBefore(wrap,h1.nextSibling)}
 
 /* ---------- "ask for a tweak" link on every tool ---------- */
-var TOOLP=['/copilot/','/agent/','/worth/','/case/','/burn/','/tracker/','/picker/','/knowledge/','/charity/','/agent-card/','/health/','/instructions/','/clashes/','/testpack/'];
+var TOOLP=['/copilot/','/agent/','/worth/','/case/','/burn/','/tracker/','/picker/','/knowledge/','/charity/','/agent-card/','/health/','/instructions/','/clashes/','/testpack/','/go-live/'];
 var tp=/^\/copilot\//.test(path)?'/copilot/':/^\/agent\//.test(path)?'/agent/':path,ft=document.querySelector('footer');
 if(TOOLP.indexOf(tp)>=0&&ft){var tw=document.createElement('p');tw.className='pk-tweak pk-noprint';
  tw.innerHTML='<a href="/lab/?tool='+encodeURIComponent(tp)+'#tweak"></a>';
@@ -269,6 +269,7 @@ if(CLARITY_ID&&!EMB&&/(^|\.)priceitkit\.com$/.test(location.hostname)&&!(navigat
   '/instructions/':[['Copilot Studio Kit: Agent Review Tool',L+'guidance/kit-overview'],['Agent evaluation in Copilot Studio',L+'analytics-agent-evaluation-intro']],
   '/clashes/':[['Copilot Studio Kit: Agent Review Tool',L+'guidance/kit-overview'],['Agent evaluation in Copilot Studio',L+'analytics-agent-evaluation-intro']],
   '/knowledge/':[['Knowledge sources summary',L+'knowledge-copilot-studio']],
+  '/go-live/':[['Copilot Studio security and governance',L+'security-and-governance'],['Publish and deploy your agent',L+'publication-fundamentals-publish-channels']],
   '/picker/':[['Copilot Scenario Library','https://adoption.microsoft.com/copilot-scenario-library/']],
   '/agent-card/':[['Copilot Studio security and governance',L+'guidance/sec-gov-intro'],['Copilot Studio Kit: Compliance Hub',L+'guidance/kit-overview']]
  };

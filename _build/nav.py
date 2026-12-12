@@ -21,6 +21,7 @@ I = {  # small line icons, 24x24
  'worth':'<path d="M12 4v16M6 20h12M4 8h16"/><path d="M4 8l-2 5h4zM20 8l-2 5h4z"/>',
  'burn':'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
  'tracker':'<path d="M4 18l5-5 4 3 7-9"/>',
+ 'golive':'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
  'case':'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
 }
 TOOLS = {
@@ -31,7 +32,8 @@ TOOLS = {
  'break':[('/health/','health','Health check','Check an exported agent',0),
           ('/instructions/','instr',"Instructions checker","Score your agent's instructions",1),
           ('/clashes/','clash','Trigger clashes','Find topics that compete',1),
-          ('/testpack/','test','Test pack','Test questions with answers',0)],
+          ('/testpack/','test','Test pack','Test questions with answers',0),
+          ('/go-live/','golive','Go-live checklist','Ready to launch? Sign it off',1)],
  'price':[('/copilot/','licence','Copilot licence','Free Chat or the paid licence?',0),
           ('/agent/','agent','Agent cost','Monthly cost of one agent',0),
           ('/worth/','worth','Worth it?','Time saved against the cost',0),

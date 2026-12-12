@@ -4,7 +4,7 @@ import glob, html, json, re
 
 AUTHOR = {"@type": "Person", "name": "Paras Dodhia", "url": "https://blog.dodhia.co"}
 TOOLS = {'/copilot/', '/agent/', '/worth/', '/burn/', '/tracker/', '/picker/', '/knowledge/', '/charity/',
-         '/agent-card/', '/health/', '/instructions/', '/clashes/', '/testpack/'}
+         '/agent-card/', '/health/', '/instructions/', '/clashes/', '/testpack/', '/go-live/', '/case/'}
 HEAD = ('<link rel="manifest" href="/manifest.webmanifest">\n<link rel="alternate" type="application/rss+xml" title="Price It Kit: what\'s new" href="/feed.xml">\n<meta name="theme-color" content="#111318" media="(prefers-color-scheme: light)">\n'
         '<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">\n<link rel="apple-touch-icon" href="/img/app/icon-180.png">\n')
 

@@ -47,7 +47,7 @@
    "name": "Go-Live Checklist",
    "group": "break",
    "date": "2026-12-21",
-   "status": "planned",
+   "status": "built",
    "desc": "A guided, printable launch check: sign-in, owner, tests, support contact and cost alerts, each with a pass or fail.",
    "brief": "Guided checklist (one section at a time) covering: authentication set, named owner and backup owner, content moderation level, test pack run with pass rate, escalation/contact path, knowledge sources reviewed, cost estimate and credit alerts, channels and who can access, data/privacy notes, monitoring plan. Each item pass/fail/not applicable with a short why and where to click in Copilot Studio. Score + printable one-page sign-off sheet with names and date. Links to Health check, Test pack, Agent Bill, Agent card."
   },
