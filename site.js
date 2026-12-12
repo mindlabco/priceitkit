@@ -207,8 +207,9 @@ if(EMB){var cr=document.createElement('a');cr.className='pk-credit';cr.href=loca
 
 /* ---------- The Signal blog banner (every page) ---------- */
 if(!EMB&&ft){
- var BT=FR?['Le blog','The Signal : des articles chaque semaine sur Copilot Studio et Power Platform.','Lire le blog']:ES?['El blog','The Signal: artículos cada semana sobre Copilot Studio y Power Platform.','Leer el blog']:HI?['ब्लॉग','The Signal: Copilot Studio और Power Platform पर हर हफ़्ते लेख।','ब्लॉग पढ़ें']:ZH?['博客','The Signal：每周关于 Copilot Studio 和 Power Platform 的文章。','阅读博客']:['From the blog','The Signal: weekly articles on Copilot Studio, Power Platform and what agents really cost. The stories behind these tools.','Read The Signal'];
- var bl=document.createElement('a');bl.className='pk-blogban pk-noprint';bl.href='https://blog.dodhia.co/?utm_source=priceitkit&utm_medium=banner';
+ var BT=FR?['Le blog','The Signal : des articles chaque semaine sur Copilot Studio et Power Platform.','Lire le blog']:ES?['El blog','The Signal: artículos cada semana sobre Copilot Studio y Power Platform.','Leer el blog']:HI?['ब्लॉग','The Signal: Copilot Studio और Power Platform पर हर हफ़्ते लेख।','ब्लॉग पढ़ें']:ZH?['博客','The Signal：每周关于 Copilot Studio 和 Power Platform 的文章。','阅读博客']:['Every Monday on LinkedIn','The Signal newsletter: one real Copilot Studio build a week, where it broke and what it really costs to run. Free to subscribe.','Subscribe on LinkedIn'];
+ var EN=!(FR||ES||HI||ZH);
+ var bl=document.createElement('a');bl.className='pk-blogban pk-noprint';bl.href=EN?'https://www.linkedin.com/newsletters/ai-this-month-7530151324554813440/':'https://blog.dodhia.co/?utm_source=priceitkit&utm_medium=banner';if(EN){bl.target='_blank';bl.rel='noopener'}
  bl.innerHTML='<span class="pk-bb-ic" aria-hidden="true">✍️</span><span class="pk-bb-t"><small></small><b></b></span><span class="pk-bb-btn"></span>';
  bl.querySelector('small').textContent=BT[0];bl.querySelector('b').textContent=BT[1];bl.querySelector('.pk-bb-btn').textContent=BT[2]+' →';
  ft.parentNode.insertBefore(bl,ft);
