@@ -2,12 +2,21 @@
  "channel": "UCFiRpU5xbnfX-CkaYZa9eqw",
  "items": [
   {
+   "id": "Ijjp4nU3-t0",
+   "title": "The 'cheap' step cost nearly twice as much #Shorts",
+   "kind": "short",
+   "published": "2026-12-12",
+   "blurb": "Same 12 emails, labelled twice in Copilot Studio.",
+   "views": 4,
+   "thumb": true
+  },
+  {
    "id": "TbYOd0k5E2o",
    "title": "Walk Into Every Meeting Prepared With Copilot | Copilot Tip 11/365 #Shorts",
    "kind": "tip",
    "published": "2026-12-11",
    "blurb": "Microsoft 365 Copilot tip 11 of 365: one a day.Where: Copilot Chat → WorkTry this prompt: \"Prepare me for my 2 p.m.",
-   "views": 0,
+   "views": 10,
    "thumb": true
   },
   {
@@ -16,7 +25,7 @@
    "kind": "tip",
    "published": "2026-12-10",
    "blurb": "Microsoft 365 Copilot tip 10 of 365: one a day.Where: Copilot Chat → WorkTry this prompt: \"Find the email from Sam last month about the budget change.",
-   "views": 581,
+   "views": 906,
    "thumb": true
   },
   {
@@ -25,7 +34,7 @@
    "kind": "short",
    "published": "2026-12-10",
    "blurb": "I drew all five Classify branches into one Agent step in Copilot Studio Workflows.",
-   "views": 28,
+   "views": 27,
    "thumb": true
   },
   {
@@ -34,7 +43,7 @@
    "kind": "tip",
    "published": "2026-12-09",
    "blurb": "Microsoft 365 Copilot tip 9 of 365: one a day.Where: Copilot Chat → Work → type /Try this prompt: \"Summarise the risks in /Q1 Budget.xlsx and compare them with /Board Pack.docx\"Watch out: Copilot can only use files you a",
-   "views": 30,
+   "views": 33,
    "thumb": true
   },
   {
@@ -52,7 +61,7 @@
    "kind": "episode",
    "published": "2026-12-08",
    "blurb": "Every customer email in this build gets labelled twice: once by a fixed step and once by an AI agent.",
-   "views": 85,
+   "views": 102,
    "thumb": true
   },
   {
@@ -61,7 +70,7 @@
    "kind": "tip",
    "published": "2026-12-07",
    "blurb": "Microsoft 365 Copilot tip 7 of 365: one a day.Where: Teams meeting → CopilotTry this prompt: \"List the action items as a table: task, owner and due date.\"Watch out: Check the owners.",
-   "views": 83,
+   "views": 87,
    "thumb": true
   },
   {
@@ -70,7 +79,7 @@
    "kind": "tip",
    "published": "2026-12-06",
    "blurb": "Microsoft 365 Copilot tip 6 of 365: one a day.Where: Teams meeting → CopilotTry this prompt: \"What questions are still unresolved, and who should own each one?\"Watch out: It only knows what was said while transcription w",
-   "views": 258,
+   "views": 256,
    "thumb": true
   },
   {
@@ -88,7 +97,7 @@
    "kind": "tip",
    "published": "2026-12-04",
    "blurb": "Microsoft 365 Copilot tip 4 of 365: one a day.Where: Teams → busy chat → CopilotTry this prompt: \"What did I miss?",
-   "views": 23821,
+   "views": 23814,
    "thumb": true
   },
   {
@@ -124,7 +133,7 @@
    "kind": "tip",
    "published": "2026-12-01",
    "blurb": "Microsoft 365 Copilot tip 1 of 365: one a day.Where: Outlook → Copilot → SummariseTry this prompt: \"Summarise this thread.",
-   "views": 93226,
+   "views": 93237,
    "thumb": true
   },
   {
