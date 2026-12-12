@@ -244,7 +244,7 @@ window.pkCount.track=count;
 /* ---------- Microsoft Clarity (usage analytics, cookie-free) ----------
    Only on priceitkit.com, never in embeds, never with Do Not Track / Global Privacy Control.
    Consent is set to "denied" before Clarity loads, so it sets no cookies and keeps nothing between visits. */
-var CLARITY_ID='x77iylct24';
+var CLARITY_ID='zrqou4wvf6'; /* Clarity project "Price It Kit" (separate from The Signal's) */
 if(CLARITY_ID&&!EMB&&/(^|\.)priceitkit\.com$/.test(location.hostname)&&!(navigator.doNotTrack==='1'||navigator.globalPrivacyControl)){
  b.setAttribute('data-clarity-mask','True'); /* hide all page text and typed answers from recordings */
  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
