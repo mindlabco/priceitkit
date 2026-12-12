@@ -50,6 +50,20 @@
 .labband{margin-top:clamp(48px,7vw,96px);border-radius:28px;padding:clamp(26px,4vw,48px);background:radial-gradient(120% 140% at 0% 0%,var(--gr-soft),transparent 60%),radial-gradient(120% 140% at 100% 100%,var(--or-soft),transparent 60%),var(--panel);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:center}
 @media(max-width:800px){.labband{grid-template-columns:minmax(0,1fr)}}
 .cd{display:flex;gap:10px}.cd div{flex:1;text-align:center;padding:14px 6px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}.cd b{display:block;font-size:34px;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.cd small{color:var(--mute);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.journey{margin-top:clamp(40px,6vw,80px)}
+.jr-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.jr-tabs button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.jr-tabs button[aria-selected=true]{border-color:#ff8a3d;background:var(--or-soft)}
+.jr-path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;counter-reset:st}
+.jr-path li{position:relative;counter-increment:st}
+.jr-path a{display:grid;gap:6px;height:100%;box-sizing:border-box;padding:18px 18px 18px;border-radius:20px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gc);text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.jr-path a:hover{transform:translateY(-3px);box-shadow:0 20px 40px -28px rgba(20,22,30,.45)}
+.jr-path a::before{content:counter(st);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gc);color:#111318;font-weight:700;font-size:14px}
+.jr-path small{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11px;color:var(--mute)}
+.jr-path b{font-size:18px;letter-spacing:-.01em}.jr-path span{color:var(--mute);font-size:15px}
+.jr-path li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:22px;color:var(--mute);font-weight:700;z-index:1}
+@media (max-width:700px){.jr-path li:not(:last-child)::after{content:"↓";right:auto;left:24px;top:auto;bottom:-15px}}
+.jr-note{margin:16px 0 0;color:var(--mute);font-size:15px}
 .finder{margin-top:clamp(40px,6vw,80px)}
 .fd-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px 28px;align-items:start;padding:clamp(22px,3.5vw,40px);border-radius:28px;background:var(--panel);border:1px solid var(--line)}
 .fd-head{grid-column:1/-1}.fd-head h2{margin:10px 0 4px}
@@ -84,7 +98,7 @@
   <h1>Build, break and price your <span class="pk-grad">Copilot agents.</span></h1>
   <p class="lede">From picking your first agent to proving it paid off. Plain questions, clear answers, nothing to install.</p>
   <p class="pk-alongside">Works alongside Microsoft's own Copilot calculators and the Copilot Studio Kit. Start here in plain English, then go deeper with Microsoft's tools.</p>
-  <div class="row" style="margin-top:28px"><a class="btn primary" href="/agent/">Price my agent</a><a class="btn" href="#build">See all the tools</a></div>
+  <div class="row" style="margin-top:28px"><a class="btn primary" href="/agent/">Price my agent</a><a class="btn" href="#start">New to Copilot? Start here</a></div>
   <ul class="pk-checks" style="margin-top:18px"><li>Free</li><li>No sign-up</li><li>Your numbers stay in your browser</li></ul>
  </div>
  <div class="stage" aria-hidden="true">
@@ -101,12 +115,40 @@
    <div style="margin-top:10px"><span class="tag t-bad">2 clashes</span></div></div>
  </div>
 </section>
+<section class="wrap journey" id="start" aria-labelledby="h-start" data-reveal>
+ <div class="gh"><span class="eyebrow" style="--gc:var(--gr)"><i></i>Start here</span><h2 id="h-start">Your path through the tools</h2><p class="muted">Pick where you are. Follow the steps in order, or jump in anywhere.</p></div>
+ <div class="jr-tabs" role="tablist" aria-label="Where are you?">
+  <button type="button" role="tab" id="jt-new" aria-controls="jp-new" aria-selected="true">New to Copilot</button>
+  <button type="button" role="tab" id="jt-agent" aria-controls="jp-agent" aria-selected="false" tabindex="-1">Building my first agent</button>
+  <button type="button" role="tab" id="jt-live" aria-controls="jp-live" aria-selected="false" tabindex="-1">My agent is live</button>
+ </div>
+ <div role="tabpanel" id="jp-new" aria-labelledby="jt-new"><ol class="jr-path">
+   <li style="--gc:#ff8a3d"><a href="/copilot/"><small>Price it</small><b>Copilot licence</b><span>Free Chat or the paid licence? Start with what you already have.</span></a></li>
+   <li style="--gc:#ff8a3d"><a href="/worth/"><small>Price it</small><b>Worth it?</b><span>Check the time saved is worth the cost.</span></a></li>
+   <li style="--gc:#3cc47d"><a href="/picker/"><small>Build it</small><b>Use cases</b><span>Ready for an agent? Find the best one to build first.</span></a></li>
+   <li style="--gc:#ff8a3d"><a href="/agent/"><small>Price it</small><b>Agent cost</b><span>See what that agent will cost each month.</span></a></li>
+ </ol><p class="jr-note">Not sure what Copilot Chat can do yet? Steps 1 and 2 need no agent at all.</p></div>
+ <div role="tabpanel" id="jp-agent" aria-labelledby="jt-agent" hidden><ol class="jr-path">
+   <li style="--gc:#3cc47d"><a href="/picker/"><small>Build it</small><b>Use cases</b><span>Pick the agent to build first.</span></a></li>
+   <li style="--gc:#3cc47d"><a href="/knowledge/"><small>Build it</small><b>Knowledge picker</b><span>Choose where it reads from.</span></a></li>
+   <li style="--gc:#f0438a"><a href="/instructions/"><small>Break it</small><b>Instructions checker</b><span>Score and fix its instructions.</span></a></li>
+   <li style="--gc:#f0438a"><a href="/testpack/"><small>Break it</small><b>Test pack</b><span>Test it before your users do.</span></a></li>
+   <li style="--gc:#ff8a3d"><a href="/agent/"><small>Price it</small><b>Agent cost</b><span>Know the monthly bill.</span></a></li>
+   <li style="--gc:#ff8a3d"><a href="/case/"><small>Price it</small><b>Business case</b><span>Get it approved.</span></a></li>
+ </ol></div>
+ <div role="tabpanel" id="jp-live" aria-labelledby="jt-live" hidden><ol class="jr-path">
+   <li style="--gc:#f0438a"><a href="/health/"><small>Break it</small><b>Health check</b><span>Check the exported agent.</span></a></li>
+   <li style="--gc:#ff8a3d"><a href="/burn/"><small>Price it</small><b>Credit burn</b><span>See when credits run out.</span></a></li>
+   <li style="--gc:#ff8a3d"><a href="/tracker/"><small>Price it</small><b>Tracker</b><span>Prove it delivered.</span></a></li>
+ </ol></div>
+</section>
 <section class="wrap finder" id="finder" aria-labelledby="h-finder" data-reveal>
  <div class="fd-in">
   <div class="fd-head"><span class="eyebrow" style="--gc:var(--or)"><i></i>30 seconds</span><h2 id="h-finder">Which tool do I need?</h2><p class="muted">Three quick questions. Nothing is saved.</p></div>
   <form class="fd-form" novalidate>
    <fieldset><legend>1. Which Copilot?</legend>
-    <label><input type="radio" name="fq1" value="studio" checked> Copilot Studio agents</label>
+    <label><input type="radio" name="fq1" value="new" checked> New to Copilot</label>
+    <label><input type="radio" name="fq1" value="studio"> Copilot Studio agents</label>
     <label><input type="radio" name="fq1" value="m365"> Microsoft 365 Copilot licences</label></fieldset>
    <fieldset><legend>2. Where are you?</legend>
     <label><input type="radio" name="fq2" value="plan" checked> Planning</label>
@@ -241,7 +283,10 @@ document.addEventListener('DOMContentLoaded',function(){
   knowledge:['/knowledge/','Knowledge picker','Where your agent should read from'],instructions:['/instructions/','Instructions checker',"Score your agent's instructions"],
   clashes:['/clashes/','Trigger clashes','Find topics that compete'],testpack:['/testpack/','Test pack','Test questions with answers'],
   health:['/health/','Health check','Check an exported agent'],card:['/agent-card/','Agent card','Show who runs your agent']};
- var M={studio:{plan:{cost:['agent','burn'],safe:['knowledge','picker'],value:['picker','worth']},
+ var M={new:{plan:{cost:['copilot','worth'],safe:['copilot','knowledge'],value:['copilot','worth','picker']},
+  build:{cost:['copilot','agent'],safe:['picker','instructions','testpack'],value:['worth','picker']},
+  live:{cost:['copilot','tracker'],safe:['copilot','tracker'],value:['tracker','worth']}},
+  studio:{plan:{cost:['agent','burn'],safe:['knowledge','picker'],value:['picker','worth']},
   build:{cost:['agent','burn'],safe:['instructions','clashes','testpack'],value:['worth','card']},
   live:{cost:['burn','agent'],safe:['health','testpack'],value:['tracker','worth']}},
   m365:{plan:{cost:['copilot','worth'],safe:['knowledge','copilot'],value:['copilot','worth']},
@@ -253,6 +298,12 @@ document.addEventListener('DOMContentLoaded',function(){
   a.href=m[0];a.querySelector('b').textContent=m[1]+' →';a.querySelector('span').textContent=m[2];
   var al=o.querySelector('.fd-also');al.textContent='';if(r.length>1){al.append('Then try ');r.slice(1).forEach(function(k,i){if(i)al.append(i===r.length-2?' and ':', ');var x=document.createElement('a');x.href=T[k][0];x.textContent=T[k][1];al.append(x)});if(!/\?$/.test(T[r[r.length-1]][1]))al.append('.')}}
  f.addEventListener('change',show);show();
+})();
+</script>
+<script>
+(function(){var tabs=[].slice.call(document.querySelectorAll('.jr-tabs [role=tab]'));if(!tabs.length)return;
+ function sel(t,f){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(f)t.focus()}
+ tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});t.addEventListener('keydown',function(e){var k=e.key,n=k==='ArrowRight'?i+1:k==='ArrowLeft'?i-1:k==='Home'?0:k==='End'?tabs.length-1:null;if(n===null)return;e.preventDefault();sel(tabs[(n+tabs.length)%tabs.length],1)})});
 })();
 </script>
 </body>
