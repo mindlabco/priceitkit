@@ -2,12 +2,21 @@
  "channel": "UCFiRpU5xbnfX-CkaYZa9eqw",
  "items": [
   {
+   "id": "YEHwKgXZ6_4",
+   "title": "App Builder retires Dec 31: save your apps first #Shorts",
+   "kind": "short",
+   "published": "2026-12-18",
+   "blurb": "Microsoft is retiring the App Builder agent in Microsoft 365 Copilot and Power Apps Vibe, and apps left there can't be opened after 31 December.",
+   "views": 10,
+   "thumb": true
+  },
+  {
    "id": "uqo24M0271s",
    "title": "Can AI spot sarcasm? #Shorts",
    "kind": "short",
    "published": "2026-12-14",
    "blurb": "\"Great service, as always.\" Extract and my Copilot Studio agent both called it a Complaint, and the agent explained why: the customer was sarcastically expressing frustration about getting no reply.",
-   "views": 59,
+   "views": 71,
    "thumb": true
   },
   {
@@ -16,7 +25,7 @@
    "kind": "tip",
    "published": "2026-12-14",
    "blurb": "Microsoft 365 Copilot tip 14 of 365: one a day.Where: Copilot Chat → paste the emailTry this prompt: \"Translate this into English, then draft a polite reply in French that confirms the dates.\"Watch out: Check names, date",
-   "views": 78,
+   "views": 94,
    "thumb": true
   },
   {
@@ -25,7 +34,7 @@
    "kind": "tip",
    "published": "2026-12-13",
    "blurb": "Microsoft 365 Copilot tip 13 of 365: one a day.Where: Copilot Chat → paste your textTry this prompt: \"Rewrite this for a customer with no technical background.",
-   "views": 25,
+   "views": 37,
    "thumb": true
   },
   {
@@ -34,7 +43,7 @@
    "kind": "short",
    "published": "2026-12-12",
    "blurb": "Same 12 emails, labelled twice in Copilot Studio.",
-   "views": 108,
+   "views": 111,
    "thumb": true
   },
   {
@@ -43,7 +52,7 @@
    "kind": "tip",
    "published": "2026-12-12",
    "blurb": "Microsoft 365 Copilot tip 12 of 365: one a day.Where: Copilot ChatTry this prompt: \"Write a friendly out-of-office: away 24 Dec to 2 Jan, urgent requests to Alex, back on 5 Jan.\"Watch out: Copilot won't switch your auto-",
-   "views": 96,
+   "views": 111,
    "thumb": true
   },
   {
@@ -52,7 +61,7 @@
    "kind": "tip",
    "published": "2026-12-11",
    "blurb": "Microsoft 365 Copilot tip 11 of 365: one a day.Where: Copilot Chat → WorkTry this prompt: \"Prepare me for my 2 p.m.",
-   "views": 43,
+   "views": 52,
    "thumb": true
   },
   {
@@ -61,7 +70,7 @@
    "kind": "tip",
    "published": "2026-12-10",
    "blurb": "Microsoft 365 Copilot tip 10 of 365: one a day.Where: Copilot Chat → WorkTry this prompt: \"Find the email from Sam last month about the budget change.",
-   "views": 18636,
+   "views": 18637,
    "thumb": true
   },
   {
@@ -70,7 +79,7 @@
    "kind": "short",
    "published": "2026-12-10",
    "blurb": "I drew all five Classify branches into one Agent step in Copilot Studio Workflows.",
-   "views": 66,
+   "views": 71,
    "thumb": true
   },
   {
@@ -79,7 +88,7 @@
    "kind": "tip",
    "published": "2026-12-09",
    "blurb": "Microsoft 365 Copilot tip 9 of 365: one a day.Where: Copilot Chat → Work → type /Try this prompt: \"Summarise the risks in /Q1 Budget.xlsx and compare them with /Board Pack.docx\"Watch out: Copilot can only use files you a",
-   "views": 55,
+   "views": 57,
    "thumb": true
   },
   {
@@ -88,7 +97,7 @@
    "kind": "tip",
    "published": "2026-12-08",
    "blurb": "Microsoft 365 Copilot tip 8 of 365: one a day.Where: Any Copilot chat boxTry this prompt: \"Write a project update (goal) for my director (context) using these notes (source).",
-   "views": 107,
+   "views": 109,
    "thumb": true
   },
   {
@@ -97,7 +106,7 @@
    "kind": "episode",
    "published": "2026-12-08",
    "blurb": "Every customer email in this build gets labelled twice: once by a fixed step and once by an AI agent.",
-   "views": 19545,
+   "views": 31603,
    "thumb": true
   },
   {
@@ -106,7 +115,7 @@
    "kind": "tip",
    "published": "2026-12-07",
    "blurb": "Microsoft 365 Copilot tip 7 of 365: one a day.Where: Teams meeting → CopilotTry this prompt: \"List the action items as a table: task, owner and due date.\"Watch out: Check the owners.",
-   "views": 104,
+   "views": 106,
    "thumb": true
   },
   {
@@ -115,7 +124,7 @@
    "kind": "tip",
    "published": "2026-12-06",
    "blurb": "Microsoft 365 Copilot tip 6 of 365: one a day.Where: Teams meeting → CopilotTry this prompt: \"What questions are still unresolved, and who should own each one?\"Watch out: It only knows what was said while transcription w",
-   "views": 265,
+   "views": 268,
    "thumb": true
   },
   {
@@ -124,7 +133,7 @@
    "kind": "tip",
    "published": "2026-12-05",
    "blurb": "Microsoft 365 Copilot tip 5 of 365: one a day.Where: Teams → Calendar → the meeting → RecapTry this prompt: \"Summarise the decisions and list the action items with owners.\"Watch out: No transcript or recording means no r",
-   "views": 83,
+   "views": 85,
    "thumb": true
   },
   {
@@ -133,7 +142,7 @@
    "kind": "tip",
    "published": "2026-12-04",
    "blurb": "Microsoft 365 Copilot tip 4 of 365: one a day.Where: Teams → busy chat → CopilotTry this prompt: \"What did I miss?",
-   "views": 23817,
+   "views": 23819,
    "thumb": true
   },
   {
