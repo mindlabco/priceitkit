@@ -1,0 +1,43 @@
+<section class="wrap hero">
+ <span class="eyebrow" style="--gc:var(--gr)"><i></i>Build it · Topic description writer</span>
+ <h1>Write topic descriptions your agent <span class="pk-grad">can tell apart</span></h1>
+ <p class="lede">When your agent chooses topics on its own, it reads each topic's description. List your topics, and get a clear one- or two-sentence description for each, with overlaps flagged before they confuse your agent.</p>
+ <ul class="pk-checks"><li>Free</li><li>No AI calls</li><li>Nothing leaves your browser</li></ul>
+</section>
+
+<section class="wrap" style="max-width:980px">
+ <div class="panel" data-reveal>
+  <h2 style="margin:0 0 6px">Your topics</h2>
+  <p class="muted" style="margin:0 0 16px">For each topic, say what it does in a few words. Example questions and "what it doesn't do" are optional, but they make the description sharper.</p>
+  <div id="list" style="display:grid;gap:14px"></div>
+  <div class="row" style="margin-top:16px"><button class="btn primary" type="button" id="add">+ Add a topic</button><button class="btn ghost" type="button" id="ex">Try an example</button><button class="btn ghost" type="button" id="clr">Clear all</button></div>
+ </div>
+</section>
+
+<section class="section" id="out" hidden aria-live="polite"><div class="wrap" style="max-width:980px">
+ <div class="grid3" id="stats"></div>
+ <div id="overlaps" style="margin-top:22px"></div>
+ <h2 style="margin:28px 0 6px">Your descriptions</h2>
+ <p class="muted" style="margin:0 0 14px">Paste each one into the topic's trigger in Copilot Studio (<b>Topics</b>, open the topic, then select its trigger, labelled <b>The agent chooses</b>). Edit them freely: they're a strong first draft, not the final word.</p>
+ <div id="cards" style="display:grid;gap:14px"></div>
+ <div class="row" style="margin-top:18px"><button class="btn primary" type="button" id="copyAll">Copy all descriptions</button></div>
+ <p class="muted" id="msg" role="status" style="font-size:14px;margin:10px 0 0;min-height:1em"></p>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap faq" style="max-width:980px">
+ <h2 data-reveal>Good to know</h2>
+ <details><summary>Why do descriptions matter so much?</summary><p>With generative orchestration switched on, Microsoft says the agent selects topics based on the description of their purpose, and that the description is the most important factor in that choice. The topic's name and its inputs count too. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions" target="_blank" rel="noopener">Read Microsoft's guide ↗</a></p></details>
+ <details><summary>What makes a good description?</summary><p>Microsoft's advice: simple, direct words; active voice and present tense; one or two sentences on what the topic does and how it helps; keywords people actually use; specific language so similar topics don't blur, and it can help to say what the topic can't do. This tool follows those rules.</p></details>
+ <details><summary>What happens if two descriptions overlap?</summary><p>Microsoft notes that when several topics have similar descriptions, the agent picks just one of them, and the overlap makes that choice unpredictable. That's why the tool flags pairs that look alike and suggests words that set each one apart.</p></details>
+ <details><summary>How does it spot an overlap?</summary><p>It compares the words in each pair of descriptions, after ignoring small words like "the" and "my", using the same quick check as the <a href="/clashes/">Trigger Clash Finder</a>. It's a guide, not the exact model Copilot Studio uses, so test your agent afterwards.</p></details>
+ <details><summary>I switched an older agent to generative orchestration</summary><p>Copilot Studio writes a default description for each existing topic from its trigger phrases. Microsoft recommends revising those, so this is a good moment to run your topics through here.</p></details>
+</div></section>
+
+<div class="pk-next"><a href="/clashes/"><span>Check your trigger phrases next<small>Find topics that compete for the same questions</small></span><span aria-hidden="true">→</span></a></div>
+
+<style>
+.tw-f{gap:14px}
+.tw-del{min-height:44px;padding:8px 16px}
+.tw-chip{border:0;cursor:pointer;min-height:32px;font:inherit;font-size:13px}
+.tw-desc{font-size:17px;line-height:1.55;padding:14px 16px;border-radius:14px;background:var(--gr-soft);color:var(--ink)}
+</style>

@@ -56,7 +56,7 @@
    "name": "Topic Description Writer",
    "group": "build",
    "date": "2027-01-04",
-   "status": "planned",
+   "status": "built",
    "desc": "Write clear topic descriptions that don't overlap, for agents that choose topics on their own.",
    "brief": "User lists topics (name + what it does, optional example questions). Tool drafts a clear, specific description for each using rules-based templates (what it handles, what it does not, key words), flags overlaps between descriptions using the same similarity approach as /clashes/, and suggests distinguishing words. Copy each or all. Explain generative orchestration uses descriptions. No AI calls; runs in the browser."
   },

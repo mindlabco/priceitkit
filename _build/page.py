@@ -21,6 +21,7 @@ META = {
  'accessibility': ('Accessibility statement', 'How Price It Kit is built to be easy for everyone to use, what we have checked against WCAG 2.1 AA, and how to tell us about a problem.'),
  'case': ('Business Case Builder: a ready-to-send case for your Copilot agent, in Word or PDF', 'Turn your Copilot Studio agent numbers into a short business case with costs, payback, risks and next steps. Download as Word or PDF. Free, runs in your browser.'),
  'go-live': ('Go-Live Checklist: is your Copilot Studio agent ready to launch?', 'Ten guided checks before you launch a Copilot Studio agent: sign-in, owners, tests, escalation, cost alerts and data policies. Print a one-page sign-off sheet. Free.'),
+ 'topic-writer': ('Topic Description Writer: clear Copilot Studio topic descriptions that don\'t overlap', 'List your Copilot Studio topics and get a clear one- or two-sentence description for each, with overlaps flagged for generative orchestration. Free, runs in your browser.'),
  'knowledge': ('Knowledge Source Picker: where should your Copilot Studio agent read from?', 'Answer six questions and get the best knowledge source for your Copilot Studio agent, with the limits and set-up steps. Free.'),
 }
 FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Cpath d='M9 22l5-5 4 4 6-8' stroke='%233DDC84' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='13' r='3' fill='%23FF7A1A'/%3E%3C/svg%3E"

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Topic Description Writer: clear Copilot Studio topic descriptions that don't overlap</title>
+<meta name="description" content="List your Copilot Studio topics and get a clear one- or two-sentence description for each, with overlaps flagged for generative orchestration. Free, runs in your browser.">
+<meta property="og:title" content="Topic Description Writer: clear Copilot Studio topic descriptions that don't overlap">
+<meta property="og:description" content="List your Copilot Studio topics and get a clear one- or two-sentence description for each, with overlaps flagged for generative orchestration. Free, runs in your browser.">
+<meta property="og:image" content="https://priceitkit.com/og/topic-writer.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://priceitkit.com/topic-writer/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Cpath d='M9 22l5-5 4 4 6-8' stroke='%233DDC84' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='13' r='3' fill='%23FF7A1A'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/inter.css">
+<link rel="stylesheet" href="/tool.css">
+<link rel="stylesheet" href="/nav.css">
+<script src="/share.js"></script>
+<script src="/site.js" defer></script>
+</head>
+<body>
+<nav class="pk-nav" aria-label="Site"><a class="pk-home" href="/"><span class="pk-dot"></span>Price It Kit</a><div class="pk-menu" id="pk-menu"><div class="pk-g" style="--gc:#3cc47d"><button class="pk-gb" type="button" aria-expanded="false" aria-controls="pk-p-build"><i></i>Build it</button><div class="pk-panel" id="pk-p-build"><a href="/picker/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h7"/><circle cx="19" cy="17" r="3"/></svg></span><b>Use cases</b><small>Which agent to build first</small></a><a href="/knowledge/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h5"/></svg></span><b>Knowledge picker<span class="pk-new">New</span></b><small>Where your agent should read from</small></a><a href="/charity/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.7-7 10-7 10z"/></svg></span><b>Charity kit</b><small>A free helper agent for a charity</small></a><a href="/agent-card/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="11" r="2"/><path d="M14 10h4M14 14h3"/></svg></span><b>Agent card</b><small>Show who runs your agent</small></a><a href="/topic-writer/" aria-current="page"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 10h10"/><path d="M4 14h7"/><path d="M14 20l1-4 5-5 3 3-5 5z"/></svg></span><b>Topic descriptions<span class="pk-new">New</span></b><small>Clear descriptions that don&#x27;t overlap</small></a></div></div><div class="pk-g" style="--gc:#f0438a"><button class="pk-gb" type="button" aria-expanded="false" aria-controls="pk-p-break"><i></i>Break it</button><div class="pk-panel" id="pk-p-break"><a href="/health/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 3-7 2 2h3"/></svg></span><b>Health check</b><small>Check an exported agent</small></a><a href="/instructions/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Instructions checker<span class="pk-new">New</span></b><small>Score your agent&#x27;s instructions</small></a><a href="/clashes/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/><circle cx="12" cy="12" r="9"/></svg></span><b>Trigger clashes<span class="pk-new">New</span></b><small>Find topics that compete</small></a><a href="/testpack/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L5 19a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-5-10V3"/></svg></span><b>Test pack</b><small>Test questions with answers</small></a><a href="/go-live/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><b>Go-live checklist<span class="pk-new">New</span></b><small>Ready to launch? Sign it off</small></a></div></div><div class="pk-g" style="--gc:#ff8a3d"><button class="pk-gb" type="button" aria-expanded="false" aria-controls="pk-p-price"><i></i>Price it</button><div class="pk-panel" id="pk-p-price"><a href="/copilot/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 11l2 2 4-4"/></svg></span><b>Copilot licence</b><small>Free Chat or the paid licence?</small></a><a href="/agent/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.3-1.5L14.3 21 12 19.5 9.7 21l-2.4-1.5L5 21z"/><path d="M9 8h6M9 12h6"/></svg></span><b>Agent cost</b><small>Monthly cost of one agent</small></a><a href="/worth/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12M4 8h16"/><path d="M4 8l-2 5h4zM20 8l-2 5h4z"/></svg></span><b>Worth it?</b><small>Time saved against the cost</small></a><a href="/burn/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg></span><b>Credit burn<span class="pk-new">New</span></b><small>When your credits run out</small></a><a href="/case/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><b>Business case<span class="pk-new">New</span></b><small>A short case to get it approved</small></a><a href="/tracker/"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-5 4 3 7-9"/></svg></span><b>Tracker</b><small>Did it deliver after launch?</small></a><a href="/copilot/report.html"><span class="pk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12M4 8h16"/><path d="M4 8l-2 5h4zM20 8l-2 5h4z"/></svg></span><b>Spend report</b><small>What teams like yours spend</small></a></div></div><a class="pk-gb pk-lab" href="/videos/"><i style="background:#ff8a3d"></i>Videos</a><a class="pk-gb pk-lab" href="/guides/"><i style="background:#f0438a"></i>Guides</a><a class="pk-gb pk-lab" href="/lab/"><i style="background:#3cc47d"></i>Lab</a><a class="pk-gb pk-lab pk-blog" href="https://blog.dodhia.co/?utm_source=priceitkit&amp;utm_medium=nav" title="The Signal blog (opens blog.dodhia.co)"><i style="background:#3cc47d"></i>Blog <span aria-hidden="true">↗</span></a><div class="pk-disp"><button type="button" data-act="theme" aria-pressed="false">Dark mode</button><button type="button" data-act="contrast" aria-pressed="false">More contrast</button></div></div><div class="pk-tools"><button class="pk-tb" type="button" data-act="share" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="pk-lbl">Share</span></button><button class="pk-tb" type="button" data-act="pdf" aria-label="PDF" title="PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-2"/><path d="M6 14h12v7H6z"/></svg><span class="pk-lbl">PDF</span></button><button class="pk-tb" type="button" data-act="theme" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button><button class="pk-tb" type="button" data-act="contrast" aria-pressed="false" aria-label="More contrast" title="More contrast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><a class="pk-cta" href="/agent/">Price my agent</a><button class="pk-tb pk-burger" type="button" aria-expanded="false" aria-controls="pk-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button></div></nav>
+<main>
+<section class="wrap hero">
+ <span class="eyebrow" style="--gc:var(--gr)"><i></i>Build it · Topic description writer</span>
+ <h1>Write topic descriptions your agent <span class="pk-grad">can tell apart</span></h1>
+ <p class="lede">When your agent chooses topics on its own, it reads each topic's description. List your topics, and get a clear one- or two-sentence description for each, with overlaps flagged before they confuse your agent.</p>
+ <ul class="pk-checks"><li>Free</li><li>No AI calls</li><li>Nothing leaves your browser</li></ul>
+</section>
+
+<section class="wrap" style="max-width:980px">
+ <div class="panel" data-reveal>
+  <h2 style="margin:0 0 6px">Your topics</h2>
+  <p class="muted" style="margin:0 0 16px">For each topic, say what it does in a few words. Example questions and "what it doesn't do" are optional, but they make the description sharper.</p>
+  <div id="list" style="display:grid;gap:14px"></div>
+  <div class="row" style="margin-top:16px"><button class="btn primary" type="button" id="add">+ Add a topic</button><button class="btn ghost" type="button" id="ex">Try an example</button><button class="btn ghost" type="button" id="clr">Clear all</button></div>
+ </div>
+</section>
+
+<section class="section" id="out" hidden aria-live="polite"><div class="wrap" style="max-width:980px">
+ <div class="grid3" id="stats"></div>
+ <div id="overlaps" style="margin-top:22px"></div>
+ <h2 style="margin:28px 0 6px">Your descriptions</h2>
+ <p class="muted" style="margin:0 0 14px">Paste each one into the topic's trigger in Copilot Studio (<b>Topics</b>, open the topic, then select its trigger, labelled <b>The agent chooses</b>). Edit them freely: they're a strong first draft, not the final word.</p>
+ <div id="cards" style="display:grid;gap:14px"></div>
+ <div class="row" style="margin-top:18px"><button class="btn primary" type="button" id="copyAll">Copy all descriptions</button></div>
+ <p class="muted" id="msg" role="status" style="font-size:14px;margin:10px 0 0;min-height:1em"></p>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap faq" style="max-width:980px">
+ <h2 data-reveal>Good to know</h2>
+ <details><summary>Why do descriptions matter so much?</summary><p>With generative orchestration switched on, Microsoft says the agent selects topics based on the description of their purpose, and that the description is the most important factor in that choice. The topic's name and its inputs count too. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions" target="_blank" rel="noopener">Read Microsoft's guide ↗</a></p></details>
+ <details><summary>What makes a good description?</summary><p>Microsoft's advice: simple, direct words; active voice and present tense; one or two sentences on what the topic does and how it helps; keywords people actually use; specific language so similar topics don't blur, and it can help to say what the topic can't do. This tool follows those rules.</p></details>
+ <details><summary>What happens if two descriptions overlap?</summary><p>Microsoft notes that when several topics have similar descriptions, the agent picks just one of them, and the overlap makes that choice unpredictable. That's why the tool flags pairs that look alike and suggests words that set each one apart.</p></details>
+ <details><summary>How does it spot an overlap?</summary><p>It compares the words in each pair of descriptions, after ignoring small words like "the" and "my", using the same quick check as the <a href="/clashes/">Trigger Clash Finder</a>. It's a guide, not the exact model Copilot Studio uses, so test your agent afterwards.</p></details>
+ <details><summary>I switched an older agent to generative orchestration</summary><p>Copilot Studio writes a default description for each existing topic from its trigger phrases. Microsoft recommends revising those, so this is a good moment to run your topics through here.</p></details>
+</div></section>
+
+<div class="pk-next"><a href="/clashes/"><span>Check your trigger phrases next<small>Find topics that compete for the same questions</small></span><span aria-hidden="true">→</span></a></div>
+
+<style>
+.tw-f{gap:14px}
+.tw-del{min-height:44px;padding:8px 16px}
+.tw-chip{border:0;cursor:pointer;min-height:32px;font:inherit;font-size:13px}
+.tw-desc{font-size:17px;line-height:1.55;padding:14px 16px;border-radius:14px;background:var(--gr-soft);color:var(--ink)}
+</style>
+
+</main>
+<footer class="f"><div class="wrap">
+ <p><b style="color:var(--ink)">BUILD IT. <span style="color:var(--or)">BREAK IT.</span> <span style="color:var(--gr)">PRICE IT.</span></b></p>
+ <p>An independent community tool, not affiliated with or endorsed by Microsoft. Limits and prices come from Microsoft's published pages and can change; check them before you rely on them. Made by Paras Dodhia · <a href="https://blog.dodhia.co">The Signal</a>.</p>
+ <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/mindlabco/priceitkit">Source code</a></p>
+ <p class="pk-tm" style="font-size:12px;opacity:.8;margin-top:6px">Microsoft, Copilot and Copilot Studio are trademarks of the Microsoft group of companies. YouTube is a trademark of Google LLC. Price It Kit is an independent community project, not affiliated with or endorsed by Microsoft.</p>
+</div></footer>
+<script>
+(function(){
+'use strict';
+var KEY='pk.topicw.v1',$=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+var STOP={};('i me my mine we our you your it its is are am was be been do does did can could would should will how what where when why who which the a an to of in on for with and or at by from about please hi hey need want get i\'m im there this that just like any some not dont don\'t cant can\'t also them they their user users people help helps question questions topic handle handles thing things')
+ .split(' ').forEach(function(w){STOP[w]=1});
+function norm(s){return String(s).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
+function stem(w){if(w.length>5&&/ing$/.test(w))return w.slice(0,-3);if(w.length>4&&/ed$/.test(w))return w.slice(0,-2);if(w.length>4&&/es$/.test(w))return w.slice(0,-2);if(w.length>3&&/s$/.test(w)&&!/ss$/.test(w))return w.slice(0,-1);return w}
+function words(s){var o=[],seen={};norm(s).split(' ').forEach(function(w){if(w&&!STOP[w]&&w.length>2){var k=stem(w);if(!seen[k]){seen[k]=1;o.push({k:k,w:w})}}});return o}
+function keys(s){return words(s).map(function(x){return x.k})}
+function grams(s){var t=' '+norm(s)+' ',o={};for(var i=0;i<t.length-2;i++)o[t.substr(i,3)]=(o[t.substr(i,3)]||0)+1;return o}
+function dice(a,b){var na=0,nb=0,x=0,k;for(k in a)na+=a[k];for(k in b){nb+=b[k];if(a[k])x+=Math.min(a[k],b[k])}return na+nb?2*x/(na+nb):0}
+function jac(a,b){if(!a.length||!b.length)return 0;var s={},x=0;a.forEach(function(w){s[w]=1});b.forEach(function(w){if(s[w])x++});return x/(a.length+b.length-x)}
+
+var GENERIC=/^(help|helper|misc|miscellaneous|general|other|others|faq|faqs|questions?|info|information|support|main|default|topic\s*\d*|new topic\s*\d*|untitled)$/i;
+var T=[];
+function blank(){return{n:'',d:'',x:'',no:'',auto:[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}}
+
+// ---------- description writer (rules-based) ----------
+function tidy(s){return String(s||'').replace(/\s+/g,' ').trim().replace(/[.;:,\s]+$/,'')}
+function lcFirst(s){return /^[A-Z][a-z]/.test(s)?s.charAt(0).toLowerCase()+s.slice(1):s}
+function ucFirst(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function joinOr(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' or '+a[a.length-1]}
+function examples(t){return String(t.x||'').split(/\r?\n/).map(function(l){return tidy(l.replace(/^([-*•]|\d+[.)])\s*/,'').replace(/^["“]|["”]$/g,''))}).filter(Boolean)}
+function verbPhrase(d){
+ d=tidy(d).replace(/^(this topic|the topic|topic|it|this|to)\s+/i,'');
+ if(!d)return'';
+ var first=d.split(' ')[0].toLowerCase();
+ if(/^(helps|lets|gives|shows|answers|explains|checks|creates|books|finds|resets|tracks|sends|collects|logs|updates|cancels|changes|guides|walks|handles|covers|routes|escalates|reports|requests|submits|returns|lists|looks|takes|starts|opens|closes|connects)$/.test(first)||(/[^s]s$/.test(first)&&first.length>3&&!/(ss|us|is|ous)$/.test(first)))return ucFirst(d);
+ if(/^help(s)?\s+(with|on)\s+/i.test(d))return'Helps '+d.replace(/^help(s)?\s+/i,'');
+ if(/^(how|what|when|where|why|which|who|questions?|anything|everything|all|info|information|details)\b/i.test(d))return'Answers questions about '+lcFirst(d).replace(/^questions?\s+(about|on)\s+/i,'');
+ return'Helps users '+lcFirst(d);
+}
+function nots(t){var a=String(t.no||'').split(/[,;\n]| or /).map(tidy).filter(Boolean).map(lcFirst);
+ (t.auto||[]).forEach(function(n){var s=n+' questions';if(a.map(norm).indexOf(norm(s))<0)a.push(s)});return a}
+function describe(t){
+ var v=verbPhrase(t.d);if(!v)return'';
+ var ex=examples(t).slice(0,2),s=v;
+ if(ex.length)s+=', for example "'+ex.join('" or "')+'"';
+ s+='.';
+ var n=nots(t);if(n.length)s+=' Doesn\'t cover '+joinOr(n)+'.';
+ return s;
+}
+function core(t){return[t.n,t.d,examples(t).join(' ')].join(' ')}
+function missingWords(t,desc){var have={};keys(desc).forEach(function(k){have[k]=1});
+ var out=[],seen={};examples(t).slice(2).concat(examples(t)).forEach(function(e){words(e).forEach(function(x){if(!have[x.k]&&!seen[x.k]){seen[x.k]=1;out.push(x.w)}})});return out.slice(0,5)}
+
+// ---------- overlaps ----------
+function overlaps(list){
+ var out=[];
+ for(var i=0;i<list.length;i++)for(var j=i+1;j<list.length;j++){
+  var a=list[i],b=list[j];if(!a.d||!b.d)continue;
+  var ka=keys(core(a)),kb=keys(core(b));
+  var da=keys(a.n+' '+a.d),db=keys(b.n+' '+b.d),sd={},x=0;da.forEach(function(k){sd[k]=1});db.forEach(function(k){if(sd[k])x++});
+  var oc=da.length&&db.length?x/Math.min(da.length,db.length):0;
+  var na=keys(a.n),nb=keys(b.n),nameHit=na.some(function(k){return nb.indexOf(k)>=0})?.25:0;
+  var ex=0,ea=examples(a),eb=examples(b);ea.forEach(function(p){var kp=keys(p);eb.forEach(function(q){var kq=keys(q);var s=norm(p)===norm(q)?1:jac(kp,kq);if(kp.length<2||kq.length<2)s=Math.min(s,norm(p)===norm(q)?.7:.5);if(s>ex)ex=s})});
+  var v=Math.max(jac(ka,kb),oc*.8+nameHit,ex*.85,dice(grams(a.d),grams(b.d))*.85);
+  if(norm(a.n)&&norm(a.n)===norm(b.n))v=1;
+  if(v<.34)continue;
+  var sb={},sa={};kb.forEach(function(k){sb[k]=1});ka.forEach(function(k){sa[k]=1});
+  var onlyA=words(core(a)).filter(function(x){return!sb[x.k]}).map(function(x){return x.w}).slice(0,3);
+  var onlyB=words(core(b)).filter(function(x){return!sa[x.k]}).map(function(x){return x.w}).slice(0,3);
+  var shared=words(core(a)).filter(function(x){return sb[x.k]}).map(function(x){return x.w}).slice(0,4);
+  var an=(a.auto||[]).map(norm),bn=(b.auto||[]).map(norm),done=an.indexOf(norm(lcFirst(tidy(b.n)||'Topic '+(j+1))))>=0&&bn.indexOf(norm(lcFirst(tidy(a.n)||'Topic '+(i+1))))>=0;
+  out.push({i:i,j:j,v:v,onlyA:onlyA,onlyB:onlyB,shared:shared,done:done});
+ }
+ return out.sort(function(m,n){return(m.done-n.done)||(n.v-m.v)});
+}
+
+// ---------- input list ----------
+function field(i,k,label,ph,multi,hint){var id='t'+i+k;
+ return'<div><label class="lab" for="'+id+'">'+label+(hint?' <span class="muted" style="font-weight:400">'+hint+'</span>':'')+'</label>'+
+ (multi?'<textarea id="'+id+'" data-i="'+i+'" data-k="'+k+'" rows="3" style="min-height:96px" placeholder="'+esc(ph)+'">'+esc(T[i][k])+'</textarea>':
+ '<input type="text" id="'+id+'" data-i="'+i+'" data-k="'+k+'" maxlength="'+(k==='n'?80:240)+'" placeholder="'+esc(ph)+'" value="'+esc(T[i][k])+'">')+'</div>'}
+function drawList(){
+ $('list').innerHTML=T.map(function(t,i){
+  return'<div class="soft tw-item"><div class="row" style="justify-content:space-between;align-items:center"><b>Topic '+(i+1)+'</b>'+(T.length>1?'<button class="btn ghost tw-del" type="button" data-del="'+i+'" aria-label="Remove topic '+(i+1)+'">Remove</button>':'')+'</div>'+
+  '<div class="grid2 tw-f" style="margin-top:10px">'+field(i,'n','Topic name','Reset password')+field(i,'d','What it does','reset a forgotten or expired password')+'</div>'+
+  '<div class="grid2 tw-f" style="margin-top:12px">'+field(i,'x','Example questions','I forgot my password\nmy password expired',1,'(optional, one per line)')+field(i,'no','What it doesn\'t do','locked accounts, new starters',0,'(optional)')+'</div>'+
+  ((t.auto&&t.auto.length)?'<p class="muted" style="font-size:14px;margin:10px 0 0">Also says it doesn\'t cover: '+t.auto.map(function(n,k){return'<button class="tag t-info tw-chip" type="button" data-un="'+i+'|'+k+'" aria-label="Remove '+esc(n)+'">'+esc(n)+' ✕</button>'}).join(' ')+'</p>':'')+
+  '</div>'}).join('');
+}
+$('list').addEventListener('input',function(e){var el=e.target,i=+el.dataset.i,k=el.dataset.k;if(!k||!T[i])return;T[i][k]=el.value;sched()});
+$('list').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.del!=null){T.splice(+b.dataset.del,1);if(!T.length)T.push(blank());drawList();render()}
+ if(b.dataset.un){var p=b.dataset.un.split('|');T[+p[0]].auto.splice(+p[1],1);drawList();render()}});
+var tm;function sched(){clearTimeout(tm);tm=setTimeout(render,250)}
+
+// ---------- output ----------
+var lastOv=[];
+function render(){
+ save();
+ var live=T.filter(function(t){return tidy(t.d)});
+ if(!live.length){$('out').hidden=true;return}
+ $('out').hidden=false;
+ var ov=overlaps(T);lastOv=ov;
+ var D=T.map(describe),hot={};ov.forEach(function(o){if(!o.done)hot[o.i]=hot[o.j]=1});var open=ov.filter(function(o){return!o.done}).length;
+ var nWarn=0;
+ $('cards').innerHTML=T.map(function(t,i){
+  var d=D[i];if(!d)return'';
+  var notes=[];
+  if(!tidy(t.n))notes.push(['t-warn','Give this topic a short, clear name. The agent reads the name too.']);
+  else if(GENERIC.test(tidy(t.n)))notes.push(['t-warn','"'+esc(tidy(t.n))+'" is a vague name. Use a short phrase that says what it does, like "Reset password".']);
+  else if(tidy(t.n).length>60)notes.push(['t-info','The name is long. A short phrase works better.']);
+  if(!examples(t).length)notes.push(['t-info','Add two or three example questions to put the words people really use into the description.']);
+  var miss=missingWords(t,d);if(miss.length&&examples(t).length>2)notes.push(['t-info','Words people use that aren\'t in the description yet: <b>'+miss.map(esc).join(', ')+'</b>. Add them to "What it does" if they matter.']);
+  if(d.length>320)notes.push(['t-warn','This is getting long. Microsoft suggests one or two sentences.']);
+  if(hot[i])notes.push(['t-bad','Overlaps with another topic. See the suggestions above.']);
+  nWarn+=notes.filter(function(x){return x[0]!=='t-info'}).length;
+  return'<div class="soft pop" style="animation-delay:'+(i*40)+'ms"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">'+esc(tidy(t.n)||'Topic '+(i+1))+'</h3><span class="tag '+(hot[i]?'t-bad':notes.some(function(x){return x[0]==='t-warn'})?'t-warn':'t-ok')+'">'+(hot[i]?'Overlaps':notes.some(function(x){return x[0]==='t-warn'})?'Could be clearer':'Clear')+'</span></div>'+
+  '<p class="tw-desc" style="margin:12px 0 0">'+esc(d)+'</p>'+
+  '<div class="row" style="margin-top:10px;align-items:center"><button class="btn ghost" type="button" data-copy="'+i+'">Copy</button><span class="muted" style="font-size:14px">'+d.length+' characters</span></div>'+
+  (notes.length?'<div style="margin-top:8px">'+notes.map(function(x){return'<p style="margin:8px 0 0;font-size:15px"><span class="tag '+x[0]+'">'+(x[0]==='t-bad'?'Fix':x[0]==='t-warn'?'Improve':'Tip')+'</span> '+x[1]+'</p>'}).join('')+'</div>':'')+
+  '</div>'}).join('');
+ $('stats').innerHTML=[['Topics',live.length,''],['Overlapping pairs',open,open?'fix these first':ov.length?'all told apart':'none found'],['Other things to improve',nWarn,'']].map(function(s){return'<div class="stat"><small>'+s[0]+'</small><b data-n="'+s[1]+'">0</b><span>'+esc(s[2])+'</span></div>'}).join('');
+ [].forEach.call($('stats').querySelectorAll('b'),function(b){window.pkCount?pkCount(b,+b.dataset.n):b.textContent=b.dataset.n});
+ $('overlaps').innerHTML=ov.length?'<h2 style="margin:0 0 6px">Topics that sound alike</h2><p class="muted" style="margin:0 0 14px">Your agent picks only one topic when descriptions are similar, so these could send people to the wrong place.</p>'+ov.slice(0,15).map(function(o,ix){
+  var A=tidy(T[o.i].n)||'Topic '+(o.i+1),B=tidy(T[o.j].n)||'Topic '+(o.j+1);
+  return'<div class="soft pop" style="animation-delay:'+(ix*40)+'ms;margin-top:12px"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">'+esc(A)+' <span class="muted" style="font-weight:400">and</span> '+esc(B)+'</h3><span class="tag '+(o.done?'t-ok':o.v>=.55?'t-bad':'t-warn')+'">'+(o.done?'Told apart':o.v>=.55?'Very similar':'Similar')+'</span></div>'+
+  '<div class="meter '+(o.v>=.55?'bad':'warn')+'" style="margin-top:12px"><i style="width:'+Math.round(Math.min(1,o.v)*100)+'%"></i></div>'+
+  (o.shared.length?'<p style="margin:12px 0 0;font-size:15px">Both talk about <b>'+o.shared.map(esc).join(', ')+'</b>.</p>':'')+
+  '<p style="margin:8px 0 0;font-size:15px">Words that set them apart: '+
+  (o.onlyA.length?'<b>'+esc(A)+'</b>: '+o.onlyA.map(esc).join(', '):'<b>'+esc(A)+'</b>: none yet, add some')+' · '+
+  (o.onlyB.length?'<b>'+esc(B)+'</b>: '+o.onlyB.map(esc).join(', '):'<b>'+esc(B)+'</b>: none yet, add some')+'. Make sure each description uses its own words.</p>'+
+  (o.v>=.8?'<p class="muted" style="margin:8px 0 0;font-size:15px">These may be the same job. Think about merging them into one topic.</p>':'')+
+  (o.done?'<p class="muted" style="margin:10px 0 0;font-size:15px">Each description now says it doesn\'t cover the other. Test both in Copilot Studio to be sure.</p></div>':'<div class="row" style="margin-top:12px"><button class="btn ghost" type="button" data-fix="'+ix+'">Add "doesn\'t cover" lines to both</button></div></div>')}).join(''):
+  '<div class="soft"><span class="tag t-ok">All clear</span><p style="margin:10px 0 0">No two descriptions look alike. Nice work.</p></div>';
+}
+$('out').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.copy!=null)copy(describe(T[+b.dataset.copy]),'Copied. Paste it into the topic\'s description in Copilot Studio.');
+ if(b.dataset.fix!=null){var o=lastOv[+b.dataset.fix];if(!o)return;
+  var A=tidy(T[o.i].n)||'Topic '+(o.i+1),B=tidy(T[o.j].n)||'Topic '+(o.j+1);
+  T[o.i].auto=T[o.i].auto||[];T[o.j].auto=T[o.j].auto||[];
+  if(T[o.i].auto.indexOf(lcFirst(B))<0)T[o.i].auto.push(lcFirst(B));
+  if(T[o.j].auto.indexOf(lcFirst(A))<0)T[o.j].auto.push(lcFirst(A));
+  drawList();render();msg('Added. Each description now says what it doesn\'t cover. Also add the words that set them apart.')}
+});
+function msg(s){$('msg').textContent=s;window.pkToast&&pkToast(s)}
+function copy(txt,ok){var done=function(){msg(ok)};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,function(){msg('Copy was blocked by your browser. Select the text and copy it instead.')});
+ else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}}
+$('copyAll').onclick=function(){copy(T.map(function(t,i){var d=describe(t);return d?(tidy(t.n)||'Topic '+(i+1))+'\n'+d:''}).filter(Boolean).join('\n\n'),'All descriptions copied.')};
+$('add').onclick=function(){T.push(blank());drawList();var f=document.getElementById('t'+(T.length-1)+'n');f&&f.focus()};
+$('clr').onclick=function(){T=[blank()];drawList();render()};
+var EX=[
+ {n:'Reset password',d:'reset a forgotten or expired password',x:'I forgot my password\nmy password expired\nhow do I change my password',no:'',auto:[]},
+ {n:'Account locked',d:'unlock an account after too many sign-in attempts',x:'my account is locked\nI can\'t sign in, it says locked\ntoo many attempts',no:'',auto:[]},
+ {n:'Password help',d:'help with password problems and sign-in issues',x:'password not working\nI can\'t sign in',no:'',auto:[]},
+ {n:'New laptop',d:'request a new or replacement laptop',x:'I need a new laptop\nmy laptop is too slow\norder a computer',no:'broken screens or keyboards',auto:[]},
+ {n:'Leave balance',d:'shows how many holiday days you have left',x:'how much holiday do I have\nleave balance',no:'',auto:[]}
+];
+$('ex').onclick=function(){T=JSON.parse(JSON.stringify(EX));drawList();render()};
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(s)&&s.length)T=s.map(function(t){return{n:String(t.n||''),d:String(t.d||''),x:String(t.x||''),no:String(t.no||''),auto:Array.isArray(t.auto)?t.auto.map(String):[]}})}catch(e){}
+if(!T.length)T=[blank()];
+drawList();
+document.addEventListener('DOMContentLoaded',render);
+})();
+
+</script>
+</body>
+</html>

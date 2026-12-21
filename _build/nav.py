@@ -22,13 +22,15 @@ I = {  # small line icons, 24x24
  'burn':'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
  'tracker':'<path d="M4 18l5-5 4 3 7-9"/>',
  'golive':'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+ 'topicw':'<path d="M4 6h16M4 10h10"/><path d="M4 14h7"/><path d="M14 20l1-4 5-5 3 3-5 5z"/>',
  'case':'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
 }
 TOOLS = {
  'build':[('/picker/','picker','Use cases','Which agent to build first',0),
           ('/knowledge/','knowledge','Knowledge picker','Where your agent should read from',1),
           ('/charity/','charity','Charity kit','A free helper agent for a charity',0),
-          ('/agent-card/','card','Agent card','Show who runs your agent',0)],
+          ('/agent-card/','card','Agent card','Show who runs your agent',0),
+          ('/topic-writer/','topicw','Topic descriptions','Clear descriptions that don\'t overlap',1)],
  'break':[('/health/','health','Health check','Check an exported agent',0),
           ('/instructions/','instr',"Instructions checker","Score your agent's instructions",1),
           ('/clashes/','clash','Trigger clashes','Find topics that compete',1),
